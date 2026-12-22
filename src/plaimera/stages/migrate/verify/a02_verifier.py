@@ -291,7 +291,7 @@ class Verifier:
                         text = path.read_text() if path.is_file() else ""
                     for pattern in rule["patterns"]:
                         if not re.search(pattern, text, re.M):
-                            diags.append(f"obligation {ob['id']}: required configuration incomplete")
+                            diags.append(self._configuration_failure(ob, pattern))
                             break
                 elif rule["kind"] == "map_sections_in_region":
                     build = fb.result_for(Stage.BUILD)
@@ -327,6 +327,15 @@ class Verifier:
             ran.append("legacy call accounting")
         status = CheckStatus.PASS if not diags else CheckStatus.FAIL
         return status, diags, {"rules": ran}, ran
+
+    @staticmethod
+    def _configuration_failure(ob, pattern):
+        """Identify a public setting without echoing the check or its expected value."""
+        message = f"obligation {ob['id']}: required configuration incomplete"
+        key = re.match(r"^\^([A-Za-z_]\w*)=", pattern)
+        if key and key[1] in re.findall(r"\b\w+\b", ob["requirement"]):
+            return f"{message} ({key[1]})"
+        return message
 
     @staticmethod
     def _has_insertion(rule, edits):
