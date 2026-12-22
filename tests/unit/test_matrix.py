@@ -23,7 +23,8 @@ class MatrixTest(unittest.TestCase):
         self.design = load_design(ROOT / "experiments/matrix.yaml")
         self.names = list(self.design["pipelines"])
         self.protocol = json.loads((CASE / "protocol_pilot.json").read_text())
-        self.settings = matrix_settings(self.design, CASE.name, self.protocol, [7])
+        self.case_id = CasePreparer.load_spec(CASE)["id"]
+        self.settings = matrix_settings(self.design, self.case_id, self.protocol, [7])
         data = {k: json.loads((CASE / (k + ".json")).read_text())
                 for k in ("knowledge", "taxonomy", "feature_model", "contract")}
         root = CASE / "source"
@@ -117,7 +118,7 @@ class MatrixTest(unittest.TestCase):
             design = load_design(ROOT / "experiments/matrix.yaml")
             design["pipelines"]["b_full_plaimera"][key] = val
             with self.assertRaises(Blocked):
-                matrix_settings(design, CASE.name, self.protocol, [7])
+                matrix_settings(design, self.case_id, self.protocol, [7])
 
     def test_rejects_missing_extra_or_augmented_baseline(self):
         for change in ("missing", "extra", "retrieval", "spl"):
@@ -132,7 +133,7 @@ class MatrixTest(unittest.TestCase):
             else:
                 arms["a_llm_only"]["context_sources"].append("spl")
             with self.subTest(change=change), self.assertRaises(Blocked):
-                matrix_settings(design, CASE.name, self.protocol, [7])
+                matrix_settings(design, self.case_id, self.protocol, [7])
 
     def test_journal_retains_distinct_methods_and_resumes(self):
         def assemble(*args, **kwargs):

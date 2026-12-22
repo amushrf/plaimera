@@ -64,6 +64,10 @@
     {
       "path": "cases/modern/case3_modbus_freertos2zephyr/contract.md",
       "kind": "contract"
+    },
+    {
+      "path": "cases/modern/case3_modbus_freertos2zephyr/board.md",
+      "kind": "board_reference"
     }
   ],
   "heldout_tasks": []

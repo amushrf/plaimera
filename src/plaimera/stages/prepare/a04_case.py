@@ -94,7 +94,8 @@ class CasePreparer:
         for rel in ("requirements.lock", "requirements.txt", "Makefile", "pyproject.toml"):
             add_file("environment:"+rel,"environment",root/rel)
         for document in spec.get("documents",[]):
-            add_file("document:"+document["path"],"document",root/document["path"])
+            kind = "board_reference" if document.get("kind") == "board_reference" else "document"
+            add_file("document:" + document["path"], kind, root / document["path"])
         for p in sorted(firmware.rglob("*")):
             rel = p.relative_to(firmware)
             if p.is_file() and "build" not in rel.parts and "__pycache__" not in rel.parts:
@@ -106,7 +107,7 @@ class CasePreparer:
                             "path": f"{spec['vendor']}/{repo['name']}", "commit": head,
                             "pinned": repo["commit"], "url": repo["url"]})
             if head is None:
-                problems.append(f"vendor repository {repo['name']} missing (python -m plaimera fetch --case {case_dir.name})")
+                problems.append(f"vendor repository {repo['name']} missing (python -m plaimera fetch --case {case_dir})")
             elif head != repo["commit"]:
                 problems.append(f"vendor {repo['name']} at {head}, pinned {repo['commit']}")
         for find in (pin_files, indexed_documents):

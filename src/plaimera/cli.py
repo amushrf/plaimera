@@ -467,7 +467,7 @@ def main(argv=None) -> int:
     p.set_defaults(fn=cmd_instrument)
     p = sub.add_parser("stage-map")
     p.add_argument("--write", action="store_true", help="write the file instead of printing")
-    p.add_argument("--out", default="stage-map.md")
+    p.add_argument("--out", default="assets/stage-map.md")
     p.set_defaults(fn=cmd_stage_map)
     args = ap.parse_args(argv)
     try:

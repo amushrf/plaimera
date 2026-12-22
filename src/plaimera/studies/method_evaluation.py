@@ -107,6 +107,8 @@ class MethodEvaluation:
     def _evaluate_methods(self, case_dir, protocol, methods, seeds, workdir,
                           model_config, archive_root):
         case_dir, workdir = pathlib.Path(case_dir).resolve(), pathlib.Path(workdir).resolve()
+        has_spec = any((case_dir / f"case.{ext}").is_file() for ext in ("yaml", "json"))
+        case_id = CasePreparer.load_spec(case_dir)["id"] if has_spec else case_dir.name
         proto = CasePreparer.load_protocol(case_dir, protocol)
         require(proto.get("frozen") is True, "protocol is not frozen")
         require(methods and len(methods) == len(set(methods)), "methods must be nonempty and unique")
@@ -118,15 +120,15 @@ class MethodEvaluation:
             config = json.loads(pathlib.Path(model_config).read_text())
             require(config.get("backend") == "ollama", "matrix requires the pinned Ollama model")
             model = config.get("model", "")
-            self.settings = matrix_settings(self.design, case_dir.name, proto, seeds, model)
-            require(methods == list(self.settings), "run both matrix pipelines together")
+            self.settings = matrix_settings(self.design, case_id, proto, seeds, model)
+            require(methods == list(self.settings), "run both matrix arms together")
         for method in methods:
             require(method in self.settings, f"unknown method {method}")
         trials = self.randomized_trials([str(case_dir)], methods, seeds)
         header = study_header(case_dir, proto, protocol, methods, self.settings, seeds, model_config, trials)
         ledger = workdir / "trials.jsonl"
         done = {}
-        expected = {(case_dir.name, method, seed) for _, method, seed in trials}
+        expected = {(case_id, method, seed) for _, method, seed in trials}
         if ledger.exists():
             prior, saved = read_ledger(ledger, recover=True)
             require(prior == header,
@@ -139,7 +141,7 @@ class MethodEvaluation:
             append_row(ledger, {"header": header})
         rows = []
         for task, method, seed in trials:
-            key = (case_dir.name, method, seed)
+            key = (case_id, method, seed)
             if key in done:
                 rows.append(done[key])
                 continue
@@ -160,7 +162,7 @@ class MethodEvaluation:
             except Blocked as exc:
                 blocked_stage = "independent_final_check"
                 judgment = {"status": "BLOCKED", "reason": exc.reason}
-            row = self.measure_trial(case_dir.name, method, seed, outcome, judgment,
+            row = self.measure_trial(case_id, method, seed, outcome, judgment,
                                      time.perf_counter() - t0)
             archive = getattr(outcome, "archive", None)
             if archive is None and system is not None:

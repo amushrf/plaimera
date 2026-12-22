@@ -70,7 +70,7 @@ class PlanTest(unittest.TestCase):
                                  ("transfer", "transfer platform")):
             with self.subTest(command=command), contextlib.redirect_stderr(io.StringIO()) as err:
                 self.assertNotEqual(cli.main([command, "--case", str(CASE), "--workdir", tempfile.mkdtemp()]), 0)
-                self.assertIn(f"case case3_modbus_freertos2zephyr has no {missing}", err.getvalue())
+                self.assertIn(f"case {CASE.name} has no {missing}", err.getvalue())
 
     def test_unreviewed_binding_is_refused(self):
         knowledge = json.loads((CASE / "knowledge.json").read_text())

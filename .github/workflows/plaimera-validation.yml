@@ -8,6 +8,7 @@ on:
       - 'scripts/**'
       - 'experiments/**'
       - 'analysis/**'
+      - 'assets/stage-map.md'
       - 'Makefile'
       - 'pyproject.toml'
       - 'requirements*'
@@ -44,6 +45,7 @@ jobs:
           make firmware
           make check
           make test
+          python scripts/index_legacy.py --out runs/ci-legacy-index
           python cases/legacy/case1_ble_temperature_oled_baseline_v4tov5/tools/build_original.py --compatibility --workdir runs/ci-original-live
           python cases/legacy/case1_ble_temperature_oled_baseline_v4tov5/tools/build_original.py --compatibility --fixture --workdir runs/ci-original-fixture
       - name: Paired recorded pilot diagnostic (no live inference)

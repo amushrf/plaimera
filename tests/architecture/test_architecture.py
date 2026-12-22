@@ -131,6 +131,10 @@ class RegistryTest(unittest.TestCase):
             with self.subTest(c.id):
                 self.assertIn(f"| {c.stage} | {c.id} | `{c.entry}` | `{c.path}` |", text)
 
+    def test_stage_map_document_is_current(self):
+        self.assertEqual((ROOT / "assets" / "stage-map.md").read_text(), registry.stage_map(),
+                         "run: python3 -m plaimera stage-map --write")
+
 
 class ImportTest(unittest.TestCase):
     def test_every_internal_import_resolves(self):

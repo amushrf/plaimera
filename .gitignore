@@ -9,3 +9,7 @@
 /dist/
 *.egg-info/
 /.pytest_cache/
+
+/cases/legacy/*/keil/*.uvoptx
+/cases/legacy/*/keil/*.uvguix*
+/cases/legacy/*/keil/DebugConfig/

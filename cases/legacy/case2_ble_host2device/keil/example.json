@@ -1,0 +1,10 @@
+{
+  "case": "case2_ble_host2device",
+  "device": "STM32F407VGTx",
+  "source": "legacy.c",
+  "entry": "legacy_check",
+  "documents": [
+    "../board.md"
+  ],
+  "scope": "standalone application check"
+}

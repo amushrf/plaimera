@@ -105,6 +105,10 @@
     {
       "path": "cases/modern/case1_ble_temperature_oled_baseline_v4tov5/contract.md",
       "kind": "contract"
+    },
+    {
+      "path": "cases/modern/case1_ble_temperature_oled_baseline_v4tov5/board.md",
+      "kind": "board_reference"
     }
   ],
   "heldout_tasks": [],
