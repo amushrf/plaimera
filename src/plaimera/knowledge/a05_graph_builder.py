@@ -224,8 +224,9 @@ class GraphBuilder:
                 self._doc(g, case, root["doc"])
 
         for entry in case.manifest.entries:
-            if entry["kind"] == "indexed_document":
-                text = self._read(case.path("vendor") / entry["path"])
+            if entry["kind"] in ("indexed_document", "board_reference"):
+                base = "root" if entry["kind"] == "board_reference" else "vendor"
+                text = self._read(case.path(base) / entry["path"])
                 for n, (where, body) in enumerate(passages(text), 1):
                     g.add(f"doc:{entry['path']}#{n}", "DocSpan", body,
                           Provenance(entry["path"], where, "passage"), path=entry["path"], line=None)

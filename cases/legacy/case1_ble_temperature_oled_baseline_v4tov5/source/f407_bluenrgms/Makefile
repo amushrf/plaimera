@@ -5,7 +5,7 @@
 #   make size            section sizes
 #
 # Vendor code is not stored in this repository. python -m plaimera fetch puts
-# the pinned releases in the case artifacts folder (see docs/04_build_and_verify.md).
+# the pinned releases in the case artifacts folder.
 
 VENDOR    ?= $(if $(wildcard ../../vendor),../../vendor,../../artifacts)
 PREFIX    ?= arm-none-eabi-

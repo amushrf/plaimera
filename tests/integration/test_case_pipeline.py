@@ -14,7 +14,7 @@ from plaimera.spl.a06_planner import FeatureModel, MigrationPlanner
 from plaimera.domain.models import Blocked, RunOutcome
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-CASE = ROOT / "cases" / "ble_temperature"
+CASE = ROOT / "cases" / "legacy" / "case1_ble_temperature_oled_baseline_v4tov5"
 HAVE_VENDOR = (CASE / "artifacts" / "STM32CubeWB" / "Middlewares").exists()
 
 
@@ -33,7 +33,9 @@ class CaseTest(unittest.TestCase):
                    [o["docs"] for o in k["obligations"]] + [b.get("docs", []) for b in k["bindings"]]
                    + [[r["doc"]] for r in k["template_facts"]["isr_roots"] if "doc" in r]
                    for d in group}
-        self.assertEqual(stats["nodes"]["DocSpan"], len(anchors))
+        graph_anchors = {(node.attrs["repo"], node.attrs["path"], node.attrs["line"])
+                         for node in self.graph.nodes("DocSpan") if node.attrs.get("line") is not None}
+        self.assertEqual(graph_anchors, anchors)
         self.assertEqual(stats["nodes"]["Concept"], 9)
         # legacy and target aci_gatt_add_char stay distinct
         self.assertTrue(self.graph.has("sym:LEGACY:aci_gatt_add_char"))
@@ -44,7 +46,8 @@ class CaseTest(unittest.TestCase):
         from plaimera.studies.design import load_design, matrix_settings
         import json
         design = load_design(ROOT / "experiments/matrix.yaml")
-        cfg = matrix_settings(design, CASE.name, json.loads((CASE / "protocol_pilot.json").read_text()), [1])
+        cfg = matrix_settings(design, self.case.id,
+                              json.loads((CASE / "protocol_pilot.json").read_text()), [1])
         model = SentenceEmbedder(ROOT / "models/minilm")
         for name, arm in cfg.items():
             plan = MigrationPlanner(spl=arm["spl"]).plan_migration(self.graph, self.case)

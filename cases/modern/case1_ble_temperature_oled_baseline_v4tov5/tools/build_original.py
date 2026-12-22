@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build an isolated original snapshot; optional, separately recorded build repairs."""
 import argparse,hashlib,json,pathlib,shutil,subprocess
-ROOT=pathlib.Path(__file__).resolve().parents[3]
-CASE=ROOT/'cases/ble_temperature'
+ROOT=pathlib.Path(__file__).resolve().parents[4]
+CASE=ROOT/'cases/modern/case1_ble_temperature_oled_baseline_v4tov5'
 def main():
  p=argparse.ArgumentParser();p.add_argument('--compatibility',action='store_true');p.add_argument('--fixture',action='store_true');p.add_argument('--workdir',default='runs/original-build');a=p.parse_args()
  out=(ROOT/a.workdir).resolve();out.mkdir(parents=True,exist_ok=True);tree=out/'original'

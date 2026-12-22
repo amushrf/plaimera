@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<Project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="project_projx.xsd">
+  <SchemaVersion>2.1</SchemaVersion>
+  <Header>### uVision Project, (C) Keil Software</Header>
+  <Targets><Target>
+    <TargetName>case1</TargetName>
+    <ToolsetNumber>0x4</ToolsetNumber><ToolsetName>ARM-ADS</ToolsetName><uAC6>1</uAC6>
+    <TargetOption>
+      <TargetCommonOption>
+        <Device>STM32F407VGTx</Device><Vendor>STMicroelectronics</Vendor>
+        <Cpu>IRAM(0x20000000,0x20000) IROM(0x08000000,0x100000) CPUTYPE("Cortex-M4") CLOCK(16000000) ELITTLE</Cpu>
+        <OutputDirectory>.\build\</OutputDirectory><OutputName>case1</OutputName>
+        <CreateExecutable>1</CreateExecutable><CreateLib>0</CreateLib><CreateHexFile>1</CreateHexFile>
+        <DebugInformation>1</DebugInformation><BrowseInformation>0</BrowseInformation>
+        <ListingPath>.\build\</ListingPath><HexFormatSelection>1</HexFormatSelection>
+      </TargetCommonOption>
+      <TargetArmAds>
+        <ArmAdsMisc><AdsCpuType>"Cortex-M4"</AdsCpuType><useUlib>1</useUlib></ArmAdsMisc>
+        <Cads><VariousControls><MiscControls>-std=c11 -ffreestanding -fno-stack-protector</MiscControls></VariousControls></Cads>
+        <LDads><umfTarg>0</umfTarg><ScatterFile>..\..\f407.sct</ScatterFile><Misc>--entry=Reset_Handler --keep=*(RESET)</Misc></LDads>
+      </TargetArmAds>
+    </TargetOption>
+    <Groups><Group><GroupName>Legacy</GroupName><Files>
+      <File><FileName>legacy.c</FileName><FileType>1</FileType><FilePath>.\legacy.c</FilePath></File>
+      <File><FileName>f407.c</FileName><FileType>1</FileType><FilePath>..\..\f407.c</FilePath></File>
+    </Files></Group></Groups>
+  </Target></Targets>
+</Project>

@@ -1,9 +1,9 @@
 {
   "id": "modbus_rtu",
   "title": "Modbus RTU sensor node: FreeModbus on FreeRTOS to Zephyr",
-  "root": "../..",
-  "firmware": "cases/modbus_rtu/source",
-  "vendor": "cases/modbus_rtu/artifacts",
+  "root": "../../..",
+  "firmware": "cases/modern/case3_modbus_freertos2zephyr/source",
+  "vendor": "cases/modern/case3_modbus_freertos2zephyr/artifacts",
   "artifacts": "artifacts.yaml",
   "component": "the Modbus binding",
   "checks": "checks.py",
@@ -62,8 +62,12 @@
   },
   "documents": [
     {
-      "path": "cases/modbus_rtu/contract.md",
+      "path": "cases/modern/case3_modbus_freertos2zephyr/contract.md",
       "kind": "contract"
+    },
+    {
+      "path": "cases/modern/case3_modbus_freertos2zephyr/board.md",
+      "kind": "board_reference"
     }
   ],
   "heldout_tasks": []

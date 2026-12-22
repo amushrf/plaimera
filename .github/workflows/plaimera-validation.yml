@@ -8,8 +8,7 @@ on:
       - 'scripts/**'
       - 'experiments/**'
       - 'analysis/**'
-      - 'docs/figures/**'
-      - 'docs/stage-map.md'
+      - 'assets/stage-map.md'
       - 'Makefile'
       - 'pyproject.toml'
       - 'requirements*'
@@ -34,20 +33,21 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends gcc-arm-none-eabi=15:13.2.rel1-2 binutils-arm-none-eabi=2.42-1ubuntu1+23 libnewlib-arm-none-eabi=4.4.0.20231231-2 libnewlib-dev=4.4.0.20231231-2 libcairo2 cmake ninja-build device-tree-compiler poppler-utils
           python -m pip install -r requirements.lock
-          python -m pip install -r cases/modbus_rtu/requirements.txt
+          python -m pip install -r cases/legacy/case3_modbus_freertos2zephyr/requirements.txt
           python -m pip install --no-deps -e .
       - name: Fetch the pinned artifacts of each case and the embedding model
         run: |
-          python -m plaimera fetch --case cases/ble_temperature
-          python -m plaimera fetch --case cases/modbus_rtu
+          python -m plaimera fetch --case cases/legacy/case1_ble_temperature_oled_baseline_v4tov5
+          python -m plaimera fetch --case cases/legacy/case3_modbus_freertos2zephyr
           python scripts/fetch_models.py
       - name: Build and verify complete firmware
         run: |
           make firmware
           make check
           make test
-          python cases/ble_temperature/tools/build_original.py --compatibility --workdir runs/ci-original-live
-          python cases/ble_temperature/tools/build_original.py --compatibility --fixture --workdir runs/ci-original-fixture
+          python scripts/index_legacy.py --out runs/ci-legacy-index
+          python cases/legacy/case1_ble_temperature_oled_baseline_v4tov5/tools/build_original.py --compatibility --workdir runs/ci-original-live
+          python cases/legacy/case1_ble_temperature_oled_baseline_v4tov5/tools/build_original.py --compatibility --fixture --workdir runs/ci-original-fixture
       - name: Paired recorded pilot diagnostic (no live inference)
         run: |
           mkdir -p runs/ci-pilot
@@ -62,8 +62,8 @@ jobs:
           PYTHON
       - name: Second case, end to end on the host
         run: |
-          python -m plaimera draft --case cases/modbus_rtu --compare --workdir runs/ci-modbus-draft
-          python -m plaimera migrate --case cases/modbus_rtu --workdir runs/ci-modbus
+          python -m plaimera draft --case cases/legacy/case3_modbus_freertos2zephyr --compare --workdir runs/ci-modbus-draft
+          python -m plaimera migrate --case cases/legacy/case3_modbus_freertos2zephyr --workdir runs/ci-modbus
       - name: Preserve pilot diagnostic evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -78,5 +78,3 @@ jobs:
             runs/ci-pilot/eval/*/legacy_build.json
             runs/ci-pilot/eval/*/evidence/*/build/*.log
             runs/trial-*/
-      - name: Verify diagram generation
-        run: make figures

@@ -13,7 +13,7 @@ LIB := $(MB)/mb.c $(MB)/rtu/mbrtu.c $(MB)/rtu/mbcrc.c $(MB)/ascii/mbascii.c $(wi
 .PHONY: all clean
 all: build/node_legacy
 build/node_legacy: $(APP) $(wildcard *.h port/*.h ../common/*.h ../harness/*.h) Makefile
-	@test -f $(MB)/mb.c || { echo "BLOCKED: $(MB) missing; run python -m plaimera fetch --case cases/modbus_rtu"; exit 2; }
+	@test -f $(MB)/mb.c || { echo "BLOCKED: $(MB) missing; run python -m plaimera fetch --case cases/modern/case3_modbus_freertos2zephyr"; exit 2; }
 	@mkdir -p build/app build/lib
 	@set -e; for f in $(APP); do $(CC) $(CFLAGS) -Wall -Wextra -Werror -c $$f -o build/app/$$(basename $$f .c).o; done
 	@set -e; for f in $(LIB); do $(CC) $(CFLAGS) -w -c $$f -o build/lib/$$(basename $$f .c).o; done
