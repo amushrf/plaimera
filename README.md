@@ -19,6 +19,14 @@ The [PR25 review](docs/pr25_review.md) records the pilot improvements, the initi
 See the [workbench](docs/workbench.md) and the [dated validation results](docs/06_validation_results.md) for the evidence behind these claims.
 
 ## System map
+
+![1](assets/2026-12-2022_44_28-Plaimerastageandmodulemap-Excel.png)
+![2](assets/2026-12-2021_55_07-Settings.png)
+![3](assets/2026-12-2021_58_10-.png)
+![4](assets/2026-09-1407_54_23-Quantum-resistantpairingevaluationforresource-constrainedbluetoothclassic.png)
+![5](assets/2026-04-1215_11_50-Settings.png)
+![6](assets/2026-04-1215_08_25-Settings.png)
+
 ![Plaimera system map: the migration workbench as a layered stack, with tools, boards and the shared BLE peer](docs/architecture/plaimera-system-map.png)
 
 The layered view follows Brendan Gregg's Linux observability map. SPL plans the migration, GraphRAG retrieves evidence, the language model proposes patches, and verification tools check the candidates. Page 2 records the original design choices.
