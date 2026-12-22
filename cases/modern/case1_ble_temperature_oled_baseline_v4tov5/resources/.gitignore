@@ -1,0 +1,6 @@
+# Keep full downloads and their default extraction folders out of the WB55 case.
+/*.zip
+/STM32CubeWB-*/
+/stm32-mw-wpan-*/
+/stm32wb_svd/
+/STM32WB_svd_V*/

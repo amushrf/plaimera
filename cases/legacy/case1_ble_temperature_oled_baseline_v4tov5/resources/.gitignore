@@ -1,0 +1,6 @@
+# Keep full downloads and their default extraction folders out of the F407 case.
+/*.zip
+/STM32CubeF4-*/
+/x-cube-ble1-*/
+/stm32f4-svd/
+/STM32F4_svd/
