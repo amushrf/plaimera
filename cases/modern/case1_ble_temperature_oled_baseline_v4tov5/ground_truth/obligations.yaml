@@ -25,6 +25,7 @@
   },
   "ACI_TASK_LIST": {
     "kind": "integration_edit",
+    "file": "Core/Inc/app_conf.h",
     "anchor": "/* USER CODE BEGIN CFG_Task_Id_With_HCI_Cmd_t */",
     "contains": "CFG_TASK_TEMPERATURE_TICK_ID"
   }

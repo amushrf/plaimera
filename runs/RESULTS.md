@@ -3,6 +3,12 @@
 Model: Qwen3-8B Q4_K_M (digest 500a1f067a9f), temperature 0, 16,384-token context, 4,096-token output limit, Ollama 0.33.2, RTX 4060 Laptop.
 Evidence level: exploratory, host model only. No board was used. Study seeds are still unapproved, so nothing here counts for RQ1 to RQ4.
 
+## Validity note added after the V4 audit
+
+In the archived V4 first prompts, verifier feedback supplied the project-specific task identifier and insertion anchor to Plaimera and named a target API for LLM-only. The identifier appeared only in that feedback in the first Plaimera prompt. The SDK evidence provided the enum location. The two trials stopped on different steps. Their attempt counts cannot establish a same-task advantage. Earlier runs used the same feedback mechanism and may have received similar hints. The table below preserves the original measurements.
+
+From V5, both pipelines receive the project naming convention in the public contract. The SPL method additionally restricts a documented obligation to its reviewed SDK destination. This is part of the treatment. Compiler diagnostics, including GCC notes, remain available to both methods. Keep these runs separate from earlier results and report the shared contract, diagnostic policy and SPL restriction when comparing methods.
+
 ## Outcome
 
 No live run produced a verified migration with either method. These runs do not show that Plaimera improves the result with this model.

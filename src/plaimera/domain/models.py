@@ -153,6 +153,7 @@ class MigrationStep:
     source_refs: tuple            # legacy binding node ids
     target_refs: tuple            # target binding or obligation node ids
     permitted_files: tuple        # files a patch for this step may edit
+    integration_target: Optional[tuple[str, str]] = None  # SDK relative file and marker
 
 
 @dataclasses.dataclass(frozen=True)

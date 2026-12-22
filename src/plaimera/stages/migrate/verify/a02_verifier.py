@@ -280,13 +280,10 @@ class Verifier:
                     seq = [c.callee for c in caller.calls] if caller else []
                     pos = [seq.index(x) if x in seq else -1 for x in rule["callees"]]
                     if -1 in pos or pos != sorted(pos):
-                        diags.append(f"obligation {ob['id']}: template {rule['caller']} does not call "
-                                     f"{rule['callees']} in order")
+                        diags.append(f"obligation {ob['id']}: template initialization order is incomplete or incorrect")
                 elif rule["kind"] == "integration_edit":
-                    if not any(e.get("anchor") == rule["anchor"] and rule["contains"] in e.get("text", "")
-                               for e in edits):
-                        diags.append(f"obligation {ob['id']}: {rule['contains']} is not inserted after "
-                                     f"{rule['anchor']}")
+                    if not self._has_insertion(rule, edits):
+                        diags.append(f"obligation {ob['id']}: required SDK declaration missing or misplaced")
                 elif rule["kind"] == "file_contains":
                     text = src["text"].get(rule["file"])
                     if text is None:
@@ -294,7 +291,8 @@ class Verifier:
                         text = path.read_text() if path.is_file() else ""
                     for pattern in rule["patterns"]:
                         if not re.search(pattern, text, re.M):
-                            diags.append(f"obligation {ob['id']}: {rule['file']} has no line matching {pattern}")
+                            diags.append(f"obligation {ob['id']}: required configuration incomplete")
+                            break
                 elif rule["kind"] == "map_sections_in_region":
                     build = fb.result_for(Stage.BUILD)
                     if build is None or build.status != CheckStatus.PASS:
@@ -310,7 +308,8 @@ class Verifier:
                         continue
                     for real in b["realization"]:
                         if not re.search(r"\b" + re.escape(real) + r"\b", texts):
-                            diags.append(f"{s.id}: target realization {real} is not used by the candidate")
+                            diags.append(f"{s.id}: required target operation missing")
+                            break
                 ran.append(f"realization {s.id}")
             more, names = case.checks.static_rules(view)
             diags += more
@@ -328,6 +327,14 @@ class Verifier:
             ran.append("legacy call accounting")
         status = CheckStatus.PASS if not diags else CheckStatus.FAIL
         return status, diags, {"rules": ran}, ran
+
+    @staticmethod
+    def _has_insertion(rule, edits):
+        # A similarly named symbol or a comment cannot satisfy the declaration.
+        token = re.compile(r"\b" + re.escape(rule["contains"]) + r"\b")
+        return any(e.get("anchor") == rule["anchor"]
+                   and ("file" not in rule or e.get("file") == rule["file"])
+                   and token.search(csource.strip(e.get("text", ""))) for e in edits)
 
     @staticmethod
     def _integration_edits(code: CodeSnapshot, case: Case) -> list:

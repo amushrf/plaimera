@@ -45,6 +45,25 @@ class RootLayoutTest(unittest.TestCase):
                     self.assertTrue(resolved.is_relative_to(path.parent), resolved)
                     self.assertTrue(resolved.is_file(), resolved)
 
+    def test_public_ble_contract_agrees_with_independent_insertion_check(self):
+        from plaimera.stages.migrate.verify.a02_verifier import Verifier
+        for group in ("legacy", "modern"):
+            folder = ROOT / "cases" / group / "case1_ble_temperature_oled_baseline_v4tov5"
+            spec = CasePreparer.load_spec(folder)
+            rule = json.loads((folder / spec["verification_obligations"]).read_text())["ACI_TASK_LIST"]
+            contract = json.loads((folder / spec["contract"]).read_text())
+            self.assertIn(rule["contains"], contract["target_naming"])
+            knowledge = json.loads((folder / spec["knowledge"]).read_text())
+            ob = next(o for o in knowledge["obligations"] if o["id"] == "ACI_TASK_LIST")
+            doc, = [d for d in ob["docs"] if d.get("edit_target")]
+            self.assertTrue(doc["path"].endswith("/" + rule["file"]))
+            self.assertEqual(doc["text"], rule["anchor"])
+            entry = dict(file=rule["file"], anchor=doc["text"], text=rule["contains"] + ",")
+            self.assertTrue(Verifier._has_insertion(rule, [entry]))
+            for change in (dict(file="wrong.h"), dict(anchor="wrong"),
+                           dict(text="// " + entry["text"]), dict(text="OTHER_" + entry["text"])):
+                self.assertFalse(Verifier._has_insertion(rule, [{**entry, **change}]))
+
     def test_recorded_live_exchange_can_be_replayed_by_exact_request(self):
         with tempfile.TemporaryDirectory() as directory:
             root = pathlib.Path(directory)

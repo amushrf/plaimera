@@ -6,7 +6,7 @@ import urllib.error
 import urllib.request
 
 from ...domain.models import Blocked, Patch, Task, require, sha256_file
-from ...domain.patch_contract import PATCH_CONTRACT_VERSION, patch_schema
+from ...domain.patch_contract import PATCH_CONTRACT_VERSION, patch_schema, step_catalog
 
 class FrozenModel:
  def __init__(self,config,seed=None):
@@ -66,7 +66,7 @@ class FrozenModel:
    if line.startswith('[') and '] ' in line:ids.append(line[1:line.index('] ')])
   spec=getattr(getattr(task,'case',None),'spec',{})
   case=getattr(task,'case',None);catalog=case.get('integration_catalog',{}) if hasattr(case,'get') else {}
-  schema=patch_schema(task.step.permitted_files,ids,spec.get('target',{}).get('integration_edits'),catalog)
+  schema=patch_schema(task.step.permitted_files,ids,spec.get('target',{}).get('integration_edits'),step_catalog(task.step,catalog))
   if c['backend']=='llama_cpp':
    reply=self.request('/completion',{'prompt':tokens,'n_predict':int(c['output_tokens']),'seed':self.info['seed'],'temperature':0,'cache_prompt':False,'json_schema':schema,'stop':['<|im_end|>']})
    self.last_response=reply

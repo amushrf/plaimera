@@ -1,5 +1,6 @@
 {
   "id": "TEMP-1",
+  "target_naming": "Use CFG_TASK_TEMPERATURE_TICK_ID for the temperature tick sequencer task.",
   "comment": "Full continuous source behavior; M1 is a regression checkpoint only.",
   "service_uuid": "12345678-1234-5678-1234-56789abcdef0",
   "characteristics": {

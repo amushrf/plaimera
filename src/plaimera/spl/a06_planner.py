@@ -175,11 +175,26 @@ class MigrationPlanner:
             require(node is not None, f"triggered obligation {ob} is not in the graph")
             if node.attrs["platform"] != target_pf:
                 continue
+            # Only reviewed public DocSpans can narrow an SPL obligation.
+            # Resolve against actual unique SDK markers, never the verifier rules.
+            allowed = case.permitted_sources()
+            target = None
+            docs = [doc for doc in node.attrs.get("docs", ()) if doc.get("edit_target")]
+            if docs:
+                require(len(docs) == 1, f"ambiguous edit target for {ob}")
+                doc = docs[0]
+                integration = case.spec["target"].get("integration_edits")
+                catalog = case.get("integration_catalog", {})
+                matches = [(file, doc["text"]) for file, anchors in catalog.items()
+                           if ("/" + doc["path"]).endswith("/" + file) and doc["text"] in anchors]
+                require(integration in allowed and len(matches) == 1,
+                        f"public edit target for {ob} must match one permitted SDK marker")
+                allowed, target = (integration,), matches[0]
             steps.append(MigrationStep(
                 id=f"OBL:{ob}", kind="obligation", subject=ob, mapping_type="OBLIGATION",
                 concepts=(), observables=(node.attrs["requirement"],), host_checks=(),
                 depends_on=tuple(node.attrs.get("depends_on", ())), source_refs=(),
-                target_refs=(node.id,), permitted_files=case.permitted_sources()))
+                target_refs=(node.id,), permitted_files=allowed, integration_target=target))
         return steps
 
     @staticmethod

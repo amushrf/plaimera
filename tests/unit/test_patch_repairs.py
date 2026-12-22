@@ -152,6 +152,17 @@ class RepairContextTest(unittest.TestCase):
             self.assertTrue(errors)
             self.assertEqual(files, {})
 
+    def test_reject_wrong_destination_even_if_model_bypasses_schema(self):
+        task = self.task()
+        step = dataclasses.replace(task.step, permitted_files=("app/e.json",),
+                                   integration_target=(VALID["file"], VALID["anchor"]))
+        task = dataclasses.replace(task, step=step)
+        for field, wrong in [("file", "Core/Inc/unrelated.h"), ("anchor", "other")]:
+            model = test_generator.Recorded(self.payload({**VALID, field: wrong}))
+            candidate = Generator(model).llm_migrate(self.code, test_generator.CTX, task)
+            self.assertIn("outside the public SDK destination", str(candidate.patch_errors))
+            self.assertEqual((candidate.root / "app/e.json").read_text(), (self.code.root / "app/e.json").read_text())
+
     def test_duplicate_sdk_entry_rejected_atomically(self):
         payload = self.payload(VALID)
         payload["edits"] *= 2
@@ -232,6 +243,19 @@ class DecoderContractTest(unittest.TestCase):
     setUp = test_pilot.PilotAdapterTest.setUp
     model = test_pilot.PilotAdapterTest.model
 
+    def test_live_schema_limits_spl_task_to_documented_insertion(self):
+        model = self.model()
+        step = SimpleNamespace(id="OBL:X", permitted_files=("integration.json",),
+                               integration_target=("a.h", "marker"))
+        case = SimpleNamespace(spec={"target": {"integration_edits": "integration.json"}},
+                               get=lambda *args: {"a.h": ["marker", "other"], "b.h": ["unrelated"]})
+        model.generate_patch("a prompt", SimpleNamespace(step=step, case=case, attempt=1))
+        op, = model.sent["format"]["properties"]["edits"]["items"]["anyOf"]
+        self.assertEqual(op["properties"]["op"]["enum"], ["json_append"])
+        fields = op["properties"]["value"]["properties"]
+        self.assertEqual(fields["file"]["enum"], ["a.h"])
+        self.assertEqual(fields["anchor"]["enum"], ["marker"])
+
     def test_live_request_requires_integration_anchor_and_operation_fields(self):
         model = self.model()
         task = SimpleNamespace(step=SimpleNamespace(permitted_files=('a.c', 'integration_edits.json'), id='MAP:X'),
@@ -244,4 +268,4 @@ class DecoderContractTest(unittest.TestCase):
         replace, = [op for op in operations if op['properties']['op']['enum'] == ['replace']]
         self.assertTrue({'old', 'new'} <= set(replace['required']))
         self.assertEqual(replace['properties']['file']['enum'], ['a.c'])
-        self.assertEqual(model.info['patch_contract_version'], 4)
+        self.assertEqual(model.info['patch_contract_version'], 5)

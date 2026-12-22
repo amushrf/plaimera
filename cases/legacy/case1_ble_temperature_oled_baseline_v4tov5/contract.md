@@ -4,6 +4,7 @@ The authority is the unchanged original publisher at `cases/legacy/case1_ble_tem
 
 | Field | Preserved behavior |
 | --- | --- |
+| Target naming | Use `CFG_TASK_TEMPERATURE_TICK_ID` for the temperature tick sequencer task. This project convention is shared by both pipelines from V5 onward. |
 | Service | `12345678-1234-5678-1234-56789abcdef0` |
 | TEMP | `12345678-1234-5678-1234-56789abcdef1`, fixed 2 bytes, Read and Notify |
 | Encoding | Signed `int16`, little endian, centidegrees Celsius |

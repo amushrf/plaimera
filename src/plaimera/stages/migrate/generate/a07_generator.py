@@ -161,6 +161,11 @@ class Generator:
             errors.append("identical edits already rejected for this step and base. "
                           "Rebuild the patch from Current files. First failure: " + self.causes[key])
         for number, edit in enumerate(patch.edits, 1):
+            if task.step.integration_target:
+                value = edit.get("value")
+                if not isinstance(value, dict) or (value.get("file"), value.get("anchor")) != task.step.integration_target:
+                    errors.append(f"edit {number}: insertion outside the public SDK destination for this step")
+                    continue
             if edit["file"] == integration and (edit.get("op") != "json_append" or edit.get("key") != "edits"):
                 errors.append(f"edit {number}: use json_append with file, anchor and text for each SDK insertion")
             elif edit["file"].endswith((".c", ".h")) and edit.get("op", "replace") != "replace":

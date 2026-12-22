@@ -139,6 +139,7 @@
         {
           "repo": "STM32CubeWB",
           "path": "Projects/P-NUCLEO-WB55.Nucleo/Applications/BLE/BLE_Custom/Core/Inc/app_conf.h",
+          "edit_target": true,
           "line": 682,
           "text": "/* USER CODE BEGIN CFG_Task_Id_With_HCI_Cmd_t */"
         }
