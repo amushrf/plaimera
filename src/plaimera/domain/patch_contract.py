@@ -1,9 +1,36 @@
 """Pure structural contracts for generated patches; no firmware solution content."""
 import json
+import re
 from pathlib import PurePosixPath
 
-PATCH_CONTRACT_VERSION = 3
+PATCH_CONTRACT_VERSION = 4
 INTEGRATION_FIELDS = ('file', 'anchor', 'text')
+
+
+def marker_spans(source: str, step_id: str) -> dict[str, str]:
+    """Explicit replacements offered for this step on the accepted C source.
+
+    Include only immediately adjacent standalone unused-argument casts and
+    simple return stubs. Display the entire span before the model chooses it.
+    No fuzzy matching, scanning through braces, or access to reference code.
+    """
+    key = re.escape(step_id.partition(":")[2])
+    if not key:
+        return {}
+    marker = re.compile(r"[ \t]*/\* MIGRATE\[" + key + r"\]: [^*]+\*/[ \t]*")
+    stub = re.compile(r"[ \t]*(?:\(void\)[a-zA-Z_]\w*|return (?:-?\d+|[A-Za-z_]\w*));[ \t]*")
+    lines = source.split("\n")
+    spans = {}
+    for i, line in enumerate(lines):
+        if not marker.fullmatch(line) or source.count(line.strip()) != 1:
+            continue
+        end = i + 1
+        while end < len(lines) and stub.fullmatch(lines[end]):
+            end += 1
+            if lines[end - 1].lstrip().startswith("return "):
+                break
+        spans[f"@M{i + 1}"] = "\n".join(lines[i:end])
+    return spans
 
 
 def integration_document_errors(text, catalog=None):
@@ -51,12 +78,13 @@ def integration_document_errors(text, catalog=None):
 def patch_schema(permitted_files, citation_ids, integration_file=None, catalog=None):
     """Constrain operation fields and integration-entry shape before decoding."""
     permitted = list(permitted_files)
+    replaceable = [p for p in permitted if p != integration_file]
     operations = [{
         'type': 'object',
-        'properties': {'file': {'type': 'string', 'enum': permitted},
+        'properties': {'file': {'type': 'string', 'enum': replaceable},
                        'op': {'type': 'string', 'enum': ['replace']},
                        'old': {'type': 'string', 'minLength': 1}, 'new': {'type': 'string'}},
-        'required': ['file', 'op', 'old', 'new'], 'additionalProperties': False}]
+        'required': ['file', 'op', 'old', 'new'], 'additionalProperties': False}] if replaceable else []
     ordinary_json = [p for p in permitted if p.endswith('.json') and p != integration_file]
     if ordinary_json:
         operations.append({

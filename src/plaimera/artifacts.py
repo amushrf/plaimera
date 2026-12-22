@@ -148,6 +148,7 @@ class EvidenceArchive:
             "base_revision": base.revision, "failure_kind": kind,
             "patch_fingerprint": fingerprint, "duplicate_of_attempt": duplicate,
             "repair_status": repair_status,
+            "duplicate_rejection": bool(exchange.get("duplicate_rejection")),
         }
         (d / "metadata.json").write_text(to_json(metadata))
         if exchange.get("prompt"):

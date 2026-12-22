@@ -1,9 +1,10 @@
-"""Version 3: separate application edits from the verified SDK integration surface."""
+"""Version 4: offer exact accepted-base marker spans for application edits."""
 from __future__ import annotations
 
 import json
 from typing import Any
 
+from ..domain.patch_contract import marker_spans
 from ..domain.models import CodeSnapshot, Context, Task
 
 
@@ -33,7 +34,7 @@ def make_prompt(code: CodeSnapshot, task: Task, strategy: str | None, context: C
         "Rules:",
         f"- Edit only: {', '.join(step.permitted_files)}.",
         "- Do not change tests, the contract, acceptance criteria or any other file.",
-        "- Every replace edit's old text must occur exactly once in the current file.",
+        "- For replace, use a listed marker ID or literal old text occurring exactly once in the current file.",
         "- Prefer the smallest unambiguous edit; do not repeat whole unchanged files.",
         "- If the supplied code/evidence already meets this step, edits may be empty; verification still decides acceptance.",
         f"- All edits apply to accepted base revision {code.revision}; rejected edits are not applied to it.",
@@ -62,27 +63,49 @@ def make_prompt(code: CodeSnapshot, task: Task, strategy: str | None, context: C
         if catalog:
             lines += ["Common SDK integration catalog (structural edit interface, not a reference migration):",
                       json.dumps({file: list(anchors) for file, anchors in catalog.items()})]
-    if repair is not None:
+    if repair is not None and repair.get("repetitions", 1) > 1:
+        lines += [f"These edits failed {repair['repetitions']} times on this base. Start over from Current files.",
+                  "The rejected edits are omitted. Fix the first diagnostic using a different operation or declaration.",
+                  "Check that every variable is declared in scope and function arguments match the supplied declarations."]
+    elif repair is not None:
         lines += [f"Rejected patch for this step (candidate {repair['candidate_revision']}; not evidence):",
                   json.dumps(repair['patch'], default=str),
                   'The rejected candidate was not accepted. Correct its cause using a complete replacement patch against Current files below, '
                   'not an incremental patch against the rejected text. Cite only the currently allowed evidence identifiers.']
-        if repair.get("repetitions", 1) > 1:
-            lines.append(f"These edits failed {repair['repetitions']} times on this base. "
-                         "Change the failing operation. Return the smallest complete correction. "
-                         "Use only declarations supported by the supplied code or SDK evidence.")
     if feedback is not None and not feedback.scope_passed:
-        lines.append(f"Authoritative verifier feedback for revision {feedback.revision}: {feedback.diagnostics_text()}")
+        diagnostic = feedback.diagnostics_text()
+        lines.append(f"Authoritative verifier feedback for revision {feedback.revision}: {diagnostic}")
+        if "undeclared" in diagnostic or "implicit declaration" in diagnostic:
+            lines.append("Locate each missing name in Current files. Use existing names or add declarations "
+                         "in the correct scope in this same patch. A local variable cannot serve another function.")
+        if "old text found" in diagnostic:
+            lines.append("An edit missed its target. Use the displayed IDs for marked code. "
+                         "For other code copy the shortest unique literal from Current files, preserving whitespace.")
     lines += ["[task:contract] Requirement, current, frozen case contract", json.dumps(dict(case.data("contract")),default=lambda x:dict(x) if hasattr(x,"items") else list(x)), "Allowed citation identifiers: task:contract, " + ", ".join(sorted(context.ids()))]
     lines.append("Evidence:")
     for it in context.items:
         lines.append(f"[{it.id}] {it.kind}, {it.label}, {it.provenance}")
         lines.append(it.text)
     lines.append("Current files:")
+    markers = {}
     for rel in step.permitted_files:
         p = code.root / rel
         lines.append(f"=== {rel} ===")
-        lines.append(p.read_text() if p.exists() else "(missing)")
+        source = p.read_text() if p.exists() else "(missing)"
+        lines.append(source)
+        if rel.endswith((".c", ".h")):
+            spans = marker_spans(source, step.id)
+            if spans:
+                markers[rel] = spans
+    if markers:
+        lines += ["Accepted base replacement spans by file. Prefer these short IDs in the old field of replace.",
+                  'Each ID replaces exactly its displayed span, including any stub lines.',
+                  "Use only IDs listed for that file. Supply complete C in new, without the marker. "
+                  "Use literal unique old text for other edits. Never copy old text from rejected code.",
+                  json.dumps(markers)]
+        if repair:
+            lines.append("Review every span for this step, including declarations and state. "
+                         "Submit all needed edits together against this base.")
     if integration in step.permitted_files:
         lines.append("Before replying: application C edits use replace only; integration entries target SDK files from the catalog only. "
                      "Do not repeat the rejected edits. An empty edits list is permitted if the supplied evidence shows the step is already satisfied.")

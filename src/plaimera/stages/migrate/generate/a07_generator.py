@@ -14,13 +14,14 @@ from __future__ import annotations
 
 import dataclasses
 import json
+import re
 from typing import Any
 
 from ....adapters.llm.recording import RecordingModel
 from ....artifacts import edits_fingerprint, make_snapshot
 from ....domain.models import Blocked, CodeSnapshot, Context, Patch, Task, require
 from ....domain.ports import ModelClient
-from ....domain.patch_contract import integration_document_errors
+from ....domain.patch_contract import integration_document_errors, marker_spans
 from ....prompts.migration import make_prompt
 
 def patch_has_cited_rationale(patch: Patch, context: Context) -> bool:
@@ -32,9 +33,9 @@ def edits_only_permitted_sources(patch: Patch, task: Task) -> bool:
     return all(e.get("file") in task.step.permitted_files for e in patch.edits)
 
 
-def apply_edits(code: CodeSnapshot, edits: tuple) -> tuple:
+def apply_edits(code: CodeSnapshot, edits: tuple, *, step_id: str = "") -> tuple:
     """Changed files {rel: text} and a list of errors (all-or-nothing)."""
-    files, errors = {}, []
+    files, errors, spans = {}, [], {}
     for n, e in enumerate(edits, 1):
         rel = e.get("file", "")
         if rel not in files:
@@ -43,13 +44,22 @@ def apply_edits(code: CodeSnapshot, edits: tuple) -> tuple:
                 errors.append(f"edit {n}: {rel} does not exist")
                 continue
             files[rel] = p.read_text()
+            if step_id and rel.endswith((".c", ".h")):
+                spans[rel] = marker_spans(files[rel], step_id)
         op = e.get("op", "replace")
         if op == "replace":
-            count = files[rel].count(e.get("old", ""))
-            if not e.get("old") or count != 1:
+            old = e.get("old", "")
+            if step_id and re.fullmatch(r"@M[0-9]+", old):
+                span = spans.get(rel, {}).pop(old, None)
+                if span is None:
+                    errors.append(f"edit {n}: unknown or reused marker {old} for {rel} on this base")
+                    continue
+                old = span
+            count = files[rel].count(old)
+            if not old or count != 1:
                 errors.append(f"edit {n}: old text found {count} times in {rel}")
                 continue
-            files[rel] = files[rel].replace(e["old"], e.get("new", ""), 1)
+            files[rel] = files[rel].replace(old, e.get("new", ""), 1)
         elif op == "json_append":
             try:
                 data = json.loads(files[rel])
@@ -71,22 +81,26 @@ class Generator:
         self.require_citations = True
         self.last: dict = {}
         self.rejections: dict = {}
+        self.causes: dict = {}
 
     def llm_migrate(self, code: CodeSnapshot, context: Context, task: Task,
                     feedback: Any = None) -> CodeSnapshot:
         strategy = task.case.strategy_for(task.step.mapping_type) if self.include_strategy else None
         repair = None
         previous = self.last
+        scope = (task.step.id, code.revision, tuple(task.verification_scope))
         if (feedback is not None and not feedback.scope_passed
-                and previous.get("step") == task.step.id and previous.get("base_revision") == code.revision
-                and previous.get("candidate_revision") == feedback.revision and previous.get("patch") is not None):
-            key = (task.step.id, code.revision, edits_fingerprint(previous["patch"]))
+                and previous.get("scope") == scope
+                and previous.get("candidate_revision") == feedback.revision and previous.get("patch") is not None
+                and not feedback.blocked):
+            key = (*scope, edits_fingerprint(previous["patch"]))
+            self.causes.setdefault(key, feedback.diagnostics_text()[:500])
             self.rejections[key] = self.rejections.get(key, 0) + 1
             repair = {"candidate_revision": previous["candidate_revision"],
                       "repetitions": self.rejections[key],
                       "patch": {"edits": previous["patch"]["edits"]}}
         prompt = make_prompt(code, task, strategy, context, feedback, repair)
-        self.last = {"prompt": prompt, "patch": None, "model": dict(self.model.info),
+        self.last = {"scope": scope, "prompt": prompt, "patch": None, "model": dict(self.model.info),
                      "strategy": strategy, "step": task.step.id, "base_revision": code.revision,
                      "generation_invoked": False,
                      "repair_of": repair["candidate_revision"] if repair else None}
@@ -139,6 +153,13 @@ class Generator:
                 f"patch for {task.step.id} edits files outside {list(task.step.permitted_files)}")
         integration = task.case.spec.get("target", {}).get("integration_edits")
         errors = []
+        key = (*scope, edits_fingerprint(self.last["patch"]))
+        if key in self.rejections:
+            # Keep the call and its cost. Return a failed snapshot rather than
+            # rebuilding identical rejected code or consuming an extra call.
+            self.last["duplicate_rejection"] = True
+            errors.append("identical edits already rejected for this step and base. "
+                          "Rebuild the patch from Current files. First failure: " + self.causes[key])
         for number, edit in enumerate(patch.edits, 1):
             if edit["file"] == integration and (edit.get("op") != "json_append" or edit.get("key") != "edits"):
                 errors.append(f"edit {number}: use json_append with file, anchor and text for each SDK insertion")
@@ -147,7 +168,7 @@ class Generator:
         if errors:
             files = {}
         else:
-            files, errors = apply_edits(code, patch.edits)
+            files, errors = apply_edits(code, patch.edits, step_id=task.step.id)
         if integration in files:
             errors += [f"{integration}: {error}" for error in integration_document_errors(files[integration], task.case.get("integration_catalog", {}))]
         if errors:
