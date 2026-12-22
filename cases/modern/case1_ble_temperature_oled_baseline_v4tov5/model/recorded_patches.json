@@ -1,7 +1,7 @@
 {
   "model": {
     "kind": "recorded",
-    "id": "recorded-ble_temperature-1",
+    "id": "recorded-case1_ble_temperature_oled_baseline_v4tov5-1",
     "note": "Patches written by the package author to demonstrate the migration loop; not language-model output."
   },
   "patch_format": "edits: replace (old text must occur exactly once in the current base) or json_append (append value to the list at key)",

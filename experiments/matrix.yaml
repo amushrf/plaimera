@@ -1,5 +1,5 @@
 base: base.yaml
-cases: [ble_temperature]
-arms: [a_llm_only, b_full_plaimera]
+cases: [case1_ble_temperature_oled_baseline_v4tov5]
+pipelines: [a_llm_only, b_full_plaimera]
 # Experimental seeds are awaiting protocol approval.
 seeds: []

@@ -1,6 +1,6 @@
 {
   "id": "layout_fix",
-  "task": "ble_temperature",
+  "task": "case1_ble_temperature_oled_baseline_v4tov5",
   "recording_consent": true,
   "engineer": "package author",
   "note": "Scripted reconstruction of a repair made while building this package (mutant M-3 in source/host/mutants.py): a rename-only port of the attribute-modified decoder reads the CubeWB event with the BlueNRG-MS field order, the cccd host check fails, and decoding with the CubeWB type fixes it. Not a recording of a person at work.",

@@ -1,6 +1,6 @@
 {
   "id": "c5_no_disconnect_hook",
-  "task": "ble_temperature-prediction",
+  "task": "case1_ble_temperature_oled_baseline_v4tov5-prediction",
   "description": "drop advertising restart",
   "edits": [
     {

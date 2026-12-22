@@ -125,6 +125,12 @@ class RegistryTest(unittest.TestCase):
         for path, _ in registry.SUPPORT:
             self.assertTrue((ROOT / path).exists(), path)
 
+    def test_stage_map_lists_every_algorithm(self):
+        text = registry.stage_map()
+        for c in registry.COMPONENTS:
+            with self.subTest(c.id):
+                self.assertIn(f"| {c.stage} | {c.id} | `{c.entry}` | `{c.path}` |", text)
+
     def test_stage_map_document_is_current(self):
         self.assertEqual((ROOT / "assets" / "stage-map.md").read_text(), registry.stage_map(),
                          "run: python3 -m plaimera stage-map --write")

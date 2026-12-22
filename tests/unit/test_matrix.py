@@ -18,10 +18,33 @@ ROOT = Path(__file__).resolve().parents[2]
 CASE = ROOT / "cases/legacy/case1_ble_temperature_oled_baseline_v4tov5"
 
 
+class MatrixLoadingTest(unittest.TestCase):
+    def test_obsolete_and_malformed_matrices_are_blocked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "matrix.yaml"
+            for body, reason in (("arms: []", "pipelines"), ("pipelines: [{}]", "pipelines"),
+                                 ("pipelines: [", "cannot load"), ("[]", "mapping")):
+                with self.subTest(body=body), self.assertRaisesRegex(Blocked, reason):
+                    path.write_text(body)
+                    load_design(path)
+
+    def test_wrong_case_and_missing_pipeline_are_blocked_before_execution(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "matrix.yaml"
+            path.write_text((ROOT / "experiments/matrix.yaml").read_text())
+            base = path.with_name("base.yaml")
+            base.write_text("case: old_case")
+            with self.assertRaisesRegex(Blocked, "case ID"):
+                load_design(path)
+            base.write_text((ROOT / "experiments/base.yaml").read_text())
+            with self.assertRaisesRegex(Blocked, "a_llm_only.yaml"):
+                load_design(path)
+
+
 class MatrixTest(unittest.TestCase):
     def setUp(self):
         self.design = load_design(ROOT / "experiments/matrix.yaml")
-        self.names = list(self.design["arms"])
+        self.names = list(self.design["pipelines"])
         self.protocol = json.loads((CASE / "protocol_pilot.json").read_text())
         self.case_id = CasePreparer.load_spec(CASE)["id"]
         self.settings = matrix_settings(self.design, self.case_id, self.protocol, [7])
@@ -116,14 +139,14 @@ class MatrixTest(unittest.TestCase):
     def test_matrix_rejects_treatment_drift(self):
         for key, val in [("planner", "legacy_bindings"), ("procedures", True), ("bm25_weight", 0.5)]:
             design = load_design(ROOT / "experiments/matrix.yaml")
-            design["arms"]["b_full_plaimera"][key] = val
+            design["pipelines"]["b_full_plaimera"][key] = val
             with self.assertRaises(Blocked):
                 matrix_settings(design, self.case_id, self.protocol, [7])
 
     def test_rejects_missing_extra_or_augmented_baseline(self):
         for change in ("missing", "extra", "retrieval", "spl"):
             design = load_design(ROOT / "experiments/matrix.yaml")
-            arms = design["arms"]
+            arms = design["pipelines"]
             if change == "missing":
                 arms.pop("b_full_plaimera")
             elif change == "extra":

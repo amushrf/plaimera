@@ -1,6 +1,6 @@
-# Planned two-arm BLE methodology. The active software rehearsal uses its own protocol.
+# Planned two-pipeline BLE methodology. The active software rehearsal uses its own protocol.
 status: planned
-case: ble_temperature
+case: case1_ble_temperature_oled_baseline_v4tov5
 model: qwen3:8b
 max_attempts_per_trial: 26
 retrieval_seeds_per_common_task: 14

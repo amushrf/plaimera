@@ -1,6 +1,6 @@
 """Command line: python3 -m plaimera <command> ...
 
-  fetch      bring the inputs declared by a case into cases/legacy/<case>/artifacts and pin them
+  fetch      bring the inputs declared by a case into cases/<group>/<case>/artifacts and pin them
   attach     copy a file you already have into the case and pin it
   prepare    A4 (pin, legacy build, baseline, replay model)
   draft      propose API mappings of a case for review; the pipeline never reads them
@@ -13,9 +13,9 @@
   predict    A13 on a migrated target
   transfer   A14 for a new platform description
   evaluate   A15 over methods and seeds
-  experiment show the planned two-arm design
+  experiment show the planned two-pipeline design
   demo       capture, migrate (rehearsal), readiness (acceptance), predict, transfer
-  stage-map  prints the A1 to A15 registry; --write updates assets/stage-map.md
+  stage-map  prints the A1 to A15 registry; --write saves it to --out
 """
 from __future__ import annotations
 
@@ -300,7 +300,7 @@ def cmd_evaluate(args) -> int:
         matrix = "experiments/matrix.yaml"
     design = load_design(pathlib.Path(matrix)) if matrix else None
     if design is not None:
-        methods = list(design["arms"])
+        methods = list(design["pipelines"])
         seeds = design["seeds"]
         if not seeds and not args.seeds:
             raise Blocked("matrix seeds are unassigned. Supply --seeds for an exploratory run")

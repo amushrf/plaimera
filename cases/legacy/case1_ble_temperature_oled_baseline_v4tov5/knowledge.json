@@ -1,6 +1,6 @@
 {
   "id": "temperature-knowledge-1",
-  "comment": "Reviewed facts for case ble_temperature. Every doc anchor names a pinned file, a line and text that must occur on that line; GraphBuilder (A5) re-reads each anchor and blocks if one does not match. Bindings say how each platform realizes a concept; obligations are target work with no legacy counterpart.",
+  "comment": "Reviewed facts for case case1_ble_temperature_oled_baseline_v4tov5. Every doc anchor names a pinned file, a line and text that must occur on that line; GraphBuilder (A5) re-reads each anchor and blocks if one does not match. Bindings say how each platform realizes a concept; obligations are target work with no legacy counterpart.",
   "external_prefixes": ["HAL_", "LL_", "BSP_", "APP_DBG", "UTIL_", "Error_Handler", "assert_param", "UNUSED", "LOG_", "PRINT_", "BLE_DBG", "SHCI_", "TL_", "MX_", "NVIC_", "SystemClock_Config", "READ_", "WRITE_", "SET_", "CLEAR_", "MODIFY_", "POSITION_VAL"],
   "platforms": {
     "F407_BNRG": {

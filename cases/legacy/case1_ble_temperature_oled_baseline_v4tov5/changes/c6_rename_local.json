@@ -1,6 +1,6 @@
 {
   "id": "c6_rename_local",
-  "task": "ble_temperature-prediction",
+  "task": "case1_ble_temperature_oled_baseline_v4tov5-prediction",
   "description": "rename local variable without changing behavior",
   "edits": [
     {

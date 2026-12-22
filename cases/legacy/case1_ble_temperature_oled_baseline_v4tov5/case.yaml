@@ -1,5 +1,5 @@
 {
-  "id": "ble_temperature",
+  "id": "case1_ble_temperature_oled_baseline_v4tov5",
   "title": "Complete continuous TMP125 telemetry migration: STM32F407 + BlueNRG-MS to STM32WB55 CPU1",
   "root": "../../..",
   "firmware": "cases/legacy/case1_ble_temperature_oled_baseline_v4tov5/source",

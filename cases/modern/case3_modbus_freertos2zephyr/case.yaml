@@ -1,5 +1,5 @@
 {
-  "id": "modbus_rtu",
+  "id": "case3_modbus_freertos2zephyr",
   "title": "Modbus RTU sensor node: FreeModbus on FreeRTOS to Zephyr",
   "root": "../../..",
   "firmware": "cases/modern/case3_modbus_freertos2zephyr/source",

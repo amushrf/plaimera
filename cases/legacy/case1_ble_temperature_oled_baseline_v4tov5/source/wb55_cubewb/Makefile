@@ -6,7 +6,7 @@
 #   make VARIANT=live   one variant
 #
 # CPU2 (wireless stack) is not built here: flash the pinned full-stack binary
-# with STM32CubeProgrammer.
+# with STM32CubeProgrammer. case.yaml (cpu2) gives its path, digest and address.
 
 VENDOR    ?= $(if $(wildcard ../../vendor),../../vendor,../../artifacts)
 SDK       ?= $(VENDOR)/STM32CubeWB

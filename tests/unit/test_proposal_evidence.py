@@ -22,7 +22,7 @@ def save(path, data):
 
 class EffortTest(unittest.TestCase):
     def setUp(self):
-        self.data = effort.worksheet("ble_temperature")
+        self.data = effort.worksheet("case1_ble_temperature_oled_baseline_v4tov5")
         self.manual, self.ai = self.data["sessions"]
         for i, session in enumerate(self.data["sessions"]):
             session.update(engineer="D1", experience="5 years", familiarity="new", task="port",
@@ -33,15 +33,15 @@ class EffortTest(unittest.TestCase):
 
     def test_recorded_minutes_and_changes_only(self):
         self.ai["runtime_s"] = 36000
-        result = effort.summarize(self.data, "ble_temperature")
+        result = effort.summarize(self.data, "case1_ble_temperature_oled_baseline_v4tov5")
         self.assertEqual(result["reduction_pct"], 25)
         self.assertEqual(result["rows"][0]["human_lines_saved"], 6)
 
     def test_missing_failed_and_mismatched_pairs_are_retained(self):
         for key, value in [("outcome", "FAIL"), ("start_revision", "v2"), ("pair", "02")]:
             with self.subTest(key=key):
-                data = {"case": "ble_temperature", "sessions": [self.manual, {**self.ai, key: value}]}
-                result = effort.summarize(data, "ble_temperature")
+                data = {"case": "case1_ble_temperature_oled_baseline_v4tov5", "sessions": [self.manual, {**self.ai, key: value}]}
+                result = effort.summarize(data, "case1_ble_temperature_oled_baseline_v4tov5")
                 self.assertIsNone(result["reduction_pct"])
                 self.assertEqual(result["excluded_pairs"], 2 if key == "pair" else 1)
 
@@ -49,8 +49,8 @@ class EffortTest(unittest.TestCase):
         for key, value in [("workflow", "manual"), ("human_lines_added", -1), ("intervals", []),
                            ("intervals", self.manual["intervals"]), ("human_lines_deleted", True)]:
             with self.subTest(key=key), self.assertRaises(ValueError):
-                data = {"case": "ble_temperature", "sessions": [self.manual, {**self.ai, key: value}]}
-                effort.summarize(data, "ble_temperature")
+                data = {"case": "case1_ble_temperature_oled_baseline_v4tov5", "sessions": [self.manual, {**self.ai, key: value}]}
+                effort.summarize(data, "case1_ble_temperature_oled_baseline_v4tov5")
 
 
 class StudyTest(unittest.TestCase):
@@ -69,7 +69,7 @@ class StudyTest(unittest.TestCase):
                        transport_changes=bool(i % 2), ownership_crosses_boundary=False)
         self.labels_path = self.base / "labels.json"
         save(self.labels_path, self.labels)
-        save(self.path / "manifest.json", {"case": "ble_temperature", "entries": [
+        save(self.path / "manifest.json", {"case": "case1_ble_temperature_oled_baseline_v4tov5", "entries": [
             {"id": "case:knowledge.json", "sha256": self.labels["knowledge_sha256"]}]})
         save(self.path / "graph.json", {"nodes": [{"id": i, "type": "DocSpan"} for i in self.docs]})
         save(self.path / "model.json", {"kind": "llama_cpp"})
