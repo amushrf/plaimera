@@ -1,0 +1,1963 @@
+[
+ {
+  "arm": "a_llm_only",
+  "step": "MAP:SEND_COMMAND_AWAIT_COMPLETE",
+  "type": "TRANSPORT_SHIFT",
+  "base_already_passes": true,
+  "attempts": [],
+  "passed": true
+ },
+ {
+  "arm": "a_llm_only",
+  "step": "MAP:STACK_BRINGUP",
+  "type": "TRANSPORT_SHIFT",
+  "base_already_passes": true,
+  "attempts": [],
+  "passed": true
+ },
+ {
+  "arm": "a_llm_only",
+  "step": "MAP:ADD_GATT_SERVICE",
+  "type": "ONE_TO_ONE",
+  "base_already_passes": false,
+  "attempts": [
+   {
+    "n": 1,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 1,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:34:96: error: 'SERVICE_RECORDS' undeclared (first use in this function)",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:34:114: error: 'service_handle' undeclared (first use in this function)",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:34:39: error: passing argument 2 of 'aci_gatt_add_service' from incompatible pointer type [-Wincompatible-pointer-types]"
+    ],
+    "prompt_tokens": 4223,
+    "output_tokens": 253,
+    "seconds": 10.3,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[ADD_GATT_SERVICE]: create the service */\n  /* MIGRATE[ADD_GATT_CHAR]: create the characteristics */",
+      "new": "  /* MIGRATE[ADD_GATT_SERVICE]: create the service */\n  aci_gatt_add_service(UUID_TYPE_128, \"12345678-1234-5678-1234-56789abcdef0\", PRIMARY_SERVICE, SERVICE_RECORDS, &service_handle);\n  /* MIGRATE[ADD_GATT_CHAR]: create the characteristics */"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 1,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:34:103: error: 'service_handle' undeclared (first use in this function)",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:34:39: error: passing argument 2 of 'aci_gatt_add_service' from incompatible pointer type [-Wincompatible-pointer-types]"
+    ],
+    "prompt_tokens": 4550,
+    "output_tokens": 286,
+    "seconds": 10.5,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[ADD_GATT_SERVICE]: create the service */\n  /* MIGRATE[ADD_GATT_CHAR]: create the characteristics */",
+      "new": "  /* MIGRATE[ADD_GATT_SERVICE]: create the service */\n  aci_gatt_add_service(UUID_TYPE_128, \"12345678-1234-5678-1234-56789abcdef0\", PRIMARY_SERVICE, NULL, &service_handle);\n  /* MIGRATE[ADD_GATT_CHAR]: create the characteristics */"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 1,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:34:103: error: 'service_handle' undeclared (first use in this function)",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:34:39: error: passing argument 2 of 'aci_gatt_add_service' from incompatible pointer type [-Wincompatible-pointer-types]"
+    ],
+    "prompt_tokens": 4511,
+    "output_tokens": 281,
+    "seconds": 23.8,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[ADD_GATT_SERVICE]: create the service */\n  /* MIGRATE[ADD_GATT_CHAR]: create the characteristics */",
+      "new": "  /* MIGRATE[ADD_GATT_SERVICE]: create the service */\n  aci_gatt_add_service(UUID_TYPE_128, \"12345678-1234-5678-1234-56789abcdef0\", PRIMARY_SERVICE, NULL, &service_handle);\n  /* MIGRATE[ADD_GATT_CHAR]: create the characteristics */"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 1,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:34:96: error: 'SERVICE_RECORDS' undeclared (first use in this function)",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:34:114: error: 'service_handle' undeclared (first use in this function)",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:34:39: error: passing argument 2 of 'aci_gatt_add_service' from incompatible pointer type [-Wincompatible-pointer-types]"
+    ],
+    "prompt_tokens": 4544,
+    "output_tokens": 289,
+    "seconds": 9.9,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[ADD_GATT_SERVICE]: create the service */\n  /* MIGRATE[ADD_GATT_CHAR]: create the characteristics */",
+      "new": "  /* MIGRATE[ADD_GATT_SERVICE]: create the service */\n  aci_gatt_add_service(UUID_TYPE_128, \"12345678-1234-5678-1234-56789abcdef0\", PRIMARY_SERVICE, SERVICE_RECORDS, &service_handle);\n  /* MIGRATE[ADD_GATT_CHAR]: create the characteristics */"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 1,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:34:103: error: 'service_handle' undeclared (first use in this function)",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:34:39: error: passing argument 2 of 'aci_gatt_add_service' from incompatible pointer type [-Wincompatible-pointer-types]"
+    ],
+    "prompt_tokens": 4583,
+    "output_tokens": 287,
+    "seconds": 10.0,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[ADD_GATT_SERVICE]: create the service */\n  /* MIGRATE[ADD_GATT_CHAR]: create the characteristics */",
+      "new": "  /* MIGRATE[ADD_GATT_SERVICE]: create the service */\n  aci_gatt_add_service(UUID_TYPE_128, \"12345678-1234-5678-1234-56789abcdef0\", PRIMARY_SERVICE, NULL, &service_handle);\n  /* MIGRATE[ADD_GATT_CHAR]: create the characteristics */"
+     }
+    ]
+   }
+  ],
+  "passed": false
+ },
+ {
+  "arm": "a_llm_only",
+  "step": "MAP:ADD_GATT_CHAR",
+  "type": "ONE_TO_ONE",
+  "base_already_passes": false,
+  "attempts": [
+   {
+    "n": 1,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 1,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:43:185: error: 'temp_handle' undeclared (first use in this function)",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:43:66: error: passing argument 3 of 'aci_gatt_add_char' from incompatible pointer type [-Wincompatible-pointer-types]"
+    ],
+    "prompt_tokens": 4291,
+    "output_tokens": 258,
+    "seconds": 9.7,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[ADD_GATT_CHAR]: create the characteristics */\n  /* MIGRATE[UPDATE_CHAR_VALUE]: defined initial values */",
+      "new": "  /* MIGRATE[ADD_GATT_CHAR]: create the characteristics */\n  init_status = aci_gatt_add_char(service_handle, UUID_TYPE_128, temperature_uuid_temp, 2U, CHAR_PROP_READ | CHAR_PROP_NOTIFY, ATTR_PERMISSION_NONE, 0U, 16U, CHAR_VALUE_LEN_CONSTANT, &temp_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n  /* MIGRATE[UPDATE_CHAR_VALUE]: defined initial values */"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 1,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:43:185: error: 'temp_handle' undeclared (first use in this function)",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:43:66: error: passing argument 3 of 'aci_gatt_add_char' from incompatible pointer type [-Wincompatible-pointer-types]"
+    ],
+    "prompt_tokens": 4601,
+    "output_tokens": 295,
+    "seconds": 10.3,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[ADD_GATT_CHAR]: create the characteristics */\n  /* MIGRATE[UPDATE_CHAR_VALUE]: defined initial values */",
+      "new": "  /* MIGRATE[ADD_GATT_CHAR]: create the characteristics */\n  init_status = aci_gatt_add_char(service_handle, UUID_TYPE_128, temperature_uuid_temp, 2U, CHAR_PROP_READ | CHAR_PROP_NOTIFY, ATTR_PERMISSION_NONE, 0U, 16U, CHAR_VALUE_LEN_CONSTANT, &temp_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n  /* MIGRATE[UPDATE_CHAR_VALUE]: defined initial values */"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 1,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:43:185: error: 'temp_handle' undeclared (first use in this function)",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:43:66: error: passing argument 3 of 'aci_gatt_add_char' from incompatible pointer type [-Wincompatible-pointer-types]"
+    ],
+    "prompt_tokens": 4634,
+    "output_tokens": 296,
+    "seconds": 10.3,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[ADD_GATT_CHAR]: create the characteristics */\n  /* MIGRATE[UPDATE_CHAR_VALUE]: defined initial values */",
+      "new": "  /* MIGRATE[ADD_GATT_CHAR]: create the characteristics */\n  init_status = aci_gatt_add_char(service_handle, UUID_TYPE_128, temperature_uuid_temp, 2U, CHAR_PROP_READ | CHAR_PROP_NOTIFY, ATTR_PERMISSION_NONE, 0U, 16U, CHAR_VALUE_LEN_CONSTANT, &temp_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n  /* MIGRATE[UPDATE_CHAR_VALUE]: defined initial values */"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 1,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:43:185: error: 'temp_handle' undeclared (first use in this function)",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:43:66: error: passing argument 3 of 'aci_gatt_add_char' from incompatible pointer type [-Wincompatible-pointer-types]"
+    ],
+    "prompt_tokens": 4634,
+    "output_tokens": 302,
+    "seconds": 10.5,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[ADD_GATT_CHAR]: create the characteristics */\n  /* MIGRATE[UPDATE_CHAR_VALUE]: defined initial values */",
+      "new": "  /* MIGRATE[ADD_GATT_CHAR]: create the characteristics */\n  init_status = aci_gatt_add_char(service_handle, UUID_TYPE_128, temperature_uuid_temp, 2U, CHAR_PROP_READ | CHAR_PROP_NOTIFY, ATTR_PERMISSION_NONE, 0U, 16U, CHAR_VALUE_LEN_CONSTANT, &temp_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n  /* MIGRATE[UPDATE_CHAR_VALUE]: defined initial values */"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 1,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:43:185: error: 'temp_handle' undeclared (first use in this function)",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:43:66: error: passing argument 3 of 'aci_gatt_add_char' from incompatible pointer type [-Wincompatible-pointer-types]"
+    ],
+    "prompt_tokens": 4634,
+    "output_tokens": 298,
+    "seconds": 10.3,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[ADD_GATT_CHAR]: create the characteristics */\n  /* MIGRATE[UPDATE_CHAR_VALUE]: defined initial values */",
+      "new": "  /* MIGRATE[ADD_GATT_CHAR]: create the characteristics */\n  init_status = aci_gatt_add_char(service_handle, UUID_TYPE_128, temperature_uuid_temp, 2U, CHAR_PROP_READ | CHAR_PROP_NOTIFY, ATTR_PERMISSION_NONE, 0U, 16U, CHAR_VALUE_LEN_CONSTANT, &temp_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n  /* MIGRATE[UPDATE_CHAR_VALUE]: defined initial values */"
+     }
+    ]
+   }
+  ],
+  "passed": false
+ },
+ {
+  "arm": "a_llm_only",
+  "step": "MAP:UPDATE_CHAR_VALUE",
+  "type": "ONE_TO_ONE",
+  "base_already_passes": false,
+  "attempts": [
+   {
+    "n": 1,
+    "accepted": true,
+    "patch_errors": [],
+    "evidence": 1,
+    "failed_stage": null,
+    "diagnostics": [],
+    "prompt_tokens": 3916,
+    "output_tokens": 264,
+    "seconds": 10.8,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[UPDATE_CHAR_VALUE]: update */\n  (void)c;\n  (void)value;\n  (void)len;\n  return -1;",
+      "new": "  /* MIGRATE[UPDATE_CHAR_VALUE]: update */\n  if (c != TSVC_TEMP || len != TEMP_TEMP_LEN) return -1;\n  const uint16_t handle = temp_handle;\n  return (int)aci_gatt_update_char_value(service_handle, handle, 0U, len,\n                                         value);"
+     }
+    ]
+   }
+  ],
+  "passed": true
+ },
+ {
+  "arm": "a_llm_only",
+  "step": "MAP:ROUTE_STACK_EVENTS",
+  "type": "TRANSPORT_SHIFT",
+  "base_already_passes": false,
+  "attempts": [
+   {
+    "n": 1,
+    "accepted": false,
+    "patch_errors": [
+     "edit 1: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "evidence": 1,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "patch not applied: edit 1: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "prompt_tokens": 4126,
+    "output_tokens": 690,
+    "seconds": 21.1,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[ROUTE_STACK_EVENTS]: event handler */\n\nvoid SVCCTL_InitCustomSvc(void)\n{\n  /* MIGRATE[ROUTE_STACK_EVENTS]: register the event handler */\n  Service_UUID_t service_uuid;\n  memcpy(service_uuid.Service_UUID_128, temperature_uuid_service, 16);\n  init_status = aci_gatt_add_service(UUID_TYPE_128, &service_uuid,\n                                     PRIMARY_SERVICE, SERVICE_RECORDS,\n                                     &service_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n  Char_UUID_t char_uuid;\n  memcpy(char_uuid.Char_UUID_128, temperature_uuid_temp, 16);\n  init_status = aci_gatt_add_char(service_handle, UUID_TYPE_128, &char_uuid,\n                                   TEMP_TEMP_LEN, CHAR_PROP_READ | CHAR_PROP_NOTIFY,\n                                   ATTR_PERMISSION_NONE, GATT_NOTIFY_ATTRIBUTE_WRITE,\n                                   0x10, CHAR_VALUE_LEN_CONSTANT, &temp_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n\n  /* The application publishes the initial TEMP before advertising. */\n}",
+      "new": "  /* MIGRATE[ROUTE_STACK_EVENTS]: event handler */\n\nvoid SVCCTL_InitCustomSvc(void)\n{\n  /* MIGRATE[ROUTE_STACK_EVENTS]: register the event handler */\n  Service_UUID_t service_uuid;\n  memcpy(service_uuid.Service_UUID_128, temperature_uuid_service, 16);\n  init_status = aci_gatt_add_service(UUID_TYPE_128, &service_uuid,\n                                     PRIMARY_SERVICE, SERVICE_RECORDS,\n                                     &service_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n  Char_UUID_t char_uuid;\n  memcpy(char_uuid.Char_UUID_128, temperature_uuid_temp, 16);\n  init_status = aci_gatt_add_char(service_handle, UUID_TYPE_128, &char_uuid,\n                                   TEMP_TEMP_LEN, CHAR_PROP_READ | CHAR_PROP_NOTIFY,\n                                   ATTR_PERMISSION_NONE, GATT_NOTIFY_ATTRIBUTE_WRITE,\n                                   0x10, CHAR_VALUE_LEN_CONSTANT, &temp_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n\n  /* MIGRATE[ROUTE_STACK_EVENTS]: register the event handler */\n  SVCCTL_RegisterSvcHandler();\n\n  /* The application publishes the initial TEMP before advertising. */\n}"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "accepted": false,
+    "patch_errors": [
+     "edit 1: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "evidence": 1,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "patch not applied: edit 1: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "prompt_tokens": 4784,
+    "output_tokens": 690,
+    "seconds": 21.4,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[ROUTE_STACK_EVENTS]: event handler */\n\nvoid SVCCTL_InitCustomSvc(void)\n{\n  /* MIGRATE[ROUTE_STACK_EVENTS]: register the event handler */\n  Service_UUID_t service_uuid;\n  memcpy(service_uuid.Service_UUID_128, temperature_uuid_service, 16);\n  init_status = aci_gatt_add_service(UUID_TYPE_128, &service_uuid,\n                                     PRIMARY_SERVICE, SERVICE_RECORDS,\n                                     &service_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n  Char_UUID_t char_uuid;\n  memcpy(char_uuid.Char_UUID_128, temperature_uuid_temp, 16);\n  init_status = aci_gatt_add_char(service_handle, UUID_TYPE_128, &char_uuid,\n                                   TEMP_TEMP_LEN, CHAR_PROP_READ | CHAR_PROP_NOTIFY,\n                                   ATTR_PERMISSION_NONE, GATT_NOTIFY_ATTRIBUTE_WRITE,\n                                   0x10, CHAR_VALUE_LEN_CONSTANT, &temp_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n\n  /* The application publishes the initial TEMP before advertising. */\n}",
+      "new": "  /* MIGRATE[ROUTE_STACK_EVENTS]: event handler */\n\nvoid SVCCTL_InitCustomSvc(void)\n{\n  /* MIGRATE[ROUTE_STACK_EVENTS]: register the event handler */\n  Service_UUID_t service_uuid;\n  memcpy(service_uuid.Service_UUID_128, temperature_uuid_service, 16);\n  init_status = aci_gatt_add_service(UUID_TYPE_128, &service_uuid,\n                                     PRIMARY_SERVICE, SERVICE_RECORDS,\n                                     &service_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n  Char_UUID_t char_uuid;\n  memcpy(char_uuid.Char_UUID_120, temperature_uuid_temp, 16);\n  init_status = aci_gatt_add_char(service_handle, UUID_TYPE_128, &char_uuid,\n                                   TEMP_TEMP_LEN, CHAR_PROP_READ | CHAR_PROP_NOTIFY,\n                                   ATTR_PERMISSION_NONE, GATT_NOTIFY_ATTRIBUTE_WRITE,\n                                   0x10, CHAR_VALUE_LEN_CONSTANT, &temp_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n\n  /* MIGRATE[ROUTE_STACK_EVENTS]: register the event handler */\n  SVCCTL_RegisterSvcHandler();\n\n  /* The application publishes the initial TEMP before advertising. */\n}"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "accepted": false,
+    "patch_errors": [
+     "edit 1: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "evidence": 1,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "patch not applied: edit 1: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "prompt_tokens": 4780,
+    "output_tokens": 662,
+    "seconds": 20.6,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[ROUTE_STACK_EVENTS]: event handler */\n\nvoid SVCCTL_InitCustomSvc(void)\n{\n  /* MIGRATE[ROUTE_STACK_EVENTS]: register the event handler */\n  Service_UUID_t service_uuid;\n  memcpy(service_uuid.Service_UUID_128, temperature_uuid_service, 16);\n  init_status = aci_gatt_add_service(UUID_TYPE_128, &service_uuid,\n                                     PRIMARY_SERVICE, SERVICE_RECORDS,\n                                     &service_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n  Char_UUID_t char_uuid;\n  memcpy(char_uuid.Char_UUID_128, temperature_uuid_temp, 16);\n  init_status = aci_gatt_add_char(service_handle, UUID_TYPE_128, &char_uuid,\n                                   TEMP_TEMP_LEN, CHAR_PROP_READ | CHAR_PROP_NOTIFY,\n                                   ATTR_PERMISSION_NONE, GATT_NOTIFY_ATTRIBUTE_WRITE,\n                                   0x10, CHAR_VALUE_LEN_CONSTANT, &temp_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n\n  /* The application publishes the initial TEMP before advertising. */\n}",
+      "new": "  /* MIGRATE[ROUTE_STACK_EVENTS]: event handler */\n\nvoid SVCCTL_InitCustomSvc(void)\n{\n  /* MIGRATE[ROUTE_STACK_EVENTS]: register the event handler */\n  Service_UUID_t service_uuid;\n  memcpy(service_uuid.Service_UUID_128, temperature_uuid_service, 16);\n  init_status = aci_gatt_add_service(UUID_TYPE_128, &service_uuid,\n                                     PRIMARY_SERVICE, SERVICE_RECORDS,\n                                     &service_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n  Char_UUID_t char_uuid;\n  memcpy(char_uuid.Char_UUID_128, temperature_uuid_temp, 16);\n  init_status = aci, GATT_NOTIFY_ATTRIBUTE_WRITE,\n                                   0x10, CHAR_VALUE_LEN_CONSTANT, &temp_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n\n  /* MIGRATE[ROUTE_STACK_EVENTS]: register the event handler */\n  SVCCTL_RegisterSvcHandler();\n\n  /* The application publishes the initial TEMP before advertising. */\n}"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "accepted": false,
+    "patch_errors": [
+     "edit 1: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "evidence": 1,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "patch not applied: edit 1: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "prompt_tokens": 4747,
+    "output_tokens": 703,
+    "seconds": 21.7,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[ROUTE_STACK_EVENTS]: event handler */\n\nvoid SVCCTL_InitCustomSvc(void)\n{\n  /* MIGRATE[ROUTE_STACK_EVENTS]: register the event handler */\n  Service_UUID_t service_uuid;\n  memcpy(service_uuid.Service_UUID_128, temperature_uuid_service, 16);\n  init_status = aci_gatt_add_service(UUID_TYPE_128, &service_uuid,\n                                     PRIMARY_SERVICE, SERVICE_RECORDS,\n                                     &service_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n  Char_UUID_t char_uuid;\n  memcpy(char_uuid.Char_UUID_128, temperature_uuid_temp, 16);\n  init_status = aci_gatt_add_char(service_handle, UUID_TYPE_128, &char_uuid,\n                                   TEMP_TEMP_LEN, CHAR_PROP_READ | CHAR_PROP_NOTIFY,\n                                   ATTR_PERMISSION_NONE, GATT_NOTIFY_ATTRIBUTE_WRITE,\n                                   0x10, CHAR_VALUE_LEN_CONSTANT, &temp_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n\n  /* The application publishes the initial TEMP before advertising. */\n}",
+      "new": "  /* MIGRATE[ROUTE_STACK_EVENTS]: event handler */\n\nvoid SVCCTL_InitCustomSvc(void)\n{\n  /* MIGRATE[ROUTE_STACK_EVENTS]: register the event handler */\n  Service_UUID_t service_uuid;\n  memcpy(service_uuid.Service_UUID_128, temperature_uuid_service, 16);\n  init_status = aci_gatt_add_service(UUID_TYPE_128, &service_uuid,\n                                     PRIMARY_SERVICE, SERVICE_RECORDS,\n                                     &service_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n  Char_UUID_t char_uuid;\n  memcpy(char_uuid.Char_UUID_128, temperature_uuid_temp, 16);\n  init_status = aci_gatt_add_char(service_handle, UUID_TYPE_128, &char_uuid,\n                                   TEMP_TEMP_LEN, CHAR_PROP_READ | CHAR_PROP_NOTIFY,\n                                   ATTR_PERMISSION_NONE, GATT_NOTIFY_ATTRIBUTE_WRITE,\n                                   0x10, CHAR_VALUE_LEN_CONSTANT, &temp_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n\n  /* MIGRATE[ROUTE_STACK_EVENTS]: register the event handler */\n  SVCCTL_RegisterSvcHandler();\n\n  /* The application publishes the initial TEMP before advertising. */\n}"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "accepted": false,
+    "patch_errors": [
+     "edit 1: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "evidence": 1,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "patch not applied: edit 1: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "prompt_tokens": 4817,
+    "output_tokens": 686,
+    "seconds": 21.3,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[ROUTE_STACK_EVENTS]: event handler */\n\nvoid SVCCTL_InitCustomSvc(void)\n{\n  /* MIGRATE[ROUTE_STACK_EVENTS]: register the event handler */\n  Service_UUID_t service_uuid;\n  memcpy(service_uuid.Service_UUID_128, temperature_uuid_service, 16);\n  init_status = aci_gatt_add_service(UUID_TYPE_128, &service_uuid,\n                                     PRIMARY_SERVICE, SERVICE_RECORDS,\n                                     &service_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n  Char_UUID_t char_uuid;\n  memcpy(char_uuid.Char_UUID_128, temperature_uuid_temp, 16);\n  init_status = aci_gatt_add_char(service_handle, UUID_TYPE_128, &char_uuid,\n                                   TEMP_TEMP_LEN, CHAR_PROP_READ | CHAR_PROP_NOTIFY,\n                                   ATTR_PERMISSION_NONE, GATT_NOTIFY_ATTRIBUTE_WRITE,\n                                   0x10, CHAR_VALUE_LEN_CONSTANT, &temp_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n\n  /* The application publishes the initial TEMP before advertising. */\n}",
+      "new": "  /* MIGRATE[ROUTE_STACK_EVENTS]: event handler */\n\nvoid SVCCTL_InitCustomSvc(void)\n{\n  /* MIGRATE[ROUTE_STACK_EVENTS]: register the event handler */\n  Service_UUID_t service_uuid;\n  memcpy(service_uuid.Service_UUID_128, temperature_uuid_service, 16);\n  init_status = aci_gatt_add_service(UUID_TYPE_128, &service_uuid,\n                                     PRIMARY_SERVICE, SERVICE_RECORDS,\n                                     &service_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n  Char_UUID_t char_uuid;\n  memcpy(char_uuid.Char_UUID_123, temperature_uuid_temp, 16);\n  init_status = aci_gatt_add_char(service_handle, UUID_TYPE_128, &char_uuid,\n                                   TEMP_TEMP_LEN, CHAR_PROP_READ | CHAR_PROP_NOTIFY,\n                                   ATTR_PERMISSION_NONE, GATT_NOTIFY_ATTRIBUTE_WRITE,\n                                   0x10, CHAR_VALUE_LEN_CONSTANT, &temp_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n\n  /* MIGRATE[ROUTE_STACK_EVENTS]: register the event handler */\n  SVCCTL_RegisterSvcHandler();\n\n  /* The application publishes the initial TEMP before advertising. */\n}"
+     }
+    ]
+   }
+  ],
+  "passed": false
+ },
+ {
+  "arm": "a_llm_only",
+  "step": "MAP:DECODE_ATTRIBUTE_MODIFIED",
+  "type": "ONE_TO_ONE",
+  "base_already_passes": false,
+  "attempts": [
+   {
+    "n": 1,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 1,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:42:7: error: 'm' undeclared (first use in this function)",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:42:50: error: 'CCCD_OFFSET' undeclared (first use in this function)",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:43:29: error: 'notify' undeclared (first use in this function)"
+    ],
+    "prompt_tokens": 4136,
+    "output_tokens": 233,
+    "seconds": 9.7,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[DECODE_ATTRIBUTE_MODIFIED]: CCCD writes */\n  return SVCCTL_EvtNotAck;",
+      "new": "  /* MIGRATE[DECODE_ATTRIBUTE_MODIFIED]: CCCD writes */\n  if (m->attr_handle == (uint16_t)(temp_handle + CCCD_OFFSET)) {\n    tsvc_on_cccd(TSVC_TEMP, notify);\n  }\n  return SVCCTL_EvtNotAck;"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 1,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:42:7: error: 'm' undeclared (first use in this function)",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:42:50: error: 'CCCD_OFFSET' undeclared (first use in this function)",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:43:29: error: 'notify' undeclared (first use in this function)"
+    ],
+    "prompt_tokens": 4420,
+    "output_tokens": 257,
+    "seconds": 9.6,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[DECODE_ATTRIBUTE_MODIFIED]: CCCD writes */\n  return SVCCTL_EvtNotAck;",
+      "new": "  /* MIGRATE[DECODE_ATTRIBUTE_MODIFIED]: CCCD writes */\n  if (m->attr_handle == (uint16_t)(temp_handle + CCCD_OFFSET)) {\n    tsvc_on_cccd(TSVC_TEMP, notify);\n  }\n  return SVCCTL_EvtNotAck;"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 1,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:42:7: error: 'm' undeclared (first use in this function)",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:42:50: error: 'CCCD_OFFSET' undeclared (first use in this function)",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:43:29: error: 'notify' undeclared (first use in this function)",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:45:10: error: 'SVCCTL_EvtNotack' undeclared (first use in this function); did you mean 'SVCCTL_EvtNotAck'?"
+    ],
+    "prompt_tokens": 4453,
+    "output_tokens": 258,
+    "seconds": 9.6,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[DECODE_ATTRIBUTE_MODIFIED]: CCCD writes */\n  return SVCCTL_EvtNotAck;",
+      "new": "  /* MIGRATE[DECODE_ATTRIBUTE_MODIFIED]: CCCD writes */\n  if (m->attr_handle == (uint16_t)(temp_handle + CCCD_OFFSET)) {\n    tsvc_on_cccd(TSVC_TEMP, notify);\n  }\n  return SVCCTL_EvtNotack;"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 1,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:42:7: error: 'm' undeclared (first use in this function)",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:42:50: error: 'CCCD_OFFSET' undeclared (first use in this function)",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:43:29: error: 'notify' undeclared (first use in this function)"
+    ],
+    "prompt_tokens": 4476,
+    "output_tokens": 238,
+    "seconds": 9.4,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[DECODE_ATTRIBUTE_MODIFIED]: CCCD writes */\n  return SVCCTL_EvtNotAck;",
+      "new": "  /* MIGRATE[DECODE_ATTRIBUTE_MODIFIED]: CCCD writes */\n  if (m->attr_handle == (uint16_t)(temp_handle + CCCD_OFFSET)) {\n    tsvc_on_cccd(TSVC_TEMP, notify);\n  }\n  return SVCCTL_EvtNotAck;"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 1,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:42:7: error: 'm' undeclared (first use in this function)",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:42:50: error: 'CCCD_OFFSET' undeclared (first use in this function)",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:43:29: error: 'notify' undeclared (first use in this function)"
+    ],
+    "prompt_tokens": 4453,
+    "output_tokens": 254,
+    "seconds": 9.7,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[DECODE_ATTRIBUTE_MODIFIED]: CCCD writes */\n  return SVCCTL_EvtNotAck;",
+      "new": "  /* MIGRATE[DECODE_ATTRIBUTE_MODIFIED]: CCCD writes */\n  if (m->attr_handle == (uint16_t)(temp_handle + CCCD_OFFSET)) {\n    tsvc_on_cccd(TSVC_TEMP, notify);\n  }\n  return SVCCTL_EvtNotAck;"
+     }
+    ]
+   }
+  ],
+  "passed": false
+ },
+ {
+  "arm": "a_llm_only",
+  "step": "MAP:START_ADVERTISING",
+  "type": "TRANSPORT_SHIFT",
+  "base_already_passes": false,
+  "attempts": [
+   {
+    "n": 1,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 1,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "cross build: build/project/STM32_WPAN/App/app_ble.c:459:26: error: expected ';' before 'break'"
+    ],
+    "prompt_tokens": 4364,
+    "output_tokens": 251,
+    "seconds": 10.7,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* The application publishes the initial TEMP before advertising. */",
+      "new": "  /* The application publishes the initial TEMP before advertising. */\n  Custom_STM_Advertise();"
+     },
+     {
+      "file": "wb55_cubewb/App/integration_edits.json",
+      "op": "json_append",
+      "key": "edits",
+      "value": {
+       "file": "STM32_WPAN/App/app_ble.c",
+       "anchor": "/* USER CODE BEGIN EVT_DISCONN_COMPLETE */",
+       "text": "  SVCCTL_EvtAckFlowEnable,\n  SVCCTL_EvtAckFlowEnable"
+      }
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 1,
+    "failed_stage": "STATIC",
+    "diagnostics": [
+     "MAP:START_ADVERTISING: target realization aci_gap_set_non_discoverable is not used by the candidate",
+     "MAP:START_ADVERTISING: target realization aci_gap_set_discoverable is not used by the candidate"
+    ],
+    "prompt_tokens": 4570,
+    "output_tokens": 153,
+    "seconds": 7.9,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* The application publishes the initial TEMP before advertising. */",
+      "new": "  /* The application publishes the initial TEMP before advertising. */\n  Custom_STM_Advertise();"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 1,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "cross build: build/project/STM32_WPAN/App/app_ble.c:458:7: error: implicit declaration of function 'start_advertising' [-Wimplicit-function-declaration]",
+     "cross build: build/project/STM32_WPAN/App/app_ble.c:459:5: error: 'adv_pending' undeclared (first use in this function)",
+     "cross build: build/project/STM32_WPAN/App/app_ble.c:459:19: error: 'false' undeclared (first use in this function)"
+    ],
+    "prompt_tokens": 4500,
+    "output_tokens": 299,
+    "seconds": 11.7,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* The application publishes the initial TEMP before advertising. */",
+      "new": "  /* The application publishes the initial TEMP before advertising. */\n  Custom_STM_Advertise();"
+     },
+     {
+      "file": "wb55_cubewb/App/integration_edits.json",
+      "op": "json_append",
+      "key": "edits",
+      "value": {
+       "file": "STM32_WPAN/App/app_ble.c",
+       "anchor": "/* USER CODE BEGIN EVT_DISCONN_COMPLETE */",
+       "text": "  if (start_advertising() == BLE_STATUS_SUCCESS) {\n    adv_pending = false;\n  }"
+      }
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 1,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "cross build: build/project/STM32_WPAN/App/app_ble.c:458:7: error: implicit declaration of function 'start_advertising' [-Wimplicit-function-declaration]",
+     "cross build: build/project/STM32_WPAN/App/app_ble.c:459:5: error: 'adv_pending' undeclared (first use in this function)",
+     "cross build: build/project/STM32_WPAN/App/app_ble.c:459:19: error: 'false' undeclared (first use in this function)"
+    ],
+    "prompt_tokens": 4658,
+    "output_tokens": 298,
+    "seconds": 11.4,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* The application publishes the initial TEMP before advertising. */",
+      "new": "  /* The application publishes the initial TEMP before advertising. */\n  Custom_STM_Advertise();"
+     },
+     {
+      "file": "wb55_cubewb/App/integration_edits.json",
+      "op": "json_append",
+      "key": "edits",
+      "value": {
+       "file": "STM32_WPAN/App/app_ble.c",
+       "anchor": "/* USER CODE BEGIN EVT_DISCONN_COMPLETE */",
+       "text": "  if (start_advertising() == BLE_STATUS_SUCCESS) {\n    adv_pending = false;\n  }"
+      }
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 1,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "cross build: build/project/STM32_WPAN/App/app_ble.c:458:7: error: implicit declaration of function 'start_advertising' [-Wimplicit-function-declaration]",
+     "cross build: build/project/STM32_WPAN/App/app_ble.c:459:5: error: 'adv_pending' undeclared (first use in this function)",
+     "cross build: build/project/STM32_WPAN/App/app_ble.c:459:19: error: 'false' undeclared (first use in this function)"
+    ],
+    "prompt_tokens": 4691,
+    "output_tokens": 297,
+    "seconds": 11.2,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* The application publishes the initial TEMP before advertising. */",
+      "new": "  /* The application publishes the initial TEMP before advertising. */\n  Custom_STM_Advertise();"
+     },
+     {
+      "file": "wb55_cubewb/App/integration_edits.json",
+      "op": "json_append",
+      "key": "edits",
+      "value": {
+       "file": "STM32_WPAN/App/app_ble.c",
+       "anchor": "/* USER CODE BEGIN EVT_DISCONN_COMPLETE */",
+       "text": "  if (start_advertising() == BLE_STATUS_SUCCESS) {\n    adv_pending = false;\n  }"
+      }
+     }
+    ]
+   }
+  ],
+  "passed": false
+ },
+ {
+  "arm": "a_llm_only",
+  "step": "MAP:APP_TICK",
+  "type": "TRANSPORT_SHIFT",
+  "base_already_passes": false,
+  "attempts": [
+   {
+    "n": 1,
+    "accepted": false,
+    "patch_errors": [
+     "edit 2: old text found 0 times in wb55_cubewb/App/custom_app.c"
+    ],
+    "evidence": 1,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "patch not applied: edit 2: old text found 0 times in wb55_cubewb/App/custom_app.c"
+    ],
+    "prompt_tokens": 4976,
+    "output_tokens": 299,
+    "seconds": 12.4,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_app.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[APP_TICK]: start the application */",
+      "new": "  UTIL_SEQ_RegTask(1U << (14U - 14U), UTIL_SEQ_RFU, APP_TICK_Handler);\n  /* MIGRATE[APP_TICK]: start the application */"
+     },
+     {
+      "file": "wb55_cubewb/App/custom_app.c",
+      "op": "replace",
+      "old": "void APP_TICK_Handler(void)\n{\n  /* MIGRATE[APP_TICK]: configuration and tick */\n  temperature_step(HAL_GetTick());\n}",
+      "new": "void APP_TICK_Handler(void)\n{\n  temperature_step(HAL_GetTick());\n}"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "accepted": false,
+    "patch_errors": [
+     "edit 2: old text found 0 times in wb55_cubewb/App/custom_app.c"
+    ],
+    "evidence": 1,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "patch not applied: edit 2: old text found 0 times in wb55_cubewb/App/custom_app.c"
+    ],
+    "prompt_tokens": 5196,
+    "output_tokens": 283,
+    "seconds": 11.0,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_app.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[APP_TICK]: start the application */",
+      "new": "  UTIL_SEQ_RegTask(1U << (14U - 14U), UTIL_SEQ_RFU, APP_TICK_Handler);\n  /* MIGRATE[APP_TICK]: start the application */"
+     },
+     {
+      "file": "wb55_cubewb/App/custom_app.c",
+      "op": "replace",
+      "old": "void APP_TICK_Handler(void)\n{\n  /* MIGRATE[APP_TICK]: configuration and tick */\n  temperature_step(HAL_GetTick());\n}",
+      "new": "void APP_TICK_Handler(void)\n{\n  temperature_step(HAL_GetTick());\n}"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "accepted": false,
+    "patch_errors": [
+     "edit 2: old text found 0 times in wb55_cubewb/App/custom_app.c"
+    ],
+    "evidence": 1,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "patch not applied: edit 2: old text found 0 times in wb55_cubewb/App/custom_app.c"
+    ],
+    "prompt_tokens": 5229,
+    "output_tokens": 287,
+    "seconds": 11.4,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_app.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[APP_TICK]: start the application */",
+      "new": "  UTIL_SEQ_RegTask(1U << (14U - 14U), UTIL_SEQ_RFU, APP_TICK_Handler);\n  /* MIGRATE[APP_TICK]: start the application */"
+     },
+     {
+      "file": "wb55_cubewb/App/custom_app.c",
+      "op": "replace",
+      "old": "void APP_TICK_Handler(void)\n{\n  /* MIGRATE[APP_TICK]: configuration and tick */\n  temperature_step(HAL_GetTick());\n}",
+      "new": "void APP_TICK_Handler(void)\n{\n  temperature_step(HAL_GetTick());\n}"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 1,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "cross build: build/project/STM32_WPAN/App/custom_app.c:23:53: error: 'APP_TICK_Handler' undeclared (first use in this function)"
+    ],
+    "prompt_tokens": 5223,
+    "output_tokens": 191,
+    "seconds": 8.7,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_app.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[APP_TICK]: start the application */",
+      "new": "  UTIL_SEQ_RegTask(1U << (14U - 14U), UTIL_SEQ_RFU, APP_TICK_Handler);\n  /* MIGRATE[APP_TICK]: start the application */"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 1,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "cross build: build/project/STM32_WPAN/App/custom_app.c:23:53: error: 'APP_TICK_Handler' undeclared (first use in this function)"
+    ],
+    "prompt_tokens": 5115,
+    "output_tokens": 184,
+    "seconds": 8.3,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_app.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[APP_TICK]: start the application */",
+      "new": "  UTIL_SEQ_RegTask(1U << (14U - 14U), UTIL_SEQ_RFU, APP_TICK_Handler);\n  /* MIGRATE[APP_TICK]: start the application */"
+     }
+    ]
+   }
+  ],
+  "passed": false
+ },
+ {
+  "arm": "b_full_plaimera",
+  "step": "MAP:SEND_COMMAND_AWAIT_COMPLETE",
+  "type": "TRANSPORT_SHIFT",
+  "base_already_passes": true,
+  "attempts": [],
+  "passed": true
+ },
+ {
+  "arm": "b_full_plaimera",
+  "step": "MAP:STACK_BRINGUP",
+  "type": "TRANSPORT_SHIFT",
+  "base_already_passes": true,
+  "attempts": [],
+  "passed": true
+ },
+ {
+  "arm": "b_full_plaimera",
+  "step": "MAP:ADD_GATT_SERVICE",
+  "type": "ONE_TO_ONE",
+  "base_already_passes": false,
+  "attempts": [
+   {
+    "n": 1,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 37,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:34:87: error: 'service_handle' undeclared (first use in this function)",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:34:39: error: passing argument 2 of 'aci_gatt_add_service' from incompatible pointer type [-Wincompatible-pointer-types]"
+    ],
+    "prompt_tokens": 10885,
+    "output_tokens": 432,
+    "seconds": 24.2,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[ADD_GATT_SERVICE]: create the service */",
+      "new": "  /* MIGRATE[ADD_GATT_SERVICE]: create the service */\n  aci_gatt_add_service(UUID_TYPE_128, &temperature_uuid_service, PRIMARY_SERVICE, 4, &service_handle);"
+     },
+     {
+      "file": "wb55_cubewb/App/integration_edits.json",
+      "op": "json_append",
+      "key": "edits",
+      "value": {
+       "file": "STM32_WPAN/App/app_ble.c",
+       "anchor": "/* USER CODE BEGIN Header */",
+       "text": "  /* MIGRATE[ADD_GATT_SERVICE]: service handle */\n  uint16_t service_handle = 0;\n  /* MIGRATE[ADD_GATT_CHAR]: characteristic handle */\n  uint16_t temp_handle = 0;"
+      }
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "accepted": false,
+    "patch_errors": [
+     "edit 1: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "evidence": 34,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "patch not applied: edit 1: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "prompt_tokens": 11117,
+    "output_tokens": 444,
+    "seconds": 25.8,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[ADD_GATT_SERVICE]: create the service */\n  aci_gatt_add_service(UUID_TYPE_128, &temperature_uuid_service, PRIMARY_SERVICE, 4, &service_handle);",
+      "new": "  /* MIGRATE[ADD_GATT_SERVICE]: create the service */\n  aci_gatt_add_service(UUID_TYPE_128, (Service_UUID_t *)&temperature_uuid_service, PRIMARY_SERVICE, 4, &service_handle);"
+     },
+     {
+      "file": "wb55_cubewb/App/integration_edits.json",
+      "op": "json_append",
+      "key": "edits",
+      "value": {
+       "file": "STM32_WPAN/App/app_ble.c",
+       "anchor": "/* USER CODE BEGIN Header */",
+       "text": "  /* MIGRATE[ADD_GATT_SERVICE]: service handle */\n  uint16_t service_handle = 0;\n  /* MIGRATE[ADD_GATT_CHAR]: characteristic handle */\n  uint16_t temp_handle = 0;"
+      }
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "accepted": false,
+    "patch_errors": [
+     "edit 1: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "evidence": 37,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "patch not applied: edit 1: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "prompt_tokens": 11201,
+    "output_tokens": 262,
+    "seconds": 19.3,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[ADD_GATT_SERVICE]: create the service */\n  aci_gatt_add_service(UUID_TYPE_128, &temperature_uuid_service, PRIMARY_SERVICE, 4, &service_handle);",
+      "new": "  /* MIGRATE[ADD_GATT_SERVICE]: create the service */\n  aci_gatt_add_service(UUID_TYPE_128, (Service_UUID_t *)&temperature_uuid_service, PRIMARY_SERVICE, 4, &service_handle);"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "accepted": false,
+    "patch_errors": [
+     "edit 1: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "evidence": 37,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "patch not applied: edit 1: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "prompt_tokens": 11063,
+    "output_tokens": 245,
+    "seconds": 16.4,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[ADD_GATT_SERVICE]: create the service */\n  aci_gatt_add_service(UUID_TYPE_128, &temperature_uuid_service, PRIMARY_SERVICE, 4, &service_handle);",
+      "new": "  /* MIGRATE[ADD_GATT_SERVICE]: create the service */\n  aci_gatt_add_service(UUID_TYPE_128, (Service_UUID_t *)&temperature_uuid_service, PRIMARY_SERVICE, 4, &service_handle);"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "accepted": false,
+    "patch_errors": [
+     "edit 1: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "evidence": 37,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "patch not applied: edit 1: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "prompt_tokens": 11108,
+    "output_tokens": 306,
+    "seconds": 18.4,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[ADD_GATT_SERVICE]: create the service */\n  aci_gatt_add_service(UUID_TYPE_128, &temperature_uuid_service, PRIMARY_SERVICE, 4, &service_handle);",
+      "new": "  /* MIGRATE[ADD_GATT_SERVICE]: create the service */\n  aci_gatt_add_service(UUID_TYPE_128, (Service_UUID_t *)&temperature_uuid_service, PRIMARY_SERVICE, 4, &service_handle);"
+     }
+    ]
+   }
+  ],
+  "passed": false
+ },
+ {
+  "arm": "b_full_plaimera",
+  "step": "MAP:ADD_GATT_CHAR",
+  "type": "ONE_TO_ONE",
+  "base_already_passes": false,
+  "attempts": [
+   {
+    "n": 1,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 37,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:43:174: error: 'temp_handle' undeclared (first use in this function)",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:43:66: error: passing argument 3 of 'aci_gatt_add_char' from incompatible pointer type [-Wincompatible-pointer-types]"
+    ],
+    "prompt_tokens": 10944,
+    "output_tokens": 442,
+    "seconds": 27.1,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[ADD_GATT_CHAR]: create the characteristics */",
+      "new": "  /* MIGRATE[ADD_GATT_CHAR]: create the characteristics */\n  init_status = aci_gatt_add_char(service_handle, UUID_TYPE_128, temperature_uuid_temp, TEMP_TEMP_LEN, CHAR_PROP_READ | CHAR_PROP_NOTIFY, ATTR_PERMISSION_NONE, 0U, 7U, 0U, &temp_handle);"
+     },
+     {
+      "file": "wb55_cubewb/App/integration_edits.json",
+      "op": "json_append",
+      "key": "edits",
+      "value": {
+       "file": "STM32_WPAN/App/app_ble.c",
+       "anchor": "/* USER CODE BEGIN Header */",
+       "text": "  /* MIGRATE[ADD_GATT_CHAR]: characteristic handle */\n  uint16_t temp_handle = 0U;"
+      }
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 37,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:44:66: error: passing argument 3 of 'aci_gatt_add_char' from incompatible pointer type [-Wincompatible-pointer-types]"
+    ],
+    "prompt_tokens": 11347,
+    "output_tokens": 481,
+    "seconds": 27.5,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[ADD_GATT_CHAR]: create the characteristics */",
+      "new": "  /* MIGRATE[ADD_GATT_CHAR]: create the characteristics */\n  uint16_t temp_handle = 0U;\n  init_status = aci_gatt_add_char(service_handle, UUID_TYPE_128, temperature_uuid_temp, TEMP_TEMP_LEN, CHAR_PROP_READ | CHAR_PROP_NOTIFY, ATTR_PERMISSION_NONE, 0U, 16U, 0U, &temp_handle);"
+     },
+     {
+      "file": "wb55_cubewb/App/integration_edits.json",
+      "op": "json_append",
+      "key": "edits",
+      "value": {
+       "file": "STM32_WPAN/App/app_ble.c",
+       "anchor": "/* USER CODE BEGIN Header */",
+       "text": "  /* MIGRATE[ADD_GATT_CHAR]: characteristic handle */\n  uint16_t temp_handle = 0U;"
+      }
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 38,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:44:66: error: passing argument 3 of 'aci_gatt_add_char' from incompatible pointer type [-Wincompatible-pointer-types]"
+    ],
+    "prompt_tokens": 11426,
+    "output_tokens": 499,
+    "seconds": 27.2,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[ADD_GATT_CHAR]: create the characteristics */",
+      "new": "  /* MIGRATE[ADD_GATT_CHAR]: create the characteristics */\n  uint16_t temp_handle = 0U;\n  init_status = aci_gatt_add_char(service_handle, UUID_TYPE_128, temperature_uuid_temp, TEMP_TEMP_LEN, CHAR_PROP_READ | CHAR_PROP_NOTIFY, ATTR_PERMISSION_NONE, 0U, 16U, 0U, &temp_handle);"
+     },
+     {
+      "file": "wb55_cubewb/App/integration_edits.json",
+      "op": "json_append",
+      "key": "edits",
+      "value": {
+       "file": "STM32_WPAN/App/app_ble.c",
+       "anchor": "/* USER CODE BEGIN Header */",
+       "text": "  /* MIGRATE[ADD_GATT_CHAR]: characteristic handle */\n  uint16_t temp_handle = 0U;"
+      }
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 37,
+    "failed_stage": "HOST_TESTS",
+    "diagnostics": [
+     "service: replay line 3: no recorded transition for ('aci_gatt_add_char', 'svc:f0debc9a785634127856341278563412', 'f1debc9a785634127856341278563412', 2, 18, 0, 0, 7, 0) in state adv=False, connected=False",
+     "chars: replay line 3: no recorded transition for ('aci_gatt_add_char', 'svc:f0debc9a785634127856341278563412', 'f1debc9a785634127856341278563412', 2, 18, 0, 0, 7, 0) in state adv=False, connected=False"
+    ],
+    "prompt_tokens": 11364,
+    "output_tokens": 303,
+    "seconds": 20.7,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[ADD_GATT_CHAR]: create the characteristics */",
+      "new": "  /* MIGRATE[ADD_GATT_CHAR]: create the characteristics */\n  uint16_t temp_handle = 0U;\n  init_status = aci_gatt_add_char(service_handle, UUID_TYPE_128, (Char_UUID_t*)&temperature_uuid_temp, TEMP_TEMP_LEN, CHAR_PROP_READ | CHAR_PROP_NOTIFY, ATTR_PERMISSION_NONE, 0U, 7U, 0U, &temp_handle);"
+     }
+    ]
+   }
+  ],
+  "passed": false
+ },
+ {
+  "arm": "b_full_plaimera",
+  "step": "MAP:UPDATE_CHAR_VALUE",
+  "type": "ONE_TO_ONE",
+  "base_already_passes": false,
+  "attempts": [
+   {
+    "n": 1,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 40,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:53:103: error: 'temp_value' undeclared (first use in this function)",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:80:103: error: 'temp_value' undeclared (first use in this function)",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:83:1: error: expected identifier or '(' before '{' token"
+    ],
+    "prompt_tokens": 11032,
+    "output_tokens": 462,
+    "seconds": 48.7,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[UPDATE_CHAR_VALUE]: defined initial values */",
+      "new": "  /* MIGRATE[UPDATE_CHAR_VALUE]: defined initial values */\n  init_status = aci_gatt_update_char_value(service_handle, temp_handle, 0U, TEMP_TEMP_LEN, (uint8_t*)&temp_value);"
+     },
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "int port_ble_update(tsvc_char_t c, const uint8_t *value, uint8_t len)",
+      "new": "int port_ble_update(tsvc_char_t c, const uint8_t *value, uint8_t len)\n{\n  (void)c;\n  (void)value;\n  (void)len;\n  init_status = aci_gatt_update_char_value(service_handle, temp_handle, 0U, TEMP_TEMP_LEN, (uint8_t*)&temp_value);\n  return init_status == BLE_STATUS_SUCCESS ? 0 : -1;\n}"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 38,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:81:103: error: 'temp_value' undeclared (first use in this function)",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:84:1: error: expected identifier or '(' before '{' token"
+    ],
+    "prompt_tokens": 11457,
+    "output_tokens": 465,
+    "seconds": 22.3,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[UPDATE_CHAR_VALUE]: defined initial values */",
+      "new": "  /* MIGRATE[UPDATE_CHAR_VALUE]: defined initial values */\n  static int16_t temp_value = 0;\n  init_status = aci_gatt_update_char_value(service_handle, temp_handle, 0U, TEMP_TEMP_LEN, (uint8_t*)&temp_value);"
+     },
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "int port_ble_update(tsvc_char_t c, const uint8_t *value, uint8_t len)",
+      "new": "int port_ble_update(tsvc_char_t c, const uint8_t *value, uint8_t len)\n{\n  (void)c;\n  (void)value;\n  (void)len;\n  init_status = aci_gatt_update_char_value(service_handle, temp_handle, 0U, TEMP_TEMP_LEN, (uint8_t*)&temp_value);\n  return init_status == BLE_STATUS_SUCCESS ? 0 : -1;\n}"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 34,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:53:18: error: unused variable 'temp_value' [-Werror=unused-variable]",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:80:103: error: 'temp_value' undeclared (first use in this function)",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:83:1: error: expected identifier or '(' before '{' token"
+    ],
+    "prompt_tokens": 11183,
+    "output_tokens": 402,
+    "seconds": 21.9,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[UPDATE_CHAR_VALUE]: defined initial values */",
+      "new": "  /* MIGRATE[UPDATE_CHAR_VALUE]: defined initial values */\n  static int16_t temp_value = 0;"
+     },
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "int port_ble_update(tsvc_char_t c, const uint8_t *value, uint8_t len)",
+      "new": "int port_ble_update(tsvc_char_t c, const uint8_t *value, uint8_t len)\n{\n  (void)c;\n  (void)value;\n  (void)len;\n  init_status = aci_gatt_update_char_value(service_handle, temp_handle, 0U, TEMP_TEMP_LEN, (uint8_t*)&temp_value);\n  return init_status == BLE_STATUS_SUCCESS ? 0 : -1;\n}"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "accepted": false,
+    "patch_errors": [
+     "edit 2: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "evidence": 38,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "patch not applied: edit 2: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "prompt_tokens": 11461,
+    "output_tokens": 430,
+    "seconds": 24.2,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[UPDATE_CHAR_VALUE]: defined initial values */",
+      "new": "  /* MIGRATE[UPDATE_CHAR_VALUE]: defined initial values */\n  static int16_t temp_value = 0;"
+     },
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "int port_ble_update(tsvc_char_t c, const uint8_t *value, uint8_t len)\n{\n  (void)c;\n  (void)value;\n  (void)len;\n  init_status = aci_gatt_update_char_value(service_handle, temp_handle, 0U, TEMP_TEMP_LEN, (uint8_t*)&temp_value);\n  return init_status == BLE_STATUS_SUCCESS ? 0 : -1;\n}",
+      "new": "int port_ble_update(tsvc_char_t c, const uint8_t *value, uint8_t len)\n{\n  (void)c;\n  (void)value;\n  (void)len;\n  init_status = aci_gatt_update_char_value(service_handle, temp_handle, 0U, TEMP_TEMP_LEN, (uint8_t*)&temp_value);\n  return init_status == BLE_STATUS_SUCCESS ? 0 : -3;"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "accepted": false,
+    "patch_errors": [
+     "edit 2: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "evidence": 39,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "patch not applied: edit 2: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "prompt_tokens": 11404,
+    "output_tokens": 471,
+    "seconds": 24.5,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[UPDATE_CHAR_VALUE]: defined initial values */",
+      "new": "  /* MIGRATE[UPDATE_CHAR_VALUE]: defined initial values */\n  static int16_t temp_value = 0;"
+     },
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "int port_ble_update(tsvc_char_t c, const uint8_t *value, uint8_t len)\n{\n  (void)c;\n  (void)value;\n  (void)len;\n  return -1;\n}",
+      "new": "int port_ble_update(tsvc_char_t c, const uint8_t *value, uint8_t len)\n{\n  (void)c;\n  (void)value;\n  (void)len;\n  init_status = aci_gatt_update_char_value(service_handle, temp_handle, 0U, TEMP_TEMP_LEN, (uint8_t*)&temp_value);\n  return init_status == BLE_STATUS_SUCCESS ? 0 : -1;\n}"
+     }
+    ]
+   }
+  ],
+  "passed": false
+ },
+ {
+  "arm": "b_full_plaimera",
+  "step": "MAP:ROUTE_STACK_EVENTS",
+  "type": "TRANSPORT_SHIFT",
+  "base_already_passes": false,
+  "attempts": [
+   {
+    "n": 1,
+    "accepted": false,
+    "patch_errors": [
+     "edit 1: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "evidence": 38,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "patch not applied: edit 1: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "prompt_tokens": 11097,
+    "output_tokens": 945,
+    "seconds": 41.6,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[ROUTE_STACK_EVENTS]: event handler */\n\n  void SVCCTL_InitCustomSvc(void)\n  {\n    /* MIGRATE[ROUTE_STACK_EVENTS]: register the event handler */\n    Service_UUID_t service_uuid;\n    memcpy(service_uuid.Service_UUID_128, temperature_uuid_service, 16);\n    init_status = aci_gatt_add_service(UUID_TYPE_128, &service_uuid,\n                                       PRIMARY_SERVICE, SERVICE_RECORDS,\n                                       &service_handle);\n    if (init_status != BLE_STATUS_SUCCESS) {\n      return;\n    }\n    Char_UUID_t char_uuid;\n    memcpy(char_uuid.Char_UUID_128, temperature_uuid_temp, 16);\n    init_status = aci_gatt_add_char(service_handle, UUID_TYPE_128, &char_uuid,\n                                     TEMP_TEMP_LEN, CHAR_PROP_READ | CHAR_PROP_NOTIFY,\n                                     ATTR_PERMISSION_NONE, GATT_NOTIFY_ATTRIBUTE_WRITE,\n                                     0x10, CHAR_VALUE_LEN_CONSTANT, &temp_handle);\n    if (init_status != BLE_STATUS_SUCCESS) {\n      return;\n    }\n\n    /* The application publishes the initial TEMP before advertising. */\n  }",
+      "new": "  /* MIGRATE[ROUTE_STACK_EVENTS]: event handler */\n  SVCCTL_RegisterSvcHandler(Custom_STM_ServiceEvent);\n\n  void SVCCTL_InitCustomSvc(void)\n  {\n    /* MIGRATE[ROUTE_STACK_EVENTS]: register the event handler */\n    Service_UUID_t service_uuid;\n    memcpy(service_uuid.Service_UUID_128, temperature_uuid_service, 16);\n    init_status = aci_gatt_add_service(UUID_TYPE_128, &service_uuid,\n                                       PRIMARY_SERVICE, SERVICE_RECORDS,\n                                       &service_handle);\n    if (init_status != BLE_STATUS_SUCCESS) {\n      return;\n    }\n    Char_UUID_t char_uuid;\n    memcpy(char_uuid.Char_UUID_128, temperature_uuid_temp, 16);\n    init_status = aci_gatt_add_char(service_handle, UUID_TYPE_128, &char_uuid,\n                                     TEMP_TEMP_LEN, CHAR_PROP_READ | CHAR_PROP_NOTIFY,\n                                     ATTR_PERMISSION_NONE, GATT_NOTIFY_ATTRIBUTE_WRITE,\n                                     0x10, CHAR_VALUE_LEN_CONSTANT, &temp_handle);\n    if (init_status != BLE_STATUS_SUCCESS) {\n      return;\n    }\n\n    /* The application publishes the initial TEMP before advertising. */\n  }\n\n  void Custom_STM_ServiceEvent(SVC_CTL_eEvtType_t evtType, SVC_CTL_pEvtData_t pEvtData)\n  {\n    switch (evtType) {\n      case SVC_CTL_EVT_GATT_ATTRIBUTE_MODIFIED:\n        {\n          const evt_gatt_attr_modified_t *pEvt = pEvtData;\n          if (pEvt->attr_handle == temp_handle) {\n            on_attribute_modified((const void *)pEvt->data);\n          }\n        }\n        break;\n      default:\n        break;\n    }\n  }"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "accepted": false,
+    "patch_errors": [
+     "edit 1: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "evidence": 39,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "patch not applied: edit 1: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "prompt_tokens": 11962,
+    "output_tokens": 841,
+    "seconds": 38.4,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[ROUTE_STACK_EVENTS]: event handler */\n\n  void SVCCTL_InitCustomSvc(void)\n  {\n    /* MIGRATE[ROUTE_STACK_EVENTS]: register the event handler */\n    Service_UUID_t service_uuid;\n    memcpy(service_uuid.Service_UUID_128, temperature_uuid_service, 16);\n    init_status = aci_gatt_add_service(UUID_TYPE_128, &service_uuid,\n                                       PRIMARY_SERVICE, SERVICE_RECORDS,\n                                       &service_handle);\n    if (init_status != BLE_STATUS_SUCCESS) {\n      return;\n    }\n    Char_UUID_t char_uuid;\n    memcpy(char_uuid.Char_UUID_128, temperature_uuid_temp, 16);\n    init_status = aci_gatt_add_char(service_handle, UUID_TYPE_128, &char_uuid,\n                                     TEMP_TEMP_LEN, CHAR_PROP_READ | CHAR_PROP_NOTIFY,\n                                     ATTR_PERMISSION_NONE, GATT_NOTIFY_ATTRIBUTE_WRITE,\n                                     0x10, CHAR_VALUE_LEN_CONSTANT, &temp_handle);\n    if (init_status != BLE_STATUS_SUCCESS) {\n      return;\n    }\n\n    /* The application publishes the initial TEMP before advertising. */\n  }",
+      "new": "  /* MIGRATE[ROUTE_STACK_EVENTS]: event handler */\n  SVCCTL_RegisterSvcHandler(Custom_STM_ServiceEvent);\n\n  void SVCCTL_InitCustomSvc(void)\n  {\n    /* MIGRATE[ROUTE_STACK_EVENTS]: register the event handler */\n    Service_UUID_t service_uuid;\n    memcpy(service_uuid.Service_UUID_128, temperature_uuid_service, 16);\n    init_status = aci_gatt_add_service(UUID_TYPE_128, &service_uuid,\n                                       PRIMARY_SERVICE, SERVICE_RECORDS,\n                                       &service_handle);\n    if (init_status != BLE_STATUS_SUCCESS) {\n      return;\n    }\n    Char_UUID_t char_uuid;\n    memcpy(char_uuid.Char_UUID_128, temperature_uuid_temp, 16);\n    init_status = aci_gatt_add_char(service_handle, UUID_TYPE_128, &char_uuid,\n                                     TEMP_TEMP_LEN, CHAR_PROP_READ | CHAR_PROP_NOTIFY,\n                                     ATTR_PERMISSION_NONE, GATT_NOTIFY_ATTRIBUTE_WRITE,\n                                     0x10, CHAR_VALUE_LEN_CONSTANT, &temp_handle);\n    if (init_status != BLE_STATUS_SUCCESS) {\n      return;\n    }\n\n    /* The application publishes the initial TEMP before advertising. */\n  }\n\n  void Custom_STM_ServiceEvent(SVC_CTL_eEvtType_t evtType, SVC_CTL_pEvtData_t pEvtData)\n  {\n    switch (evtType) {\n      case SVC_CTL_EVT_GATT_ATTRIBUTE_MODIFIED:\n        {\n          const evt_gatt_attr_modified_t *pEvt = pEvtData;\n          if (pEvt->attr_handle == temp_handle) {\n            on_attribute_modified((const void *)pEvt->data);\n          }\n        }\n        break;\n      default:\n        break;\n    }\n  }"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "accepted": false,
+    "patch_errors": [
+     "edit 1: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "evidence": 39,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "patch not applied: edit 1: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "prompt_tokens": 11983,
+    "output_tokens": 847,
+    "seconds": 63.0,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[ROUTE_STACK_EVENTS]: register the event handler */\n  Service_UUID_t service_uuid;\n  memcpy(service_uuid.Service_UUID_128, temperature_uuid_service, 16);\n  init_status = aci_gatt_add_service(UUID_TYPE_128, &service_uuid,\n                                     PRIMARY_SERVICE, SERVICE_RECORDS,\n                                     &service_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n  Char_UUID_t char_uuid;\n  memcpy(char_uuid.Char_UUID_120, temperature_uuid_temp, 16);\n  init_status = aci_gatt_add_char(service_handle, UUID_TYPE_128, &char_uuid,\n                                  TEMP_TEMP_LEN, CHAR_PROP_READ | CHAR_PROP_NOTIFY,\n                                  ATTR_PERMISSION_NONE, GATT_NOTIFY_ATTRIBUTE_WRITE,\n                                  0x10, CHAR_VALUE_LEN_CONSTANT, &temp_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n\n  /* The application publishes the initial TEMP before advertising. */",
+      "new": "  /* MIGRATE[ROUTE_STACK_EVENTS]: register the event handler */\n  Service_UUID_t service_uuid;\n  memcpy(service_uuid.Service_UUID_128, temperature_uuid_service, 16);\n  init_status = aci_gatt_add_service(UUID_TYPE_128, &service_uuid,\n                                     PRIMARY_SERVICE, SERVICE_RECORDS,\n                                     &service_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n  Char_UUID_t char_uuid;\n  memcpy(char_uuid.Char_UUID_128, temperature_uuid_temp, 16);\n  init_status = aci_gatt_add_char(service_handle, UUID_TYPE_128, &char_uuid,\n                                  TEMP_TEMP_LEN, CHAR_PROP_READ | CHAR_PROP_NOTIFY,\n                                  ATTR_PERMISSION_NONE, GATT_NOTIFY_ATTRIBUTE_WRITE,\n                                  0x10, CHAR_VALUE_LEN_CONSTANT, &temp_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n\n  /* The application publishes the initial TEMP before advertising. */"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 39,
+    "failed_stage": "STATIC",
+    "diagnostics": [
+     "MAP:ROUTE_STACK_EVENTS: target realization SVCCTL_RegisterSvcHandler is not used by the candidate"
+    ],
+    "prompt_tokens": 11759,
+    "output_tokens": 621,
+    "seconds": 131.8,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[ROUTE_STACK_EVENTS]: register the event handler */\n  Service_UUID_t service_uuid;\n  memcpy(service_uuid.Service_UUID_128, temperature_uuid_service, 16);\n  init_status = aci_gatt_add_service(UUID_TYPE_128, &service_uuid,\n                                     PRIMARY_SERVICE, SERVICE_RECORDS,\n                                     &service_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n  Char_UUID_t char_uuid;\n  memcpy(char_uuid.Char_UUID_128, temperature_uuid_temp, 16);\n  init_status = aci_gatt_add_char(service_handle, UUID_TYPE_128, &char_uuid,\n                                  TEMP_TEMP_LEN, CHAR_PROP_READ | CHAR_PROP_NOTIFY,\n                                  ATTR_PERMISSION_NONE, GATT_NOTIFY_ATTRIBUTE_WRITE,\n                                  0x10, CHAR_VALUE_LEN_CONSTANT, &temp_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n\n  /* The application publishes the initial TEMP before advertising. */",
+      "new": "  /* MIGRATE[ROUTE_STACK_EVENTS]: register the event handler */\n  Service_UUID_t service_uuid;\n  memcpy(service_uuid.Service_UUID_128, temperature_uuid_service, 16);\n  init_status = aci_gatt_add_service(UUID_TYPE_128, &service_uuid,\n                                     PRIMARY_SERVICE, SERVICE_RECORDS,\n                                     &service_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n  Char_UUID_t char_uuid;\n  memcpy(char_uuid.Char_UUID_128, temperature_uuid_temp, 16);\n  init_status = aci_gatt_add_char(service_handle, UUID_TYPE_128, &char_uuid,\n                                  TEMP_TEMP_LEN, CHAR_PROP_READ | CHAR_PROP_NOTIFY,\n                                  ATTR_PERMISSION_NONE, GATT_NOTIFY_ATTRIBUTE_WRITE,\n                                  0x10, CHAR_VALUE_LEN_CONSTANT, &temp_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n\n  /* The application publishes the initial TEMP before advertising. */"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 39,
+    "failed_stage": "STATIC",
+    "diagnostics": [
+     "MAP:ROUTE_STACK_EVENTS: target realization SVCCTL_RegisterSvcHandler is not used by the candidate"
+    ],
+    "prompt_tokens": 11761,
+    "output_tokens": 821,
+    "seconds": 36.0,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[ROUTE_STACK_EVENTS]: register the event handler */\n  Service_UUID_t service_uuid;\n  memcpy(service_uuid.Service_UUID_128, temperature_uuid_service, 16);\n  init_status = aci_gatt_add_service(UUID_TYPE_128, &service_uuid,\n                                     PRIMARY_SERVICE, SERVICE_RECORDS,\n                                     &service_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n  Char_UUID_t char_uuid;\n  memcpy(char_uuid.Char_UUID_128, temperature_uuid_temp, 16);\n  init_status = aci_gatt_add_char(service_handle, UUID_TYPE_128, &char_uuid,\n                                  TEMP_TEMP_LEN, CHAR_PROP_READ | CHAR_PROP_NOTIFY,\n                                  ATTR_PERMISSION_NONE, GATT_NOTIFY_ATTRIBUTE_WRITE,\n                                  0x10, CHAR_VALUE_LEN_CONSTANT, &temp_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n\n  /* The application publishes the initial TEMP before advertising. */",
+      "new": "  /* MIGRATE[ROUTE_STACK_EVENTS]: register the event handler */\n  Service_UUID_t service_uuid;\n  memcpy(service_uuid.Service_UUID_128, temperature_uuid_service, 16);\n  init_status = aci_gatt_add_service(UUID_TYPE_128, &service_uuid,\n                                     PRIMARY_SERVICE, SERVICE_RECORDS,\n                                     &service_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n  Char_UUID_t char_uuid;\n  memcpy(char_uuid.Char_UUID_128, temperature_uuid_temp, 16);\n  init_status = aci_gatt_add_char(service_handle, UUID_TYPE_128, &char_uuid,\n                                  TEMP_TEMP_LEN, CHAR_PROP_READ | CHAR_PROP_NOTIFY,\n                                  ATTR_PERMISSION_NONE, GATT_NOTIFY_ATTRIBUTE_WRITE,\n                                  0x10, CHAR_VALUE_LEN_CONSTANT, &temp_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n\n  /* The application publishes the initial TEMP before advertising. */"
+     },
+     {
+      "file": "wb55_cubewb/App/integration_edits.json",
+      "op": "json_append",
+      "key": "edits",
+      "value": {
+       "file": "STM32_WPAN/App/app_ble.c",
+       "anchor": "/* USER CODE BEGIN EVT_BLUE_GAP_PROCEDURE_COMPLETE */",
+       "text": "  /* MIGRATE[ROUTE_STACK_EVENTS]: forward connection events */\n  Custom_APP_Notification(&HandleNotification);"
+      }
+     }
+    ]
+   }
+  ],
+  "passed": false
+ },
+ {
+  "arm": "b_full_plaimera",
+  "step": "MAP:DECODE_ATTRIBUTE_MODIFIED",
+  "type": "ONE_TO_ONE",
+  "base_already_passes": false,
+  "attempts": [
+   {
+    "n": 1,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 50,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:42:24: error: request for member 'p_data' in something not a structure or union",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:45:9: error: unknown type name 'evt_gatt_attr_modified_IDB05A1'",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:45:46: error: 'evt_gatt_attr_modified_IDB05A1' undeclared (first use in this function)",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:45:78: error: expected expression before ')' token"
+    ],
+    "prompt_tokens": 11946,
+    "output_tokens": 387,
+    "seconds": 22.7,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[DECODE_ATTRIBUTE_MODIFIED]: CCCD writes */",
+      "new": "  /* MIGRATE[DECODE_ATTRIBUTE_MODIFIED]: CCCD writes */\n  if (blecore_evt->data.p_data == NULL) {\n    return SVCCTL_EvtNotAck;\n  }\n  const evt_gatt_attr_modified_IDB05A1 *m = (evt_gatt_attr_modified_IDB05A1 *)blecore_evt->data.p_data;\n  if (m->data_length < 1u) {\n    return SVCCTL_EvtNotAck;\n  }\n  const bool notify = (m->att_data[0] & 0x01u) != 0u;\n  if (m->attr_handle == (uint16_t)(temp_handle + CCCD_OFFSET)) {\n    tsvc_on_cccd(TSVC_TEMP, notify);\n  }\n  return SVCCTL_EvtAckFlowEnable;"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 58,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:42:24: error: request for member 'p_data' in something not a structure or union",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:45:110: error: request for member 'p_data' in something not a structure or union",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:46:10: error: 'aci_gatt_attribute_modified_event_rp0' has no member named 'data_length'; did you mean 'Attr_Data_Length'?",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:49:27: error: 'aci_gatt_attribute_modified_event_rp0' has no member named 'att_data'; did you mean 'Attr_Data'?"
+    ],
+    "prompt_tokens": 12275,
+    "output_tokens": 426,
+    "seconds": 24.5,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[DECODE_ATTRIBUTE_MODIFIED]: CCCD writes */",
+      "new": "  /* MIGRATE[DECODE_ATTRIBUTE_MODIFIED]: CCCD writes */\n  if (blecore_evt->data.p_data == NULL) {\n    return SVCCTL_EvtNotAck;\n  }\n  const aci_gatt_attribute_modified_event_rp0 *m = (aci_gatt_attribute_modified_event_rp0 *)blecore_evt->data.p_data;\n  if (m->data_length < 1u) {\n    return SVCCTL_EvtNotAck;\n  }\n  const bool notify = (m->att_data[0] & 0x01u) != 0u;\n  if (m->attr_handle == (uint16_t)(temp_handle + CCCD_OFFSET)) {\n    tsvc_on_cccd(TSVC_TEMP, notify);\n  }\n  return SVCCTL_EvtAckFlowEnable;"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 58,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:42:24: error: request for member 'p_data' in something not a structure or union",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:45:110: error: request for member 'p_data' in something not a structure or union",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:50:50: error: 'CCCD_OFFSET' undeclared (first use in this function)"
+    ],
+    "prompt_tokens": 12246,
+    "output_tokens": 437,
+    "seconds": 25.8,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[DECODE_ATTRIBUTE_MODIFIED]: CCCD writes */\n  return SVCCTL_EvtNotAck;",
+      "new": "  /* MIGRATE[DECODE_ATTRIBUTE_MODIFIED]: CCCD writes */\n  if (blecore_evt->data.p_data == NULL) {\n    return SVCCTL_EvtNotAck;\n  }\n  const aci_gatt_attribute_modified_event_rp0 *m = (aci_gatt_attribute_modified_event_rp0 *)blecore_evt->data.p_data;\n  if (m->Attr_Data_Length < 1u) {\n    return SVCCTL_EvtNotAck;\n  }\n  const bool notify = (m->Attr_Data[0] & 0x01u) != 0u;\n  if (m->Attr_Handle == (uint16_t)(temp_handle + CCCD_OFFSET)) {\n    tsvc_on_cccd(TSVC_TEMP, notify);\n  }\n  return SVCCTL_EvtAckFlowEnable;"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 48,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:42:24: error: request for member 'p_data' in something not a structure or union",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:45:110: error: request for member 'p_data' in something not a structure or union",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:50:50: error: 'CCCD_OFFSET' undeclared (first use in this function)"
+    ],
+    "prompt_tokens": 11732,
+    "output_tokens": 438,
+    "seconds": 25.1,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[DECODE_ATTRIBUTE_MODIFIED]: CCCD writes */\n  return SVCCTL_EvtNotAck;",
+      "new": "  /* MIGRATE[DECODE_ATTRIBUTE_MODIFIED]: CCCD writes */\n  if (blecore_evt->data.p_data == NULL) {\n    return SVCCTL_EvtNotAck;\n  }\n  const aci_gatt_attribute_modified_event_rp0 *m = (aci_gatt_attribute_modified_event_rp0 *)blecore_evt->data.p_data;\n  if (m->Attr_Data_Length < 1u) {\n    return SVCCTL_EvtNotAck;\n  }\n  const bool notify = (m->Attr_Data[0] & 0x01u) != 0u;\n  if (m->Attr_Handle == (uint16_t)(temp_handle + CCCD_OFFSET)) {\n    tsvc_on_cccd(TSVC_TEMP, notify);\n  }\n  return SVCCTL_EvtAckFlowEnable;"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "accepted": false,
+    "patch_errors": [],
+    "evidence": 58,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:42:24: error: request for member 'p_data' in something not a structure or union",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:45:110: error: request for member 'p_data' in something not a structure or union",
+     "cross build: build/project/STM32_WPAN/App/custom_stm.c:50:50: error: 'CCCD_OFFSET' undeclared (first use in this function)"
+    ],
+    "prompt_tokens": 12282,
+    "output_tokens": 433,
+    "seconds": 25.5,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[DECODE_ATTRIBUTE_MODIFIED]: CCCD writes */\n  return SVCCTL_EvtNotAck;",
+      "new": "  /* MIGRATE[DECODE_ATTRIBUTE_MODIFIED]: CCCD writes */\n  if (blecore_evt->data.p_data == NULL) {\n    return SVCCTL_EvtNotAck;\n  }\n  const aci_gatt_attribute_modified_event_rp0 *m = (aci_gatt_attribute_modified_event_rp0 *)blecore_evt->data.p_data;\n  if (m->Attr_Data_Length < 1u) {\n    return SVCCTL_EvtNotAck;\n  }\n  const bool notify = (m->Attr_Data[0] & 0x01u) != 0u;\n  if (m->Attr_Handle == (uint16_t)(temp_handle + CCCD_OFFSET)) {\n    tsvc_on_cccd(TSVC_TEMP, notify);\n  }\n  return SVCCTL_EvtAckFlowEnable;"
+     }
+    ]
+   }
+  ],
+  "passed": false
+ },
+ {
+  "arm": "b_full_plaimera",
+  "step": "MAP:START_ADVERTISING",
+  "type": "TRANSPORT_SHIFT",
+  "base_already_passes": false,
+  "attempts": [
+   {
+    "n": 1,
+    "accepted": false,
+    "patch_errors": [
+     "edit 1: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "evidence": 36,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "patch not applied: edit 1: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "prompt_tokens": 11315,
+    "output_tokens": 895,
+    "seconds": 42.0,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[START_ADVERTISING]: definitions */\n\n  static tBleStatus init_status = BLE_STATUS_FAILED;\n  static uint16_t service_handle;\n  static uint16_t temp_handle;\n  /* MIGRATE[START_ADVERTISING]: state */",
+      "new": "  /* MIGRATE[START_ADVERTISING]: definitions */\n  static tBleStatus init_status = BLE_STATUS_FAILED;\n  static uint16_t service_handle;\n  static uint16_t temp_handle;\n  static bool adv_pending = true;\n  static uint32_t adv_refused_ms = 0;\n  static bool adv_attempted = false;\n  /* MIGRATE[START_ADVERTISING]: state */"
+     },
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "void Custom_STM_Advertise(void)\n{\n  /* MIGRATE[START_ADVERTISING]: advertise */\n}",
+      "new": "void Custom_STM_Advertise(void)\n{\n  /* MIGRATE[START_ADVERTISING]: advertise */\n  aci_gap_set_discoverable(ADV_TYPE_CONNECTABLE_DISCOVERABLE, 160, 240, OWN_ADDRESS_PUBLIC, ADV_FILTER_ALLOW_SCAN_ANY_ANY, 0, NULL, 0, NULL, 160, 240);\n}"
+     },
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "void Custom_STM_Process(uint32_t now_ms, bool connected)\n{\n  /* MIGRATE[START_ADVERTISING]: retries */\n  (void)now_ms;\n  (void)connected;\n}",
+      "new": "void Custom_STM_Process(uint32_t now_ms, bool connected)\n{\n  /* MIGRATE[START_ADVERTISING]: retries */\n  if (!adv_pending || link_up || fault) {\n    return;\n  }\n  if (adv_attempted && (uint32_t)(now_ms - adv_refused_ms) < 1000) {\n    return;\n  }\n  adv_attempted = true;\n  adv_refused_ms = now_ms;\n  if (start_advertising() == BLE_STATUS_SUCCESS) {\n    adv_pending = false;\n  }\n}"
+     },
+     {
+      "file": "wb55_cubewb/App/integration_edits.json",
+      "op": "json_append",
+      "key": "edits",
+      "value": {
+       "file": "STM32_WPAN/App/app_ble.c",
+       "anchor": "/* USER CODE BEGIN APP_BLE_Init_2 */",
+       "text": "  /* MIGRATE[START_ADVERTISING]: call advertise */\n  Adv_Request(APP_BLE_FAST_ADV);"
+      }
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "accepted": false,
+    "patch_errors": [
+     "edit 1: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "evidence": 36,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "patch not applied: edit 1: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "prompt_tokens": 12059,
+    "output_tokens": 890,
+    "seconds": 42.0,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[START_ADVERTISING]: definitions */\n\n  static tBleStatus init_status = BLE_STATUS_FAILED;\n  static uint16_t service_handle;\n  static uint16_t temp_handle;\n  /* MIGRATE[START_ADVERTISING]: state */",
+      "new": "  /* MIGRATE[START_ADVERTISING]: definitions */\n  static tBleStatus init_status = BLE_STATUS_FAILED;\n  static uint16_t service_handle;\n  static uint16_t temp_handle;\n  static bool adv_pending = true;\n  static uint32_t adv_refused_ms = 0;\n  static bool adv_attempted = false;\n  /* MIGRATE[START_ADVERTISING]: state */"
+     },
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "void Custom_STM_Advertise(void)\n{\n  /* MIGRATE[START_ADVERTISING]: advertise */\n}",
+      "new": "void Custom_STM_Advertise(void)\n{\n  /* MIGRATE[START_ADVERTISING]: advertise */\n  aci_gap_set_discoverable(ADV_TYPE_CONNECTABLE_DISCOVERABLE, 160, 240, OWN_ADDRESS_PUBLIC, ADV_FILTER_ALLOW_SCAN_ANY_ANY, 0, NULL, 0, NULL, 160, 240);\n}"
+     },
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "void Custom_STM_Process(uint32_t now_ms, bool connected)\n{\n  /* MIGRATE[START_ADVERTISING]: retries */\n  (void)now_ms;\n  (void)connected;\n}",
+      "new": "void Custom_STM_Process(uint32_t now_ms, bool connected)\n{\n  /* MIGRATE[START_ADVERTISING]: retries */\n  if (!adv_pending || link_up || fault) {\n    return;\n  }\n  if (adv_attempted && (uint32_t)(now_ms - adv_refused_ms) < 1000) {\n    return;\n  }\n  adv_attempted = true;\n  adv_refused_ms = now_ms;\n  if (start_advertising() == BLE_STATUS_SUCCESS) {\n    adv_pending = false;\n  }\n}"
+     },
+     {
+      "file": "wb55_cubewb/App/integration_edits.json",
+      "op": "json_append",
+      "key": "edits",
+      "value": {
+       "file": "STM32_WPAN/App/app_ble.c",
+       "anchor": "/* USER CODE BEGIN APP_BLE_Init_2 */",
+       "text": "  /* MIGRATE[START_ADVERTISING]: call advertise */\n  Adv_Request(APP_BLE_FAST_ADV);"
+      }
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "accepted": false,
+    "patch_errors": [
+     "edit 1: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "evidence": 36,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "patch not applied: edit 1: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "prompt_tokens": 12104,
+    "output_tokens": 893,
+    "seconds": 42.4,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[START_ADVERTISING]: definitions */\n\n  static tBleStatus init_status = BLE_STATUS_FAILED;\n  static uint16_t service_handle;\n  static uint16_t temp_handle;\n  /* MIGRATE[START_ADVERTISING]: state */",
+      "new": "  /* MIGRATE[START_ADVERTISING]: definitions */\n  static tBleStatus init_status = BLE_STATUS_FAILED;\n  static uint16_t service_handle;\n  static uint16_t temp_handle;\n  static bool adv_pending = true;\n  static uint32_t adv_refused_ms = 0;\n  static bool adv_attempted = false;\n  /* MIGRATE[START_ADVERTISING]: state */"
+     },
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "void Custom_STM_Advertise(void)\n{\n  /* MIGRATE[START_ADVERTISING]: advertise */\n}",
+      "new": "void Custom_STM_Advertise(void)\n{\n  /* MIGRATE[START_ADVERTISING]: advertise */\n  aci_gap_set_discoverable(ADV_TYPE_CONNECTABLE_DISCOVERABLE, 160, 240, OWN_ADDRESS_PUBLIC, ADV_FILTER_ALLOW_SCAN_ANY_ANY, 0, NULL, 0, NULL, 160, 240);\n}"
+     },
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "void Custom_STM_Process(uint32_t now_ms, bool connected)\n{\n  /* MIGRATE[START_ADVERTISING]: retries */\n  (void)now_ms;\n  (void)connected;\n}",
+      "new": "void Custom_STM_Process(uint32_t now_ms, bool connected)\n{\n  /* MIGRATE[START_ADVERTISING]: retries */\n  if (!adv_pending || link_up || fault) {\n    return;\n  }\n  if (adv_attempted && (uint32_t)(now_ms - adv_refused_ms) < 1000) {\n    return;\n  }\n  adv_attempted = true;\n  adv_refused_ms = now_ms;\n  if (start_advertising() == BLE_STATUS_SUCCESS) {\n    adv_pending = false;\n  }\n}"
+     },
+     {
+      "file": "wb55_cubewb/App/integration_edits.json",
+      "op": "json_append",
+      "key": "edits",
+      "value": {
+       "file": "STM32_WPAN/App/app_ble.c",
+       "anchor": "/* USER CODE BEGIN APP_BLE_Init_2 */",
+       "text": "  /* MIGRATE[START_ADVERTISING]: call advertise */\n  Adv_Request(APP_BLE_FAST_ADV);"
+      }
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "accepted": false,
+    "patch_errors": [
+     "edit 1: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "evidence": 36,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "patch not applied: edit 1: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "prompt_tokens": 12116,
+    "output_tokens": 946,
+    "seconds": 44.3,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[START_ADVERTISING]: definitions */\n\n  static tBleStatus init_status = BLE_STATUS_FAILED;\n  static uint16_t service_handle;\n  static uint16_t temp_handle;\n  /* MIGRATE[START_ADVERTISING]: state */",
+      "new": "  /* MIGRATE[START_ADVERTISING]: definitions */\n  static tBleStatus init_status = BLE_STATUS_FAILED;\n  static uint16_t service_handle;\n  static uint16_t temp_handle;\n  static bool adv_pending = true;\n  static uint32_t adv_refused_ms = 0;\n  static bool adv_attempted = false;\n  /* MIGRATE[START_ADVERTISING]: state */"
+     },
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "void Custom_STM_Advertise(void)\n{\n  /* MIGRATE[START_ADVERTISING]: advertise */\n}",
+      "new": "void Custom_STM_Advertise(void)\n{\n  /* MIGRATE[START_ADVERTISING]: advertise */\n  aci_gap_set_discoverable(ADV_TYPE_CONNECTABLE_DISCOVERABLE, 160, 240, OWN_ADDRESS_PUBLIC, ADV_FILTER_ALLOW_SCAN_ANY_ANY, 0, NULL, 0, NULL, 160, 240);\n}"
+     },
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "void Custom_STM_Process(uint32_t now_ms, bool connected)\n{\n  /* MIGRATE[START_ADVERTISING]: retries */\n  (void)now_ms;\n  (void)connected;\n}",
+      "new": "void Custom_STM_Process(uint32_t now_ms, bool connected)\n{\n  /* MIGRATE[START_ADVERTISING]: retries */\n  if (!adv_pending || link_up || fault) {\n    return;\n  }\n  if (adv_attempted && (uint32_t)(now_ms - adv_refused_ms) < 1000) {\n    return;\n  }\n  adv_attempted = true;\n  adv_refused_ms = now_ms;\n  if (start_advertising() == BLE_STATUS_SUCCESS) {\n    adv_pending = false;\n  }\n}"
+     },
+     {
+      "file": "wb55_cubewb/App/integration_edits.json",
+      "op": "json_append",
+      "key": "edits",
+      "value": {
+       "file": "STM32_WPAN/App/app_ble.c",
+       "anchor": "/* USER CODE BEGIN APP_BLE_Init_2 */",
+       "text": "  /* MIGRATE[START_ADVERTISING]: call advertise */\n  Adv_Request(APP_BLE_FAST_ADV);"
+      }
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "accepted": false,
+    "patch_errors": [
+     "edit 1: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "evidence": 36,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "patch not applied: edit 1: old text found 0 times in wb55_cubewb/App/custom_stm.c"
+    ],
+    "prompt_tokens": 12110,
+    "output_tokens": 887,
+    "seconds": 42.2,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "  /* MIGRATE[START_ADVERTISING]: definitions */\n\n  static tBleStatus init_status = BLE_STATUS_FAILED;\n  static uint16_t service_handle;\n  static uint16_t temp_handle;\n  /* MIGRATE[START_ADVERTISING]: state */",
+      "new": "  /* MIGRATE[START_ADVERTISING]: definitions */\n  static tBleStatus init_status = BLE_STATUS_FAILED;\n  static uint16_t service_handle;\n  static uint16_t temp_handle;\n  static bool adv_pending = true;\n  static uint32_t adv_refused_ms = 0;\n  static bool adv_attempted = false;\n  /* MIGRATE[START_ADVERTISING]: state */"
+     },
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "void Custom_STM_Advertise(void)\n{\n  /* MIGRATE[START_ADVERTISING]: advertise */\n}",
+      "new": "void Custom_STM_Advertise(void)\n{\n  /* MIGRATE[START_ADVERTISING]: advertise */\n  aci_gap_set_discoverable(ADV_TYPE_CONNECTABLE_DISCOVERABLE, 160, 240, OWN_ADDRESS_PUBLIC, ADV_FILTER_ALLOW_SCAN_ANY_ANY, 0, NULL, 0, NULL, 160, 240);\n}"
+     },
+     {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "op": "replace",
+      "old": "void Custom_STM_Process(uint32_t now_ms, bool connected)\n{\n  /* MIGRATE[START_ADVERTISING]: retries */\n  (void)now_ms;\n  (void)connected;\n}",
+      "new": "void Custom_STM_Process(uint32_t now_ms, bool connected)\n{\n  /* MIGRATE[START_ADVERTISING]: retries */\n  if (!adv_pending || link_up || fault) {\n    return;\n  }\n  if (adv_attempted && (uint32_t)(now_ms - adv_refused_ms) < 1000) {\n    return;\n  }\n  adv_attempted = true;\n  adv_refused_ms = now_ms;\n  if (start_advertising() == BLE_STATUS_SUCCESS) {\n    adv_pending = false;\n  }\n}"
+     },
+     {
+      "file": "wb55_cubewb/App/integration_edits.json",
+      "op": "json_append",
+      "key": "edits",
+      "value": {
+       "file": "STM32_WPAN/App/app_ble.c",
+       "anchor": "/* USER CODE BEGIN APP_BLE_Init_2 */",
+       "text": "  /* MIGRATE[START_ADVERTISING]: call advertise */\n  Adv_Request(APP_BLE_FAST_ADV);"
+      }
+     }
+    ]
+   }
+  ],
+  "passed": false
+ },
+ {
+  "arm": "b_full_plaimera",
+  "step": "MAP:APP_TICK",
+  "type": "TRANSPORT_SHIFT",
+  "base_already_passes": false,
+  "attempts": [
+   {
+    "n": 1,
+    "accepted": false,
+    "patch_errors": [
+     "edit 2: old text found 0 times in wb55_cubewb/App/custom_app.c"
+    ],
+    "evidence": 60,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "patch not applied: edit 2: old text found 0 times in wb55_cubewb/App/custom_app.c"
+    ],
+    "prompt_tokens": 12159,
+    "output_tokens": 761,
+    "seconds": 38.8,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_app.c",
+      "op": "replace",
+      "old": "void Custom_APP_Init(void)\n{\n  board_wb55_init();\n  /* MIGRATE[APP_TICK]: start the application */\n}",
+      "new": "void Custom_APP_Init(void)\n{\n  board_wb55_init();\n  /* MIGRATE[APP_TICK]: start the application */\n  HW_TS_Create(CFG_TASK_TEMPERATURE_TICK_ID, NULL, HW_TS_MODE_REPEAT, Custom_APP_Tick);\n}"
+     },
+     {
+      "file": "wb55_cubewb/App/custom_app.c",
+      "op": "replace",
+      "old": "void Custom_APP_Tick(void)\n{\n  /* MIGRATE[APP_TICK]: application tick */\n  temperature_step(HAL_GetTick());\n  UTIL_SEQ_SetTask(UTIL_SEQ_ID_0, 0);\n}",
+      "new": "void Custom_APP_Tick(void)\n{\n  /* MIGRATE[APP_TICK]: application tick */\n  temperature_step(HAL_GetTick());\n  UTIL_SEQ_SetTask(UTIL_SEQ_ID_0, 0);\n}"
+     },
+     {
+      "file": "wb55_cubewb/App/integration_edits.json",
+      "op": "json_append",
+      "key": "edits",
+      "value": {
+       "file": "STM32_WPAN/App/app_ble.c",
+       "anchor": "/* USER CODE BEGIN APP_BLE_Init_2 */",
+       "text": "  Custom_STM_Advertise();   /* temperature: name and 128-bit service UUID */"
+      }
+     },
+     {
+      "file": "wb55_cubewb/App/integration_edits.json",
+      "op": "json_append",
+      "key": "edits",
+      "value": {
+       "file": "STM32_WPAN/App/app_ble.c",
+       "anchor": "/* USER CODE BEGIN EVT_DISCONN_COMPLETE */",
+       "text": "      Custom_STM_Advertise();   /* temperature: same data after every disconnect */"
+      }
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "accepted": false,
+    "patch_errors": [
+     "wb55_cubewb/App/integration_edits.json: integration entry 5: duplicate SDK insertion. Keep only one copy of this edit",
+     "wb55_cubewb/App/integration_edits.json: integration entry 6: duplicate SDK insertion. Keep only one copy of this edit"
+    ],
+    "evidence": 62,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "patch not applied: wb55_cubewb/App/integration_edits.json: integration entry 5: duplicate SDK insertion. Keep only one copy of this edit",
+     "patch not applied: wb55_cubewb/App/integration_edits.json: integration entry 6: duplicate SDK insertion. Keep only one copy of this edit"
+    ],
+    "prompt_tokens": 12097,
+    "output_tokens": 520,
+    "seconds": 28.6,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_app.c",
+      "op": "replace",
+      "old": "void Custom_APP_Init(void)\n{\n  board_wb55_init();\n  /* MIGRATE[APP_TICK]: start the application */\n}",
+      "new": "void Custom_APP_Init(void)\n{\n  board_wb55_init();\n  /* MIGRATE[APP_TICK]: start the application */\n  HW_TS_Create(CFG_TASK_TEMPERATURE_TICK_ID, NULL, HW_TS_MODE_REPEAT, Custom_APP_Tick);\n}"
+     },
+     {
+      "file": "wb55_cubewb/App/integration_edits.json",
+      "op": "json_append",
+      "key": "edits",
+      "value": {
+       "file": "STM32_WPAN/App/app_ble.c",
+       "anchor": "/* USER CODE BEGIN APP_BLE_Init_2 */",
+       "text": "  Custom_STM_Advertise();   /* temperature: name and 128-bit service UUID */"
+      }
+     },
+     {
+      "file": "wb55_cubewb/App/integration_edits.json",
+      "op": "json_append",
+      "key": "edits",
+      "value": {
+       "file": "STM32_WPAN/App/app_ble.c",
+       "anchor": "/* USER CODE BEGIN EVT_DISCONN_COMPLETE */",
+       "text": "      Custom_STM_Advertise();   /* temperature: same data after every disconnect */"
+      }
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "accepted": false,
+    "patch_errors": [
+     "wb55_cubewb/App/integration_edits.json: integration entry 5: duplicate SDK insertion. Keep only one copy of this edit"
+    ],
+    "evidence": 61,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "patch not applied: wb55_cubewb/App/integration_edits.json: integration entry 5: duplicate SDK insertion. Keep only one copy of this edit"
+    ],
+    "prompt_tokens": 12276,
+    "output_tokens": 545,
+    "seconds": 62.0,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_app.c",
+      "op": "replace",
+      "old": "void Custom_APP_Init(void)\n{\n  board_wb55_init();\n  /* MIGRATE[APP_TICK]: start the application */\n}",
+      "new": "void Custom_APP_Init(void)\n{\n  board_wb55_init();\n  /* MIGRATE[APP_TICK]: start the application */\n  HW_TS_Create(CFG_TASK_TEMPERATURE_TICK_ID, NULL, HW_TS_MODE_REPEAT, Custom_APP_Tick);\n}"
+     },
+     {
+      "file": "wb55_cubewb/App/integration_edits.json",
+      "op": "json_append",
+      "key": "edits",
+      "value": {
+       "file": "STM32_WPAN/App/app_ble.c",
+       "anchor": "/* USER CODE BEGIN APP_BLE_Init_2 */",
+       "text": "  Custom_STM_Advertise();   /* temperature: name and 128-bit service UUID */"
+      }
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "accepted": false,
+    "patch_errors": [
+     "wb55_cubewb/App/integration_edits.json: integration entry 5: duplicate SDK insertion. Keep only one copy of this edit"
+    ],
+    "evidence": 63,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "patch not applied: wb55_cubewb/App/integration_edits.json: integration entry 5: duplicate SDK insertion. Keep only one copy of this edit"
+    ],
+    "prompt_tokens": 12108,
+    "output_tokens": 455,
+    "seconds": 20.7,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_app.c",
+      "op": "replace",
+      "old": "void Custom_APP_Init(void)\n{\n  board_wb55_init();\n  /* MIGRATE[APP_TICK]: start the application */\n}",
+      "new": "void Custom_APP_Init(void)\n{\n  board_wb55_init();\n  /* MIGRATE[APP_TICK]: start the application */\n  HW_TS_Create(CFG_TASK_TEMPERATURE_TICK_ID, NULL, HW_TS_MODE_REPEAT, Custom_APP_Tick);\n}"
+     },
+     {
+      "file": "wb55_cubewb/App/integration_edits.json",
+      "op": "json_append",
+      "key": "edits",
+      "value": {
+       "file": "STM32_WPAN/App/app_ble.c",
+       "anchor": "/* USER CODE BEGIN APP_BLE_Init_2 */",
+       "text": "  Custom_STM_Advertise();   /* temperature: name and 128-bit service UUID */"
+      }
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "accepted": false,
+    "patch_errors": [
+     "wb55_cubewb/App/integration_edits.json: integration entry 5: duplicate SDK insertion. Keep only one copy of this edit"
+    ],
+    "evidence": 63,
+    "failed_stage": "BUILD",
+    "diagnostics": [
+     "patch not applied: wb55_cubewb/App/integration_edits.json: integration entry 5: duplicate SDK insertion. Keep only one copy of this edit"
+    ],
+    "prompt_tokens": 12135,
+    "output_tokens": 522,
+    "seconds": 21.0,
+    "edits": [
+     {
+      "file": "wb55_cubewb/App/custom_app.c",
+      "op": "replace",
+      "old": "void Custom_APP_Init(void)\n{\n  board_wb55_init();\n  /* MIGRATE[APP_TICK]: start the application */\n}",
+      "new": "void Custom_APP_Init(void)\n{\n  board_wb55_init();\n  /* MIGRATE[APP_TICK]: start the application */\n  HW_TS_Create(CFG_TASK_TEMPERATURE_TICK_ID, NULL, HW_TS_MODE_REPEAT, Custom_APP_Tick);\n}"
+     },
+     {
+      "file": "wb55_cubewb/App/integration_edits.json",
+      "op": "json_append",
+      "key": "edits",
+      "value": {
+       "file": "STM32_WPAN/App/app_ble.c",
+       "anchor": "/* USER CODE BEGIN APP_BLE_Init_2 */",
+       "text": "  Custom_STM_Advertise();   /* temperature: name and 128-bit service UUID */"
+      }
+     }
+    ]
+   }
+  ],
+  "passed": false
+ }
+]
