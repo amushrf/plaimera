@@ -1,6 +1,6 @@
 {
   "id": "c4_temp_read_only",
-  "task": "ble_temperature-prediction",
+  "task": "case1_ble_temperature_oled_baseline_v4tov5-prediction",
   "description": "drop TEMP Notify",
   "edits": [
     {

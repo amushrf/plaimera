@@ -9,10 +9,10 @@ Both images run on the host with their real stacks: FreeModbus 1.6 on the FreeRT
 Needs `cc`, `make`, `cmake`, `ninja` and Python 3.12 or later.
 
 ```bash
-python -m pip install -r cases/modbus_rtu/requirements.txt
-python -m plaimera fetch   --case cases/modbus_rtu
-python -m plaimera plan    --case cases/modbus_rtu
-python -m plaimera migrate --case cases/modbus_rtu --workdir runs/modbus
+python -m pip install -r cases/modern/case3_modbus_freertos2zephyr/requirements.txt
+python -m plaimera fetch   --case cases/modern/case3_modbus_freertos2zephyr
+python -m plaimera plan    --case cases/modern/case3_modbus_freertos2zephyr
+python -m plaimera migrate --case cases/modern/case3_modbus_freertos2zephyr --workdir runs/modbus
 ```
 
 The plan has six mappings and two obligations. The rehearsal uses patches written by the case author and takes nine attempts. One patch keeps the legacy address offset on purpose, so that a repair is exercised.

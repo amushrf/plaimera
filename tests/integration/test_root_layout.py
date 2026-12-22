@@ -16,16 +16,29 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 
 
 class RootLayoutTest(unittest.TestCase):
-    def test_root_case_and_planned_arms(self):
-        case_dir = ROOT / "cases" / "ble_temperature"
+    def test_root_case_and_planned_pipelines(self):
+        case_dir = ROOT / "cases" / "legacy" / "case1_ble_temperature_oled_baseline_v4tov5"
         spec = CasePreparer.load_spec(case_dir)
         self.assertEqual((case_dir / spec["root"]).resolve(), ROOT)
         self.assertTrue((ROOT / spec["firmware"] / "host" / "Makefile").is_file())
         self.assertTrue((case_dir / spec["verification_obligations"]).is_file())
         design = load_design(ROOT / "experiments/matrix.yaml")
         self.assertEqual(design["status"], "planned")
-        self.assertEqual(list(design["arms"]), ["a_llm_only", "e_spl_plan"])
-        self.assertEqual({a["max_attempts_per_trial"] for a in design["arms"].values()}, {26})
+        self.assertEqual(list(design["pipelines"]), ["a_llm_only", "b_full_plaimera"])
+        self.assertEqual({a["max_attempts_per_trial"] for a in design["pipelines"].values()}, {26})
+
+    def test_every_case_resolves_its_own_paths(self):
+        specs = sorted((ROOT / "cases").glob("*/*/case.yaml"))
+        self.assertTrue(specs)
+        for path in specs:
+            with self.subTest(str(path.relative_to(ROOT))):
+                spec = CasePreparer.load_spec(path.parent)
+                self.assertEqual((path.parent / spec["root"]).resolve(), ROOT)
+                self.assertEqual(spec["id"], path.parent.name)
+                self.assertEqual(ROOT / spec["firmware"], path.parent / "source")
+                self.assertEqual(ROOT / spec["vendor"], path.parent / "artifacts")
+                for document in spec["documents"]:
+                    self.assertTrue((ROOT / document["path"]).is_relative_to(path.parent))
 
     def test_recorded_live_exchange_can_be_replayed_by_exact_request(self):
         with tempfile.TemporaryDirectory() as directory:

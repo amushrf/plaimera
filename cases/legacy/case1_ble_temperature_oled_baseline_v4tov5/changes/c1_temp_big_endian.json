@@ -1,6 +1,6 @@
 {
   "id": "c1_temp_big_endian",
-  "task": "ble_temperature-prediction",
+  "task": "case1_ble_temperature_oled_baseline_v4tov5-prediction",
   "description": "TEMP encoded in wrong byte order",
   "edits": [
     {

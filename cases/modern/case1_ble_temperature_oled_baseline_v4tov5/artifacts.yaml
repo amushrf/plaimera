@@ -1,4 +1,4 @@
-# Every external input of this case. `python -m plaimera fetch --case cases/ble_temperature`
+# Every external input of this case. `python -m plaimera fetch --case cases/modern/case1_ble_temperature_oled_baseline_v4tov5`
 # puts them in artifacts/ and records what was retrieved in artifacts.lock.json.
 # origin: manufacturer (vendor site or vendor repository), internet, or attached (supplied by the engineer).
 git:

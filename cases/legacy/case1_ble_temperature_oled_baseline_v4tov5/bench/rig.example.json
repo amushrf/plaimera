@@ -5,7 +5,7 @@
       "serial": null,
       "identity": [
         "python3",
-        "cases/ble_temperature/bench/identity.py",
+        "cases/legacy/case1_ble_temperature_oled_baseline_v4tov5/bench/identity.py",
         "--serial",
         "{serial}"
       ],
@@ -57,11 +57,11 @@
       "serial": null,
       "identity": [
         "python3",
-        "cases/ble_temperature/bench/identity.py",
+        "cases/legacy/case1_ble_temperature_oled_baseline_v4tov5/bench/identity.py",
         "--serial",
         "{serial}",
         "--cpu2-record",
-        "cases/ble_temperature/bench/cpu2-measured.json"
+        "cases/legacy/case1_ble_temperature_oled_baseline_v4tov5/bench/cpu2-measured.json"
       ],
       "flash": [
         "STM32_Programmer_CLI",
@@ -105,7 +105,7 @@
     "stream": {
       "command": [
         "python3",
-        "cases/ble_temperature/bench/peer.py",
+        "cases/legacy/case1_ble_temperature_oled_baseline_v4tov5/bench/peer.py",
         "--address",
         "{peer_address}",
         "--out",
@@ -123,7 +123,7 @@
     "rapid": {
       "command": [
         "python3",
-        "cases/ble_temperature/bench/peer.py",
+        "cases/legacy/case1_ble_temperature_oled_baseline_v4tov5/bench/peer.py",
         "--address",
         "{peer_address}",
         "--out",
@@ -141,7 +141,7 @@
     "soak": {
       "command": [
         "python3",
-        "cases/ble_temperature/bench/peer.py",
+        "cases/legacy/case1_ble_temperature_oled_baseline_v4tov5/bench/peer.py",
         "--address",
         "{peer_address}",
         "--out",

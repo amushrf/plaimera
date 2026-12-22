@@ -14,7 +14,7 @@ from plaimera.spl.a06_planner import FeatureModel, MigrationPlanner
 from plaimera.domain.models import Blocked, RunOutcome
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-CASE = ROOT / "cases" / "ble_temperature"
+CASE = ROOT / "cases" / "legacy" / "case1_ble_temperature_oled_baseline_v4tov5"
 HAVE_VENDOR = (CASE / "artifacts" / "STM32CubeWB" / "Middlewares").exists()
 
 

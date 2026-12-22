@@ -6,7 +6,7 @@ A case names its inputs in artifacts.yaml. Each input has an origin:
     internet      any other public source
     attached      supplied by the engineer with `plaimera attach`
 
-`acquire` puts them in cases/<case>/artifacts/ at migration time and records
+`acquire` puts them in cases/<group>/<case>/artifacts/ at migration time and records
 the retrieval (address, digest or commit, time) in artifacts.lock.json. A Git
 input is pinned by its commit. A file is pinned by the digest in artifacts.yaml
 or, when that is absent, by the digest of its first retrieval. A later file

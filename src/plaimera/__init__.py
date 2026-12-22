@@ -13,7 +13,7 @@ holds one of the fifteen algorithms; registry.py maps A1 to A15 to them.
     pipeline.py  attempt controller (A1)
 
 Nothing here names a protocol, a vendor stack or a board. Those belong to
-cases/<case>/, together with the artifacts the case needs.
+cases/<group>/<case>/, together with the artifacts the case needs.
 """
 
 __version__ = "0.4.0"

@@ -15,13 +15,13 @@ from plaimera.studies.method_evaluation import MethodEvaluation
 from plaimera_instruments.contrast import contrasts, paired
 
 ROOT = Path(__file__).resolve().parents[2]
-CASE = ROOT / "cases/ble_temperature"
+CASE = ROOT / "cases/legacy/case1_ble_temperature_oled_baseline_v4tov5"
 
 
 class MatrixTest(unittest.TestCase):
     def setUp(self):
         self.design = load_design(ROOT / "experiments/matrix.yaml")
-        self.names = list(self.design["arms"])
+        self.names = list(self.design["pipelines"])
         self.protocol = json.loads((CASE / "protocol_pilot.json").read_text())
         self.settings = matrix_settings(self.design, CASE.name, self.protocol, [7])
         data = {k: json.loads((CASE / (k + ".json")).read_text())
@@ -67,7 +67,7 @@ class MatrixTest(unittest.TestCase):
         feedback = SimpleNamespace(revision="bad", scope_passed=False, diagnostics_text=lambda: "failed")
         seeds, guidance, surfaces = {}, {}, set()
         for arm in self.names:
-            full = arm == "e_spl_plan"
+            full = arm == "b_full_plaimera"
             ev.run_method(system, arm)
             plan = system.planner.plan_migration(self.g, self.case)
             self.assertEqual(sum(s.kind == "obligation" for s in plan.steps), 3 if full else 0)
@@ -115,18 +115,18 @@ class MatrixTest(unittest.TestCase):
     def test_matrix_rejects_treatment_drift(self):
         for key, val in [("planner", "legacy_bindings"), ("procedures", True), ("bm25_weight", 0.5)]:
             design = load_design(ROOT / "experiments/matrix.yaml")
-            design["arms"]["e_spl_plan"][key] = val
+            design["pipelines"]["b_full_plaimera"][key] = val
             with self.assertRaises(Blocked):
                 matrix_settings(design, CASE.name, self.protocol, [7])
 
     def test_rejects_missing_extra_or_augmented_baseline(self):
         for change in ("missing", "extra", "retrieval", "spl"):
             design = load_design(ROOT / "experiments/matrix.yaml")
-            arms = design["arms"]
+            arms = design["pipelines"]
             if change == "missing":
-                arms.pop("e_spl_plan")
+                arms.pop("b_full_plaimera")
             elif change == "extra":
-                arms["c_graphrag"] = arms["e_spl_plan"]
+                arms["c_graphrag"] = arms["b_full_plaimera"]
             elif change == "retrieval":
                 arms["a_llm_only"]["retriever"] = "graphrag"
             else:
@@ -169,7 +169,7 @@ class MatrixTest(unittest.TestCase):
         result = contrasts(rows)["contrasts"]
         self.assertEqual(len(result), 1)
         c = result[0]
-        self.assertEqual((c["method"], c["baseline"]), ("e_spl_plan", "a_llm_only"))
+        self.assertEqual((c["method"], c["baseline"]), ("b_full_plaimera", "a_llm_only"))
         self.assertEqual((c["pairs"], c["blocked_pairs"]), (2, 1))
         self.assertEqual(c["costs"]["attempts"]["bootstrap_ci95"], [-1, -1])
         self.assertEqual(c["costs"]["prompt_tokens"]["mean_difference"], 1)

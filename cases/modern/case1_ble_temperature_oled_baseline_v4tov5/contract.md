@@ -1,6 +1,6 @@
 # TEMP-1: complete continuous temperature telemetry
 
-The authority is the unchanged original publisher at `cases/ble_temperature/reference/legacy/Core/Src/ble_temperature.c`, commit `fb85ebc09b9132c9a18a8483651713a9b69d81ea`. M1 is the first regression checkpoint, not the application lifecycle.
+The authority is the unchanged original publisher at `cases/modern/case1_ble_temperature_oled_baseline_v4tov5/reference/legacy/Core/Src/ble_temperature.c`, commit `fb85ebc09b9132c9a18a8483651713a9b69d81ea`. M1 is the first regression checkpoint, not the application lifecycle.
 
 | Field | Preserved behavior |
 | --- | --- |
@@ -22,7 +22,7 @@ If initial acquisition or the first TEMP publication fails, startup stops and ad
 
 The shared service has one pending current value with a connection generation. Link transitions discard pending work but retain the stack's current readable value. A refused value is never replayed in a later session. The application does not depend on link callbacks for progress.
 
-`cases/ble_temperature/contract.json` freezes requirements, scenarios and proposed platform deltas: D1 board name F4-T/WB-T; D2 static-random/public address policy; D3 template advertising interval; D4 the internal characteristic event mask needed for CPU1 CCCD observation. The wire UUIDs, Read/Notify properties and value format are preserved. Rehearsal accepts proposed deltas; physical acceptance requires review of their status.
+`cases/modern/case1_ble_temperature_oled_baseline_v4tov5/contract.json` freezes requirements, scenarios and proposed platform deltas: D1 board name F4-T/WB-T; D2 static-random/public address policy; D3 template advertising interval; D4 the internal characteristic event mask needed for CPU1 CCCD observation. The wire UUIDs, Read/Notify properties and value format are preserved. Rehearsal accepts proposed deltas; physical acceptance requires review of their status.
 
 Host checks cover streaming, update refusal, seven consecutive refusals without terminal fault, advertising retries beyond five failures, rapid reconnect, clock wrap, and 25-day uptime. Portable live-mode tests separately check sensor failures and recovery. Original-source comparison checks complete peer event order and values with only timestamps and the declared board-name difference normalized. An accepted host-model command is not evidence of reception over a radio.
 

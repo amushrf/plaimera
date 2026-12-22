@@ -16,7 +16,7 @@ The techniques come from two NVIDIA DLI workshops:
       conditioned/unconditioned contrasts (classifier-free guidance),
       contrastive alignment of paired texts (CLIP)
 
-docs/07_instruments.md states for every instrument which research question it
-serves and what it cannot show.
+INSTRUMENT_TO_RQ in questions.py states which research question each
+instrument serves.
 """
 from .questions import RESEARCH_QUESTIONS, INSTRUMENT_TO_RQ, check_wording  # noqa: F401

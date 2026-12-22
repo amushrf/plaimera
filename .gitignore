@@ -1,4 +1,4 @@
-/cases/*/artifacts/
+/cases/*/*/artifacts/
 /models/
 /tools/
 /.venv/

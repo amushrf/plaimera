@@ -1,7 +1,7 @@
 {
   "model": {
     "kind": "recorded",
-    "id": "recorded-modbus_rtu-1",
+    "id": "recorded-case3_modbus_freertos2zephyr-1",
     "note": "Patches written by the case author to demonstrate the loop; not language-model output."
   },
   "patch_format": "edits: replace (old text must occur exactly once in the current base)",

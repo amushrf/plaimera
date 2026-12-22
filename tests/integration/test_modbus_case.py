@@ -1,4 +1,4 @@
-"""The Modbus RTU case on its real stacks (python -m plaimera fetch --case cases/modbus_rtu).
+"""The Modbus RTU case on its real stacks (python -m plaimera fetch --case cases/legacy/case3_modbus_freertos2zephyr).
 The end-to-end tests build Zephyr for the host and run only with PLAIMERA_SLOW=1."""
 import contextlib
 import importlib.util
@@ -18,7 +18,7 @@ from plaimera.spl.a06_planner import MigrationPlanner
 from plaimera.stages.prepare.a04_case import CasePreparer
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-CASE = ROOT / "cases" / "modbus_rtu"
+CASE = ROOT / "cases" / "legacy" / "case3_modbus_freertos2zephyr"
 FETCHED = all((CASE / "artifacts" / name / ".git").exists() for name in ("freemodbus", "FreeRTOS-Kernel", "zephyr"))
 TOOLS = (all(shutil.which(t) for t in ("cc", "make", "cmake", "ninja"))
          and all(importlib.util.find_spec(m) for m in ("elftools", "jsonschema", "packaging", "pykwalify")))
@@ -70,7 +70,7 @@ class PlanTest(unittest.TestCase):
                                  ("transfer", "transfer platform")):
             with self.subTest(command=command), contextlib.redirect_stderr(io.StringIO()) as err:
                 self.assertNotEqual(cli.main([command, "--case", str(CASE), "--workdir", tempfile.mkdtemp()]), 0)
-                self.assertIn(f"case modbus_rtu has no {missing}", err.getvalue())
+                self.assertIn(f"case case3_modbus_freertos2zephyr has no {missing}", err.getvalue())
 
     def test_unreviewed_binding_is_refused(self):
         knowledge = json.loads((CASE / "knowledge.json").read_text())

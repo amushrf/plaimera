@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the seed, the recorded patches and the reference result of case ble_temperature.
+"""Write the seed, the recorded patches and the reference result of case case1_ble_temperature_oled_baseline_v4tov5.
 
 The seed is the WB55 binding before migration: the two template service files
 with every entry point present and empty, each gap marked MIGRATE[CONCEPT].
@@ -40,9 +40,9 @@ SEED_STM = """\
  * stack). Replaces the BLE_Custom template file of the same name and
  * implements tsvc_port.h.
  *
- * Plaimera case ble_temperature migrates the legacy binding
+ * Plaimera case case1_ble_temperature_oled_baseline_v4tov5 migrates the legacy binding
  * (f407_bluenrgms/Core/Src/port_bluenrgms.c) into this file one plan step at
- * a time. The concept-to-API mapping is in cases/ble_temperature/knowledge.json.
+ * a time. The concept-to-API mapping is in cases/modern/case1_ble_temperature_oled_baseline_v4tov5/knowledge.json.
  */
 #include "common_blesvc.h"
 #include "app_conf.h"      /* CFG_FAST_CONN_ADV_INTERVAL_*, CFG_BLE_ADDRESS_TYPE */
@@ -585,7 +585,7 @@ def main() -> None:
     for rel, text in final.items():
         (FIRMWARE / rel).write_text(text)
     model = {
-        "model": {"kind": "recorded", "id": "recorded-ble_temperature-1",
+        "model": {"kind": "recorded", "id": "recorded-case1_ble_temperature_oled_baseline_v4tov5-1",
                   "note": "Patches written by the package author to demonstrate the "
                           "migration loop; not language-model output."},
         "patch_format": "edits: replace (old text must occur exactly once in the current "

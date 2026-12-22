@@ -1,6 +1,6 @@
 {
   "id": "c3_sample_period",
-  "task": "ble_temperature-prediction",
+  "task": "case1_ble_temperature_oled_baseline_v4tov5-prediction",
   "description": "half-period acquisition",
   "edits": [
     {

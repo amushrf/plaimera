@@ -6,13 +6,13 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 PROTOCOL="${PROTOCOL:-pilot}"
-# The standard pilot always uses both study arms. Explicit methods are legacy diagnostics.
+# The standard pilot always uses both study pipelines. Explicit methods are legacy diagnostics.
 if [[ "$PROTOCOL" == pilot && -z "${METHODS:-}" && -z "${MATRIX:-}" ]]; then
   MATRIX=experiments/matrix.yaml
   SEEDS="${SEEDS:-1}"
 fi
 if [[ -n "${MATRIX:-}" ]]; then
-  OUT="${OUT:-runs/two-arm-pilot}"
+  OUT="${OUT:-runs/two-pipeline-pilot}"
   if [[ -n "${METHODS:-}" || -z "${SEEDS:-}" || "${PROTOCOL:-pilot}" != pilot ]]; then
     echo 'MATRIX requires explicit SEEDS, PROTOCOL=pilot and no METHODS override.' >&2
     exit 2
@@ -62,7 +62,7 @@ if [ "$used" -gt 1500 ]; then
   exit 1
 fi
 STAGE=inputs
-"$PY" -m plaimera fetch --case cases/ble_temperature
+"$PY" -m plaimera fetch --case cases/legacy/case1_ble_temperature_oled_baseline_v4tov5
 [ -f models/minilm/model.onnx ] || "$PY" scripts/fetch_models.py
 STAGE=legacy-preflight
 # Fail on missing cross/host build inputs before downloading or warming Qwen3.

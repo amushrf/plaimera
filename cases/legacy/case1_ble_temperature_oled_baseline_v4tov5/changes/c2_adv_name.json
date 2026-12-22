@@ -1,6 +1,6 @@
 {
   "id": "c2_adv_name",
-  "task": "ble_temperature-prediction",
+  "task": "case1_ble_temperature_oled_baseline_v4tov5-prediction",
   "description": "wrong advertised board name",
   "edits": [
     {

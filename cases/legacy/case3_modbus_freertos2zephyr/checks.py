@@ -43,7 +43,7 @@ class NodeToolchain:
                     if importlib.util.find_spec(m) is None]
         base = self.cache.root / "vendor/zephyr"
         if missing or not base.is_dir():
-            return None, f"BLOCKED: missing {', '.join(missing) or base}; see cases/modbus_rtu/README.md"
+            return None, f"BLOCKED: missing {', '.join(missing) or base}; see cases/legacy/case3_modbus_freertos2zephyr/README.md"
         env = {"ZEPHYR_BASE": str(base.resolve()), "ZEPHYR_TOOLCHAIN_VARIANT": "host",
                "PYTHONDONTWRITEBYTECODE": "1",      # the pinned tree must stay unchanged
                "PATH": str(pathlib.Path(sys.executable).parent) + os.pathsep + os.environ["PATH"]}

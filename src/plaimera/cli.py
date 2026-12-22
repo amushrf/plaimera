@@ -1,6 +1,6 @@
 """Command line: python3 -m plaimera <command> ...
 
-  fetch      bring the inputs declared by a case into cases/<case>/artifacts and pin them
+  fetch      bring the inputs declared by a case into cases/<group>/<case>/artifacts and pin them
   attach     copy a file you already have into the case and pin it
   prepare    A4 (pin, legacy build, baseline, replay model)
   draft      propose API mappings of a case for review; the pipeline never reads them
@@ -13,9 +13,9 @@
   predict    A13 on a migrated target
   transfer   A14 for a new platform description
   evaluate   A15 over methods and seeds
-  experiment show the planned two-arm design
+  experiment show the planned two-pipeline design
   demo       capture, migrate (rehearsal), readiness (acceptance), predict, transfer
-  stage-map  prints the A1 to A15 registry; --write updates docs/stage-map.md
+  stage-map  prints the A1 to A15 registry; --write saves it to --out
 """
 from __future__ import annotations
 
@@ -300,7 +300,7 @@ def cmd_evaluate(args) -> int:
         matrix = "experiments/matrix.yaml"
     design = load_design(pathlib.Path(matrix)) if matrix else None
     if design is not None:
-        methods = list(design["arms"])
+        methods = list(design["pipelines"])
         seeds = design["seeds"]
         if not seeds and not args.seeds:
             raise Blocked("matrix seeds are unassigned. Supply --seeds for an exploratory run")
@@ -403,7 +403,7 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     def common(p, protocol=True):
-        p.add_argument("--case", default="cases/ble_temperature")
+        p.add_argument("--case", default="cases/legacy/case1_ble_temperature_oled_baseline_v4tov5")
         p.add_argument("--workdir", default="runs/work")
         if protocol:
             p.add_argument("--protocol", default="rehearsal")
@@ -454,7 +454,7 @@ def main(argv=None) -> int:
     p.add_argument("--matrix", default="experiments/matrix.yaml")
     p.set_defaults(fn=cmd_experiment)
     p = sub.add_parser("instrument")
-    p.add_argument("--case", default="cases/ble_temperature")
+    p.add_argument("--case", default="cases/legacy/case1_ble_temperature_oled_baseline_v4tov5")
     p.add_argument("--run", help="a run archive directory written by migrate, demo or evaluate")
     p.add_argument("--eval", help="method_evaluation.json written by evaluate")
     p.add_argument("--out", help="write <out>.json and <out>.md instead of printing")
@@ -467,7 +467,7 @@ def main(argv=None) -> int:
     p.set_defaults(fn=cmd_instrument)
     p = sub.add_parser("stage-map")
     p.add_argument("--write", action="store_true", help="write the file instead of printing")
-    p.add_argument("--out", default="docs/stage-map.md")
+    p.add_argument("--out", default="stage-map.md")
     p.set_defaults(fn=cmd_stage_map)
     args = ap.parse_args(argv)
     try:
