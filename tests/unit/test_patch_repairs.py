@@ -19,7 +19,7 @@ from plaimera.stages.migrate.generate.a07_generator import Generator
 from tests.unit import test_generator, test_pilot
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-INTEGRATOR = ROOT / 'cases/ble_temperature/source/wb55_cubewb/integrate.py'
+INTEGRATOR = ROOT / 'cases/case1_ble_temperature_oled_baseline_v4tov5/source/wb55_cubewb/integrate.py'
 VALID = {'file': 'Core/Inc/app_conf.h', 'anchor': '/* USER CODE BEGIN Test */', 'text': 'int new_value;'}
 
 

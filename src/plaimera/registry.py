@@ -2,7 +2,7 @@
 
 The package is laid out by stage, so the A-number no longer says where a file
 is. This table is the single index from A1..A15 to module and entry point.
-`python3 -m plaimera stage-map` renders it; docs/stage-map.md is that
+`python3 -m plaimera stage-map` renders it; assets/stage-map.md is that
 output and tests/architecture/test_architecture.py fails if the two differ or if an entry
 point does not import.
 
@@ -101,7 +101,7 @@ def by_id(component_id: str) -> Component:
 
 
 def stage_map() -> str:
-    """The registry as markdown. docs/stage-map.md holds exactly this text."""
+    """The registry as markdown. assets/stage-map.md holds exactly this text."""
     lines = [
         "# 08 Stage map",
         "",

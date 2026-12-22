@@ -6,7 +6,7 @@
 #   make VARIANT=live   one variant
 #
 # CPU2 (wireless stack) is not built here: flash the pinned full-stack binary
-# with STM32CubeProgrammer as described in docs/04_build_and_verify.md.
+# with STM32CubeProgrammer.
 
 VENDOR    ?= $(if $(wildcard ../../vendor),../../vendor,../../artifacts)
 SDK       ?= $(VENDOR)/STM32CubeWB

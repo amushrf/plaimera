@@ -24,7 +24,7 @@ DEFAULT_CONTRASTS = (("text_rag", "llm_only", "retrieval"),
 
 
 MATRIX_CONTRASTS = (
-    ("e_spl_plan", "a_llm_only", "Plaimera vs LLM with fixed mapping steps"),
+    ("b_full_plaimera", "a_llm_only", "Plaimera vs LLM with fixed mapping steps"),
 )
 
 

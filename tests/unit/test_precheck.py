@@ -121,7 +121,7 @@ class PrecheckTest(unittest.TestCase):
         self.assertEqual((out.status, out.attempts_used), (RunOutcome.VERIFIED, 6))
 
     def test_pilot_applies_both_rules_and_other_protocols_do_not(self):
-        root = pathlib.Path(__file__).resolve().parents[2] / 'cases' / 'ble_temperature'
+        root = pathlib.Path(__file__).resolve().parents[2] / 'cases' / 'case1_ble_temperature_oled_baseline_v4tov5'
         pilot = json.loads((root / 'protocol_pilot.json').read_text())
         self.assertTrue(pilot['verify_before_generate'])
         self.assertEqual((pilot['max_attempts'], pilot['max_attempts_per_step']), (26, 5))
@@ -137,7 +137,7 @@ class PrecheckTest(unittest.TestCase):
         self.assertEqual(ctl.generator.tasks[0].step.id, 'A')
 
     def test_probe_protocol_is_distinct_frozen_and_requires_real_model(self):
-        root = pathlib.Path(__file__).resolve().parents[2] / 'cases' / 'ble_temperature'
+        root = pathlib.Path(__file__).resolve().parents[2] / 'cases' / 'case1_ble_temperature_oled_baseline_v4tov5'
         probe = json.loads((root / 'protocol_model_precheck.json').read_text())
         original = json.loads((root / 'protocol_model_smoke.json').read_text())
         self.assertEqual(probe['max_attempts'], 1)

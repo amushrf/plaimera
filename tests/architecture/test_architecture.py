@@ -126,7 +126,7 @@ class RegistryTest(unittest.TestCase):
             self.assertTrue((ROOT / path).exists(), path)
 
     def test_stage_map_document_is_current(self):
-        self.assertEqual((ROOT / "docs" / "stage-map.md").read_text(), registry.stage_map(),
+        self.assertEqual((ROOT / "assets" / "stage-map.md").read_text(), registry.stage_map(),
                          "run: python3 -m plaimera stage-map --write")
 
 

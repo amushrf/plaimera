@@ -2,8 +2,8 @@
   "id": "ble_temperature",
   "title": "Complete continuous TMP125 telemetry migration: STM32F407 + BlueNRG-MS to STM32WB55 CPU1",
   "root": "../..",
-  "firmware": "cases/ble_temperature/source",
-  "vendor": "cases/ble_temperature/artifacts",
+  "firmware": "cases/case1_ble_temperature_oled_baseline_v4tov5/source",
+  "vendor": "cases/case1_ble_temperature_oled_baseline_v4tov5/artifacts",
   "legacy": {
     "platform": "F407_BNRG",
     "binding": "bnrg",
@@ -103,14 +103,14 @@
   },
   "documents": [
     {
-      "path": "cases/ble_temperature/contract.md",
+      "path": "cases/case1_ble_temperature_oled_baseline_v4tov5/contract.md",
       "kind": "contract"
     }
   ],
   "heldout_tasks": [],
   "decisions": "decisions.json",
   "original_reference": {
-    "path": "cases/ble_temperature/reference/legacy",
+    "path": "cases/case1_ble_temperature_oled_baseline_v4tov5/reference/legacy",
     "commit": "fb85ebc09b9132c9a18a8483651713a9b69d81ea",
     "identity_sha256": "967132eb80e23696fd11d5b940b943d15cd429385fb97e4b65370cf62ceebe8f"
   },

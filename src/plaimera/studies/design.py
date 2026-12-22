@@ -12,11 +12,11 @@ ARM_FIELDS = {"retriever", "planner", "context_sources"}
 def load_design(path: Path) -> dict:
     matrix = yaml.safe_load(path.read_text())
     require(len(matrix["arms"]) == len(set(matrix["arms"])), "duplicate matrix arm")
-    require(matrix["arms"] == list(ARM_CONTRACT), "expected only a_llm_only and e_spl_plan, in that order")
+    require(matrix["arms"] == list(ARM_CONTRACT), "expected only a_llm_only and b_full_plaimera, in that order")
     base = yaml.safe_load((path.parent / matrix["base"]).read_text())
     arms = {}
     for name in matrix["arms"]:
-        overrides = yaml.safe_load((path.parent / "arms" / f"{name}.yaml").read_text())
+        overrides = yaml.safe_load((path.parent / "pipeline" / f"{name}.yaml").read_text())
         require(isinstance(overrides, dict) and overrides.keys() <= ARM_FIELDS,
                 f"{name} has unsupported arm overrides")
         arms[name] = {**base, **overrides}
@@ -24,10 +24,10 @@ def load_design(path: Path) -> dict:
             "seeds": matrix["seeds"], "arms": arms}
 
 
-# Keep the original identifiers for continuity with the study records.
+# Arm identifiers match the filenames in experiments/pipeline.
 ARM_CONTRACT = {
     "a_llm_only": ("none", "legacy_bindings", ["task", "source"]),
-    "e_spl_plan": ("graphrag", "spl", ["task", "source", "documents", "graph", "spl"]),
+    "b_full_plaimera": ("graphrag", "spl", ["task", "source", "documents", "graph", "spl"]),
 }
 
 
@@ -35,7 +35,7 @@ def matrix_settings(design, case_name, protocol, seeds, model=None):
     """Resolve the exploratory matrix without changing the legacy four-method runner."""
     require(design["status"] == "planned", "only the exploratory matrix is supported")
     require(design["cases"] == [case_name], "matrix and selected case differ")
-    require(list(design["arms"]) == list(ARM_CONTRACT), "expected only a_llm_only and e_spl_plan, in that order")
+    require(list(design["arms"]) == list(ARM_CONTRACT), "expected only a_llm_only and b_full_plaimera, in that order")
     require(not design["seeds"] or seeds == design["seeds"], "trial seeds differ from the matrix")
     settings = {}
     for name, arm in design["arms"].items():

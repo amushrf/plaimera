@@ -1,4 +1,4 @@
-# Every external input of this case. `python -m plaimera fetch --case cases/modbus_rtu`
+# Every external input of this case. `python -m plaimera fetch --case cases/case3_modbus_freertos2zephyr`
 git:
   - name: freemodbus
     origin: manufacturer        # the author's repository; github.com/cwalter-at/freemodbus redirects here

@@ -1,7 +1,7 @@
 {
  "id": "NRF54_ZEPHYR",
  "name": "nRF54L15 with the Zephyr Bluetooth host on the application core",
- "source": "cases/ble_temperature/transfer/nrf54l15_zephyr.json",
+ "source": "cases/case1_ble_temperature_oled_baseline_v4tov5/transfer/nrf54l15_zephyr.json",
  "status": "author's notes; API names not checked against a pinned Zephyr release",
  "case": null,
  "authoring_minutes": null,

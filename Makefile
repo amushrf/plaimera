@@ -6,21 +6,20 @@
 #   make test       Plaimera tests, including the end-to-end migration
 #   make demo       Plaimera demo run into runs/demo
 #   make evaluate   Plaimera method evaluation into runs/eval
-#   make figures    regenerate docs/figures/*.drawio
 #   make clean      remove build outputs; preserve run archives
 
 PYTHON ?= python3
-CASE_SOURCE := $(CURDIR)/cases/ble_temperature/source
-VENDOR := $(CURDIR)/cases/ble_temperature/artifacts
-REFERENCE := $(CURDIR)/cases/ble_temperature/reference
+CASE_SOURCE := $(CURDIR)/cases/case1_ble_temperature_oled_baseline_v4tov5/source
+VENDOR := $(CURDIR)/cases/case1_ble_temperature_oled_baseline_v4tov5/artifacts
+REFERENCE := $(CURDIR)/cases/case1_ble_temperature_oled_baseline_v4tov5/reference
 
-.PHONY: fetch all firmware check test demo evaluate figures clean
+.PHONY: fetch all firmware check test demo evaluate clean
 
 all: firmware check test
 
 fetch:
-	$(PYTHON) -m plaimera fetch --case cases/ble_temperature
-	$(PYTHON) -m plaimera fetch --case cases/modbus_rtu
+	$(PYTHON) -m plaimera fetch --case cases/case1_ble_temperature_oled_baseline_v4tov5
+	$(PYTHON) -m plaimera fetch --case cases/case3_modbus_freertos2zephyr
 
 firmware:
 	$(MAKE) -C $(CASE_SOURCE)/f407_bluenrgms VENDOR=$(VENDOR)
@@ -29,7 +28,7 @@ firmware:
 check:
 	$(MAKE) -C $(CASE_SOURCE)/host REFERENCE=$(REFERENCE) check
 	cd $(CASE_SOURCE)/host && $(PYTHON) mutants.py
-	$(PYTHON) cases/ble_temperature/tools/check_original_behavior.py
+	$(PYTHON) cases/case1_ble_temperature_oled_baseline_v4tov5/tools/check_original_behavior.py
 
 test:
 	PLAIMERA_SLOW=1 $(PYTHON) -m unittest discover -s tests -t . -v
@@ -39,9 +38,6 @@ demo:
 
 evaluate:
 	$(PYTHON) -m plaimera evaluate --workdir runs/eval
-
-figures:
-	$(PYTHON) docs/figures/make_figures.py
 
 clean:
 	$(MAKE) -C $(CASE_SOURCE)/f407_bluenrgms VENDOR=$(VENDOR) clean

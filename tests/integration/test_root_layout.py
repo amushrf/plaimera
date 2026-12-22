@@ -17,14 +17,14 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 
 class RootLayoutTest(unittest.TestCase):
     def test_root_case_and_planned_arms(self):
-        case_dir = ROOT / "cases" / "ble_temperature"
+        case_dir = ROOT / "cases" / "case1_ble_temperature_oled_baseline_v4tov5"
         spec = CasePreparer.load_spec(case_dir)
         self.assertEqual((case_dir / spec["root"]).resolve(), ROOT)
         self.assertTrue((ROOT / spec["firmware"] / "host" / "Makefile").is_file())
         self.assertTrue((case_dir / spec["verification_obligations"]).is_file())
         design = load_design(ROOT / "experiments/matrix.yaml")
         self.assertEqual(design["status"], "planned")
-        self.assertEqual(list(design["arms"]), ["a_llm_only", "e_spl_plan"])
+        self.assertEqual(list(design["arms"]), ["a_llm_only", "b_full_plaimera"])
         self.assertEqual({a["max_attempts_per_trial"] for a in design["arms"].values()}, {26})
 
     def test_recorded_live_exchange_can_be_replayed_by_exact_request(self):

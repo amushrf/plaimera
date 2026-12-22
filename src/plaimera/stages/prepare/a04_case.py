@@ -106,7 +106,7 @@ class CasePreparer:
                             "path": f"{spec['vendor']}/{repo['name']}", "commit": head,
                             "pinned": repo["commit"], "url": repo["url"]})
             if head is None:
-                problems.append(f"vendor repository {repo['name']} missing (python -m plaimera fetch --case {case_dir.name})")
+                problems.append(f"vendor repository {repo['name']} missing (python -m plaimera fetch --case {case_dir})")
             elif head != repo["commit"]:
                 problems.append(f"vendor {repo['name']} at {head}, pinned {repo['commit']}")
         for find in (pin_files, indexed_documents):

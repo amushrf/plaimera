@@ -2,12 +2,12 @@
 """Compare actual unchanged source against both portable bindings at the sensor seam."""
 import json,os,pathlib,subprocess
 ROOT=pathlib.Path(__file__).resolve().parents[3]
-SOURCE = ROOT / "cases/ble_temperature/source"
+SOURCE = ROOT / "cases/case1_ble_temperature_oled_baseline_v4tov5/source"
 
 def main():
  out=ROOT/'runs/original-comparison';out.mkdir(parents=True,exist_ok=True);rows=[]
  env={**os.environ,'ASAN_OPTIONS':'detect_leaks=0'}
- subprocess.run(['make','-s','-C',str(SOURCE/'host'),f'REFERENCE={ROOT / "cases/ble_temperature/reference"}','all'],check=True,env=env)
+ subprocess.run(['make','-s','-C',str(SOURCE/'host'),f'REFERENCE={ROOT / "cases/case1_ble_temperature_oled_baseline_v4tov5/reference"}','all'],check=True,env=env)
  for sc in ['stream','refusal','advretry','fault','rapid','wrap','uptime','startup']:
   traces={}
   for b in ['original','bnrg','wb']:

@@ -1,6 +1,6 @@
 """One report from whatever inputs exist: a run archive, an evaluation table, a case.
 
-    python -m plaimera instrument --case cases/ble_temperature
+    python -m plaimera instrument --case cases/case1_ble_temperature_oled_baseline_v4tov5
     python -m plaimera instrument --run runs/<run> --eval runs/eval/method_evaluation.json
 
 Every section names the research questions it serves. A section whose input is

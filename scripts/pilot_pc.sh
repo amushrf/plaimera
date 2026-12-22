@@ -62,7 +62,7 @@ if [ "$used" -gt 1500 ]; then
   exit 1
 fi
 STAGE=inputs
-"$PY" -m plaimera fetch --case cases/ble_temperature
+"$PY" -m plaimera fetch --case cases/case1_ble_temperature_oled_baseline_v4tov5
 [ -f models/minilm/model.onnx ] || "$PY" scripts/fetch_models.py
 STAGE=legacy-preflight
 # Fail on missing cross/host build inputs before downloading or warming Qwen3.
