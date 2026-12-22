@@ -1,0 +1,68 @@
+{
+  "id": "modbus-rtu-feature-model-1",
+  "root": "SensorNode",
+  "features": {
+    "SensorNode": {
+      "parent": null
+    },
+    "ModbusRole": {
+      "parent": "SensorNode",
+      "kind": "mandatory",
+      "group": "alternative"
+    },
+    "ModbusServer": {
+      "parent": "ModbusRole"
+    },
+    "ModbusClient": {
+      "parent": "ModbusRole"
+    },
+    "Transport": {
+      "parent": "SensorNode",
+      "kind": "mandatory",
+      "group": "alternative"
+    },
+    "RTU_FreeModbus": {
+      "parent": "Transport"
+    },
+    "RTU_ZephyrSerial": {
+      "parent": "Transport"
+    },
+    "RS485_DriverEnable": {
+      "parent": "SensorNode",
+      "kind": "optional"
+    },
+    "DataModel": {
+      "parent": "SensorNode",
+      "kind": "mandatory",
+      "group": "or"
+    },
+    "InputRegisters": {
+      "parent": "DataModel"
+    },
+    "HoldingRegisters": {
+      "parent": "DataModel"
+    },
+    "Coils": {
+      "parent": "DataModel"
+    }
+  },
+  "constraints": [
+    {
+      "feature": "RS485_DriverEnable",
+      "requires_capability": "DE_GPIO"
+    },
+    {
+      "feature": "ModbusClient",
+      "requires_capability": "MODBUS_CLIENT_CASE"
+    }
+  ],
+  "obligation_rules": [
+    {
+      "feature": "RTU_ZephyrSerial",
+      "triggers": [
+        "MODBUS_DEVICETREE",
+        "MODBUS_KCONFIG"
+      ]
+    }
+  ]
+}

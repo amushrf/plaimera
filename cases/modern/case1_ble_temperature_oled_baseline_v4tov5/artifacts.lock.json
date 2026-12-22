@@ -1,0 +1,56 @@
+{
+ "STM32CubeF4": {
+  "origin": "manufacturer",
+  "url": "https://github.com/STMicroelectronics/STM32CubeF4",
+  "commit": "83778d5c95cb01695c7facbf095db3ab445532ea",
+  "retrieved_at": "2026-12-21T20:28:47Z"
+ },
+ "STM32CubeWB": {
+  "origin": "manufacturer",
+  "url": "https://github.com/STMicroelectronics/STM32CubeWB",
+  "commit": "7c5aa7dcd2c0abe787f922bb06a6213c724d08e4",
+  "retrieved_at": "2026-12-21T20:28:47Z"
+ },
+ "X-CUBE-BLE1": {
+  "origin": "manufacturer",
+  "url": "https://github.com/STMicroelectronics/x-cube-ble1",
+  "commit": "d59ea46b0686519151d8d64df5b19233769fef2b",
+  "retrieved_at": "2026-12-21T20:28:47Z"
+ },
+ "cmsis_device_f4": {
+  "origin": "manufacturer",
+  "url": "https://github.com/STMicroelectronics/cmsis_device_f4",
+  "commit": "5f41fb29d22773896c780052bf61e47fc924d524",
+  "retrieved_at": "2026-12-21T20:28:47Z"
+ },
+ "cmsis_device_wb": {
+  "origin": "manufacturer",
+  "url": "https://github.com/STMicroelectronics/cmsis_device_wb",
+  "commit": "cda2cb9fc4a5232ab18efece0bb06b0b60910083",
+  "retrieved_at": "2026-12-21T20:28:47Z"
+ },
+ "p-nucleo-wb55-nucleo-bsp": {
+  "origin": "manufacturer",
+  "url": "https://github.com/STMicroelectronics/p-nucleo-wb55-nucleo-bsp",
+  "commit": "ab57f80fa23df7c551953c43f30c3e48b0c606b4",
+  "retrieved_at": "2026-12-21T20:28:47Z"
+ },
+ "stm32f4discovery-bsp": {
+  "origin": "manufacturer",
+  "url": "https://github.com/STMicroelectronics/stm32f4discovery-bsp",
+  "commit": "49fcaf442e7d9b5970567eb0c833d66d1333e726",
+  "retrieved_at": "2026-12-21T20:28:47Z"
+ },
+ "stm32f4xx_hal_driver": {
+  "origin": "manufacturer",
+  "url": "https://github.com/STMicroelectronics/stm32f4xx_hal_driver",
+  "commit": "c2e1406d7ea4b73aa42b98ddeb75a8670b1a5a16",
+  "retrieved_at": "2026-12-21T20:28:47Z"
+ },
+ "stm32wbxx_hal_driver": {
+  "origin": "manufacturer",
+  "url": "https://github.com/STMicroelectronics/stm32wbxx_hal_driver",
+  "commit": "059cd2533c7554f9844779a80e160459ac0a9a02",
+  "retrieved_at": "2026-12-21T20:28:47Z"
+ }
+}

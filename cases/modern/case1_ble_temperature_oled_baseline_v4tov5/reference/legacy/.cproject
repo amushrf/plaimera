@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cproject storage_type_id="org.eclipse.cdt.core.XmlProjectDescriptionStorage">
+  <storageModule moduleId="org.eclipse.cdt.core.settings"/><storageModule moduleId="cdtBuildSystem" version="4.0.0"><project id="STM32F407G-DISC1_BLE_Temperature" name="STM32F407G-DISC1_BLE_Temperature"/>
+  </storageModule>
+  <!-- STM32CubeIDE may regenerate this managed-build metadata from the .ioc. -->
+</cproject>

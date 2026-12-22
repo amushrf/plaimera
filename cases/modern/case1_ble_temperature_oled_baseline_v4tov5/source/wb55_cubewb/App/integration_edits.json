@@ -1,0 +1,25 @@
+{
+  "comment": "Lines inserted after USER CODE anchors of the pinned BLE_Custom template (STM32CubeWB 7c5aa7dc). Each anchor must occur exactly once in its file.",
+  "edits": [
+    {
+      "file": "Core/Inc/app_conf.h",
+      "anchor": "/* USER CODE BEGIN CFG_Task_Id_With_HCI_Cmd_t */",
+      "text": "  CFG_TASK_TEMPERATURE_TICK_ID,   /* temperature: 100 ms application tick, sends ACI */"
+    },
+    {
+      "file": "STM32_WPAN/App/app_ble.c",
+      "anchor": "/* USER CODE BEGIN Includes */",
+      "text": "#include \"custom_stm.h\"   /* temperature: advertising hook */"
+    },
+    {
+      "file": "STM32_WPAN/App/app_ble.c",
+      "anchor": "/* USER CODE BEGIN APP_BLE_Init_2 */",
+      "text": "  Custom_STM_Advertise();   /* temperature: name and 128-bit service UUID */"
+    },
+    {
+      "file": "STM32_WPAN/App/app_ble.c",
+      "anchor": "/* USER CODE BEGIN EVT_DISCONN_COMPLETE */",
+      "text": "      Custom_STM_Advertise();   /* temperature: same data after every disconnect */"
+    }
+  ]
+}

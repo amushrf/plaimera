@@ -1,0 +1,80 @@
+# Every external input of this case. `python -m plaimera fetch --case cases/ble_temperature`
+# puts them in artifacts/ and records what was retrieved in artifacts.lock.json.
+# origin: manufacturer (vendor site or vendor repository), internet, or attached (supplied by the engineer).
+git:
+  - name: STM32CubeWB
+    origin: manufacturer
+    url: https://github.com/STMicroelectronics/STM32CubeWB
+    commit: 7c5aa7dcd2c0abe787f922bb06a6213c724d08e4
+    release: v1.24.0
+    sparse:
+      - '/Drivers/CMSIS/Include/*'
+      - '/Drivers/CMSIS/LICENSE.txt'
+      - '/Middlewares/ST/STM32_WPAN/*'
+      - '/Utilities/sequencer/*'
+      - '/Utilities/lpm/*'
+      - '/Projects/P-NUCLEO-WB55.Nucleo/Applications/BLE/BLE_Custom/*'
+      - '/Projects/P-NUCLEO-WB55.Nucleo/Applications/BLE/BLE_p2pServer/*'
+      - '/Projects/STM32WB_Copro_Wireless_Binaries/STM32WB5x/*'
+      - '/Release_Notes.html'
+      - '/License.md'
+    links:
+      Drivers/STM32WBxx_HAL_Driver: stm32wbxx_hal_driver
+      Drivers/CMSIS/Device/ST/STM32WBxx: cmsis_device_wb
+      Drivers/BSP/P-NUCLEO-WB55.Nucleo: p-nucleo-wb55-nucleo-bsp
+  - name: X-CUBE-BLE1
+    origin: manufacturer
+    url: https://github.com/STMicroelectronics/x-cube-ble1
+    commit: d59ea46b0686519151d8d64df5b19233769fef2b
+  - name: stm32f4xx_hal_driver
+    origin: manufacturer
+    url: https://github.com/STMicroelectronics/stm32f4xx_hal_driver
+    commit: c2e1406d7ea4b73aa42b98ddeb75a8670b1a5a16
+  - name: cmsis_device_f4
+    origin: manufacturer
+    url: https://github.com/STMicroelectronics/cmsis_device_f4
+    commit: 5f41fb29d22773896c780052bf61e47fc924d524
+  - name: STM32CubeF4
+    origin: manufacturer
+    url: https://github.com/STMicroelectronics/STM32CubeF4
+    commit: 83778d5c95cb01695c7facbf095db3ab445532ea
+    sparse:
+      - '/Drivers/CMSIS/Include/*'
+      - '/Drivers/CMSIS/LICENSE.txt'
+      - '/Release_Notes.html'
+      - '/Projects/STM32F4-Discovery/Templates/*'
+  - name: stm32wbxx_hal_driver
+    origin: manufacturer
+    url: https://github.com/STMicroelectronics/stm32wbxx_hal_driver
+    commit: 059cd2533c7554f9844779a80e160459ac0a9a02
+  - name: cmsis_device_wb
+    origin: manufacturer
+    url: https://github.com/STMicroelectronics/cmsis_device_wb
+    commit: cda2cb9fc4a5232ab18efece0bb06b0b60910083
+  - name: p-nucleo-wb55-nucleo-bsp
+    origin: manufacturer
+    url: https://github.com/STMicroelectronics/p-nucleo-wb55-nucleo-bsp
+    commit: ab57f80fa23df7c551953c43f30c3e48b0c606b4
+  - name: stm32f4discovery-bsp
+    origin: manufacturer
+    url: https://github.com/STMicroelectronics/stm32f4discovery-bsp
+    commit: 49fcaf442e7d9b5970567eb0c833d66d1333e726
+# Manuals are optional here: the pilot retrieval pool holds SDK passages only. The first
+# retrieval pins the digest in artifacts.lock.json. If the site refuses a download, use
+# `python -m plaimera attach` with a copy you obtained yourself.
+files:
+  - name: AN5289.pdf
+    origin: manufacturer
+    url: https://www.st.com/resource/en/application_note/an5289-how-to-build-wireless-applications-with-stm32wb-mcus-stmicroelectronics.pdf
+    sha256: bf7b1db0906da2b0e91bb9d5b2fb9b17ef04f7ccd42ff82a89f8f0baca221dec
+    required: false
+  - name: PM0271.pdf
+    origin: manufacturer
+    url: https://www.st.com/resource/en/programming_manual/pm0271-guidelines-for-bluetooth-le-stack-programming-on-stm32wbstm32wba-mcus-stmicroelectronics.pdf
+    sha256: fdc00721f583cc454dce463c4bd9eb912ba18c589e46be116f567fef72903611
+    required: false
+  - name: UM1865.pdf
+    origin: manufacturer
+    url: https://www.st.com/resource/en/user_manual/um1865-the-bluenrgms-bluetooth-le-stack-application-command-interface-aci-stmicroelectronics.pdf
+    sha256: 1b6e4d6ab94251b5c32ae991ce498ae920068fc01058c018d294f714ad638544
+    required: false

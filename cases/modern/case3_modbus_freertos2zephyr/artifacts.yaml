@@ -1,0 +1,31 @@
+# Every external input of this case. `python -m plaimera fetch --case cases/modbus_rtu`
+git:
+  - name: freemodbus
+    origin: manufacturer        # the author's repository; github.com/cwalter-at/freemodbus redirects here
+    url: https://github.com/EE-freemodbus/freemodbus
+    commit: 28abdcac666727e635d1a7d53343e198b6983c3b
+  - name: FreeRTOS-Kernel
+    origin: manufacturer
+    url: https://github.com/FreeRTOS/FreeRTOS-Kernel
+    commit: 89592801dd8b73329a7583719b7e3567b50910e5
+    release: V11.3.3
+    sparse: ['/*', '!/portable/', '/portable/MemMang/', '/portable/ThirdParty/GCC/Posix/']
+  - name: zephyr
+    origin: manufacturer
+    url: https://github.com/zephyrproject-rtos/zephyr
+    commit: 4e66dbffab0d56bca34990519c5d1cdcc98dcf36
+    release: v4.5.1
+    # Enough for native_sim. Add '/boards/st/nucleo_wb55rg/' for a cross build.
+    sparse: ['/*', '!/doc/', '/doc/services/connectivity/modbus/', '!/tests/', '!/samples/',
+             '/samples/subsys/modbus/', '!/boards/', '/boards/CMakeLists.txt', '/boards/Kconfig*',
+             '/boards/deprecated.cmake', '/boards/shields/', '/boards/common/', '/boards/*/common/',
+             '/boards/native/']
+    # Passages of these files join the evidence that Retrieve can cite.
+    index: [doc/services/connectivity/modbus/index.rst]
+files:
+  - name: modbus-application-protocol-v1.1b3.pdf
+    origin: internet
+    url: https://www.modbus.org/file/secure/modbusprotocolspecification.pdf
+    sha256: f80d0d7132fd035104c3f21b01026470e3310ca3d8d493d9a9737d0d32ad2eb1
+    required: false
+    index: true

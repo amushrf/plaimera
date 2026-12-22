@@ -1,0 +1,2 @@
+/* The board overlay labels the serial port used for Modbus "modbus_uart". */
+/* MIGRATE[devicetree] */
