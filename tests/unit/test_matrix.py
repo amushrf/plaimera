@@ -1,0 +1,178 @@
+"""Paired treatment tests using case metadata. No SDK, live model or board needed."""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from plaimera.domain.models import Blocked, Case, CodeSnapshot
+from plaimera.knowledge.graph import TypedGraph, Provenance
+from plaimera.stages.migrate.verify.a02_verifier import Verifier
+from plaimera.stages.prepare.a04_case import CasePreparer
+from plaimera.studies.design import load_design, matrix_settings
+from plaimera.studies.method_evaluation import MethodEvaluation
+from plaimera_instruments.contrast import contrasts, paired
+
+ROOT = Path(__file__).resolve().parents[2]
+CASE = ROOT / "cases/ble_temperature"
+
+
+class MatrixTest(unittest.TestCase):
+    def setUp(self):
+        self.design = load_design(ROOT / "experiments/matrix.yaml")
+        self.names = list(self.design["arms"])
+        self.protocol = json.loads((CASE / "protocol_pilot.json").read_text())
+        self.settings = matrix_settings(self.design, CASE.name, self.protocol, [7])
+        data = {k: json.loads((CASE / (k + ".json")).read_text())
+                for k in ("knowledge", "taxonomy", "feature_model", "contract")}
+        root = CASE / "source"
+        legacy = SimpleNamespace(root=root, files=CodeSnapshot.identity(root, "fixture", "F407_BNRG")[1])
+        self.case = Case(model=None, legacy_project=legacy,
+                         spec=CasePreparer.load_spec(CASE), data=data, protocol=self.protocol)
+        g = self.g = TypedGraph()
+        g.feature_model, g.taxonomy = data["feature_model"], data["taxonomy"]
+        prov = Provenance("fixture", "1", "test")
+        for f in g.feature_model["features"]:
+            g.add("feature:" + f, "Feature", f, prov, name=f)
+        for item in data["knowledge"]["concepts"]:
+            name = item["id"]
+            g.add("concept:" + name, "Concept", name, prov, **item)
+            g.add("mapping:" + name, "Mapping", name, prov, concept=name, type=item["mapping_type"])
+            for feature in item["features"]:
+                g.link("feature:" + feature, "concept:" + name, "ENABLES", "fixture")
+            for platform in data["knowledge"]["platforms"]:
+                key = f"binding:{platform}:{name}"
+                g.add(key, "Binding", name, prov, platform=platform, concept=name)
+                g.link("concept:" + name, key, "BINDS", "fixture")
+        for item in data["knowledge"]["obligations"]:
+            oid = "obligation:" + item["id"]
+            g.add(oid, "Obligation", item["requirement"], prov, **item)
+            g.link("feature:" + item["trigger"], oid, "TRIGGERS", "fixture")
+        for n in range(18):
+            g.add(f"doc:{n}", "DocSpan", f"service {n}", prov)
+        g.add("proc:heldout", "Procedure", "forbidden", prov)
+        g.link("proc:heldout", "doc:0", "APPLIES_TO", "fixture")
+        g.link(oid, "doc:0", "DOCUMENTED_IN", "fixture")
+
+    def test_two_treatments_and_repairs(self):
+        ev = MethodEvaluation(None, self.design)
+        ev.settings = self.settings
+        embedder = SimpleNamespace(info={"model": "Xenova/all-MiniLM-L6-v2"},
+                                   scores=lambda query, docs: dict.fromkeys(docs, 1))
+        system = SimpleNamespace(retriever=SimpleNamespace(embedder=embedder),
+                                 case=self.case, prepare=lambda: self.case,
+                                 controller=lambda: SimpleNamespace(migrate=lambda *a, **kw: None))
+        base = CodeSnapshot(CASE / "seed", "base", "WB55", ())
+        feedback = SimpleNamespace(revision="bad", scope_passed=False, diagnostics_text=lambda: "failed")
+        seeds, guidance, surfaces = {}, {}, set()
+        for arm in self.names:
+            full = arm == "e_spl_plan"
+            ev.run_method(system, arm)
+            plan = system.planner.plan_migration(self.g, self.case)
+            self.assertEqual(sum(s.kind == "obligation" for s in plan.steps), 3 if full else 0)
+            obligations = Verifier._obligation_ids(self.case.data("knowledge"), plan, None)
+            self.assertEqual(obligations, {"CPU2_BRINGUP", "MAILBOX_IN_SHARED_RAM", "ACI_TASK_LIST"})
+            self.assertFalse(Verifier._obligation_ids(self.case.data("knowledge"), plan, ()))
+            surfaces.add(frozenset(f for s in plan.steps for f in s.permitted_files))
+            mappings = [s for s in plan.steps if s.kind == "mapping"]
+            self.assertEqual(len(mappings), 9)
+            for step in mappings:
+                for fb in (None, feedback):
+                    task = plan.for_step(step, "base")
+                    ctx = system.retriever.graphrag_retrieve(self.g, task, fb)
+                    self.assertNotIn("proc:heldout", ctx.ids())
+                    self.assertEqual(ctx.items[0].kind, "LegacySource")
+                    self.assertTrue(ctx.items[0].required)
+                    system.generator.model = SimpleNamespace(info={})
+                    with patch("plaimera.stages.migrate.generate.a07_generator.RecordingModel.generate_patch",
+                               side_effect=Blocked("stop before inference")):
+                        with self.assertRaisesRegex(Blocked, "stop before inference"):
+                            system.generator.llm_migrate(base, ctx, task, fb)
+                    prompt = system.generator.last["prompt"]
+                    self.assertEqual("Strategy:" in prompt, full)
+                    self.assertEqual("mapping type " in prompt, full)
+                    self.assertEqual("Authoritative verifier feedback" in prompt, fb is not None)
+                    if not full:
+                        self.assertEqual(len(ctx.items), 1)
+                        self.assertEqual(system.retriever.last_trace["document_seeds"], [])
+                        self.assertNotIn("[obligation:", prompt)
+                        self.assertNotIn("[feature:", prompt)
+                        self.assertNotIn("[doc:", prompt)
+                        continue
+                    ids = system.retriever.last_trace["document_seeds"]
+                    self.assertEqual(len(ids), 14)
+                    self.assertEqual(seeds.setdefault(step.id, ids), ids)
+                    explicit = {i.id for i in ctx.items if i.kind in ("Feature", "Obligation")}
+                    self.assertTrue(explicit)
+                    self.assertEqual(guidance.setdefault(step.id, explicit), explicit)
+                    self.assertTrue(all(i.required for i in ctx.items if i.id in explicit))
+                    self.assertIn("[obligation:CPU2_BRINGUP]", prompt)
+                    self.assertIn("[feature:", prompt)
+        self.assertEqual(len(surfaces), 1)
+        self.assertEqual(len(seeds), 9)
+
+    def test_matrix_rejects_treatment_drift(self):
+        for key, val in [("planner", "legacy_bindings"), ("procedures", True), ("bm25_weight", 0.5)]:
+            design = load_design(ROOT / "experiments/matrix.yaml")
+            design["arms"]["e_spl_plan"][key] = val
+            with self.assertRaises(Blocked):
+                matrix_settings(design, CASE.name, self.protocol, [7])
+
+    def test_rejects_missing_extra_or_augmented_baseline(self):
+        for change in ("missing", "extra", "retrieval", "spl"):
+            design = load_design(ROOT / "experiments/matrix.yaml")
+            arms = design["arms"]
+            if change == "missing":
+                arms.pop("e_spl_plan")
+            elif change == "extra":
+                arms["c_graphrag"] = arms["e_spl_plan"]
+            elif change == "retrieval":
+                arms["a_llm_only"]["retriever"] = "graphrag"
+            else:
+                arms["a_llm_only"]["context_sources"].append("spl")
+            with self.subTest(change=change), self.assertRaises(Blocked):
+                matrix_settings(design, CASE.name, self.protocol, [7])
+
+    def test_journal_retains_distinct_methods_and_resumes(self):
+        def assemble(*args, **kwargs):
+            raise Blocked("offline test")
+        with tempfile.TemporaryDirectory() as tmp:
+            ev = MethodEvaluation(assemble, self.design)
+            with self.assertRaisesRegex(Blocked, "model-config"):
+                ev.evaluate_methods(CASE, "pilot", self.names, [7], Path(tmp))
+            config = Path(tmp) / "model.json"
+            config.write_text(json.dumps({"backend": "ollama", "model": "qwen3:8b"}))
+            for _ in range(2):
+                report = ev.evaluate_methods(CASE, "pilot", self.names, [7], Path(tmp), config)
+                self.assertEqual(len(report["rows"]), 2)
+                self.assertEqual(set(report["summary"]), set(self.names))
+                self.assertEqual(report["trial_seeds"], [7])
+                self.assertTrue(all(row["blocked"] for row in report["rows"]))
+
+    def test_primary_difference_uses_only_matched_nonblocked_pairs(self):
+        baseline, full = self.names
+        rows = [dict(method=m, task="t", seed=i, attempts=2, verified=passed,
+                     blocked=(i == 3 and m == full))
+                for i, flags in enumerate([(True, False), (True, True), (False, False), (False, True)])
+                for m, passed in zip(self.names, flags)]
+        rows.append(dict(method=full, task="t", seed=4, attempts=2, verified=True))
+        result = paired(rows, full, baseline)
+        self.assertEqual((result["pairs"], result["blocked_pairs"], result["unpaired_trials"]), (3, 1, 1))
+        self.assertAlmostEqual(result["verified_rate_difference_pp"], -100 / 3)
+        self.assertIsNone(paired(rows[6:], full, baseline)["verified_rate_difference_pp"])
+
+    def test_costs_use_all_nonblocked_pairs_and_reject_duplicate_trials(self):
+        rows = [dict(method=m, task="t", seed=i, blocked=i == 2 and j == 1, attempts=10-j,
+                     prompt_tokens=20+j, verified=j == 1) for i in range(3)
+                for j, m in enumerate(self.names)]
+        result = contrasts(rows)["contrasts"]
+        self.assertEqual(len(result), 1)
+        c = result[0]
+        self.assertEqual((c["method"], c["baseline"]), ("e_spl_plan", "a_llm_only"))
+        self.assertEqual((c["pairs"], c["blocked_pairs"]), (2, 1))
+        self.assertEqual(c["costs"]["attempts"]["bootstrap_ci95"], [-1, -1])
+        self.assertEqual(c["costs"]["prompt_tokens"]["mean_difference"], 1)
+        self.assertIsNone(c["costs"]["output_tokens"]["mean_difference"])
+        with self.assertRaises(ValueError):
+            paired(rows + [rows[0]], self.names[1], self.names[0])

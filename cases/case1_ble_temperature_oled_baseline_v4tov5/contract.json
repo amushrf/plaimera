@@ -1,0 +1,180 @@
+{
+  "id": "TEMP-1",
+  "comment": "Full continuous source behavior; M1 is a regression checkpoint only.",
+  "service_uuid": "12345678-1234-5678-1234-56789abcdef0",
+  "characteristics": {
+    "TEMP": {
+      "uuid": "12345678-1234-5678-1234-56789abcdef1",
+      "length": 2,
+      "properties": [
+        "read",
+        "notify"
+      ],
+      "encoding": "int16 little endian, 0.01 degC"
+    }
+  },
+  "requirements": [
+    {
+      "id": "TEMP-1.R1",
+      "text": "One primary service; TEMP only, Read and Notify, fixed two bytes, no pairing required.",
+      "concepts": [
+        "ADD_GATT_SERVICE",
+        "ADD_GATT_CHAR"
+      ]
+    },
+    {
+      "id": "TEMP-1.R2",
+      "text": "Preserve signed int16 little endian centidegrees and latest accepted readable GATT value.",
+      "concepts": [
+        "UPDATE_CHAR_VALUE",
+        "ADD_GATT_CHAR"
+      ]
+    },
+    {
+      "id": "TEMP-1.R3",
+      "text": "Sample once per second continuously, before connection, before subscription, after unsubscribe and after disconnect; never stop after the three-value test fixture.",
+      "concepts": [
+        "APP_TICK"
+      ]
+    },
+    {
+      "id": "TEMP-1.R4",
+      "text": "Startup stops on initial sensor/publication failure. Runtime sensor failures increment diagnostics and skip publication; ACI refusal is counted and the next sample supersedes it. No old queued value crosses a connection generation.",
+      "concepts": [
+        "APP_TICK",
+        "UPDATE_CHAR_VALUE"
+      ]
+    },
+    {
+      "id": "TEMP-1.R5",
+      "text": "Advertise name and service UUID; restart after disconnect; attempts are separated by at least one second and retries are indefinite.",
+      "concepts": [
+        "START_ADVERTISING"
+      ]
+    },
+    {
+      "id": "TEMP-1.R6",
+      "text": "New connections start unsubscribed. CCCD ordering, immediate reconnect and resubscription must not stop acquisition.",
+      "concepts": [
+        "ROUTE_STACK_EVENTS",
+        "DECODE_ATTRIBUTE_MODIFIED"
+      ]
+    },
+    {
+      "id": "TEMP-1.R7",
+      "text": "No ACI command in ISR; WB timer schedules an ACI-listed sequencer task; CPU2 and mailbox are ready first.",
+      "concepts": [
+        "APP_TICK",
+        "ROUTE_STACK_EVENTS"
+      ]
+    }
+  ],
+  "scenarios": {
+    "stream": {
+      "behavior": true,
+      "robustness": false,
+      "text": "continuous sampling with read, subscribe, unsubscribe, resubscribe and disconnect/reconnect"
+    },
+    "refusal": {
+      "behavior": true,
+      "robustness": true,
+      "text": "two value updates refused; subsequent samples continue"
+    },
+    "advretry": {
+      "behavior": true,
+      "robustness": true,
+      "text": "seven advertising attempts refused; no permanent fault"
+    },
+    "fault": {
+      "behavior": true,
+      "robustness": true,
+      "text": "seven consecutive value-update refusals; later samples resume without a terminal fault; sensor failures are separately covered in portable live-mode tests"
+    },
+    "rapid": {
+      "behavior": true,
+      "robustness": true,
+      "text": "refusal followed by disconnect and reconnect"
+    },
+    "wrap": {
+      "behavior": true,
+      "robustness": true,
+      "text": "32-bit millisecond wrap"
+    },
+    "uptime": {
+      "behavior": true,
+      "robustness": true,
+      "text": "25-day clock jump"
+    },
+    "startup": {
+      "behavior": true,
+      "robustness": true,
+      "text": "refused initial TEMP publication stops startup and withholds advertising"
+    }
+  },
+  "nondeterminism": [
+    "Physical fixture initial phase and finite capture count only, after independent membership/order/cadence/count validation; host-model comparison remains exact."
+  ],
+  "nuisance_fields": [
+    "t",
+    "binding",
+    "origin",
+    "scenario"
+  ],
+  "expected_deltas": [
+    {
+      "id": "D1",
+      "kind": "behavior",
+      "event": "adv",
+      "legacy": "F4-T",
+      "target": "WB-T",
+      "status": "proposed",
+      "reason": "the advertised name identifies the board"
+    },
+    {
+      "id": "D2",
+      "kind": "conformance",
+      "field": "own_addr",
+      "legacy": 1,
+      "target": 0,
+      "status": "proposed",
+      "reason": "the legacy binding uses the BlueNRG-MS static random address; the template sets CFG_BLE_ADDRESS_TYPE to GAP_PUBLIC_ADDR"
+    },
+    {
+      "id": "D3",
+      "kind": "conformance",
+      "field": "adv_interval",
+      "legacy": [
+        160,
+        240
+      ],
+      "target": [
+        128,
+        160
+      ],
+      "status": "proposed",
+      "reason": "template CFG_FAST_CONN_ADV_INTERVAL_MIN/MAX (80 to 100 ms) instead of the legacy 100 to 150 ms"
+    },
+    {
+      "id": "D4",
+      "kind": "conformance",
+      "field": "char_evt_mask",
+      "legacy": 0,
+      "target": 1,
+      "status": "proposed",
+      "reason": "Target CPU1 observes CCCD writes through SVCCTL; original stack manages subscription without app events. Wire properties remain unchanged."
+    }
+  ],
+  "physical_fixture": {
+    "payloads": [
+      "c409",
+      "f3fd",
+      "350c"
+    ],
+    "cadence_ms": [
+      700,
+      1500
+    ],
+    "minimum_per_subscription": 2,
+    "compare_notifications_per_window": 2
+  }
+}

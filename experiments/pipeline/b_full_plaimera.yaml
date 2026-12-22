@@ -1,0 +1,3 @@
+retriever: graphrag
+planner: spl
+context_sources: [task, source, documents, graph, spl]

@@ -1,0 +1,31 @@
+{
+  "CPU2_BRINGUP": {
+    "kind": "template_call_order",
+    "caller": "APP_BLE_Init",
+    "callees": [
+      "SHCI_C2_BLE_Init",
+      "SVCCTL_Init",
+      "Custom_APP_Init"
+    ],
+    "forbidden_application_symbols": [
+      "APP_BLE_Init",
+      "SHCI_C2_BLE_Init"
+    ]
+  },
+  "MAILBOX_IN_SHARED_RAM": {
+    "kind": "map_sections_in_region",
+    "sections": [
+      "MAPPING_TABLE",
+      "MB_MEM1",
+      "MB_MEM2"
+    ],
+    "region": "RAM_SHARED",
+    "origin": "0x20030000",
+    "length": "0x2800"
+  },
+  "ACI_TASK_LIST": {
+    "kind": "integration_edit",
+    "anchor": "/* USER CODE BEGIN CFG_Task_Id_With_HCI_Cmd_t */",
+    "contains": "CFG_TASK_TEMPERATURE_TICK_ID"
+  }
+}

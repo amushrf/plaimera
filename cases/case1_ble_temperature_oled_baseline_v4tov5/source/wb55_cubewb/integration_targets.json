@@ -1,0 +1,5 @@
+{
+  "repo": "STM32CubeWB",
+  "root": "Projects/P-NUCLEO-WB55.Nucleo/Applications/BLE/BLE_Custom",
+  "files": ["Core/Inc/app_conf.h", "STM32_WPAN/App/app_ble.c"]
+}

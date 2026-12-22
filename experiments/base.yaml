@@ -1,0 +1,13 @@
+# Planned two-arm BLE methodology. The active software rehearsal uses its own protocol.
+status: planned
+case: ble_temperature
+model: qwen3:8b
+max_attempts_per_trial: 26
+retrieval_seeds_per_common_task: 14
+retriever: none
+planner: legacy_bindings
+context_sources: [task, source]
+bm25_weight: 0.6
+semantic_weight: 0.4
+embedding: Xenova/all-MiniLM-L6-v2
+procedures: false

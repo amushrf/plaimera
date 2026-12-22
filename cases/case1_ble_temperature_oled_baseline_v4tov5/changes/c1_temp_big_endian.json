@@ -1,0 +1,12 @@
+{
+  "id": "c1_temp_big_endian",
+  "task": "ble_temperature-prediction",
+  "description": "TEMP encoded in wrong byte order",
+  "edits": [
+    {
+      "file": "common/temperature_contract.c",
+      "old": "out[0]=(uint8_t)bits;out[1]=(uint8_t)(bits>>8);",
+      "new": "out[1]=(uint8_t)bits;out[0]=(uint8_t)(bits>>8);"
+    }
+  ]
+}

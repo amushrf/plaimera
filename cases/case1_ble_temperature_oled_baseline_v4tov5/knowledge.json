@@ -1,0 +1,873 @@
+{
+  "id": "temperature-knowledge-1",
+  "comment": "Reviewed facts for case ble_temperature. Every doc anchor names a pinned file, a line and text that must occur on that line; GraphBuilder (A5) re-reads each anchor and blocks if one does not match. Bindings say how each platform realizes a concept; obligations are target work with no legacy counterpart.",
+  "external_prefixes": ["HAL_", "LL_", "BSP_", "APP_DBG", "UTIL_", "Error_Handler", "assert_param", "UNUSED", "LOG_", "PRINT_", "BLE_DBG", "SHCI_", "TL_", "MX_", "NVIC_", "SystemClock_Config", "READ_", "WRITE_", "SET_", "CLEAR_", "MODIFY_", "POSITION_VAL"],
+  "platforms": {
+    "F407_BNRG": {
+      "side": "LEGACY",
+      "name": "STM32F407 + BlueNRG-MS, X-CUBE-BLE1, ACI over SPI",
+      "transport_feature": "SPI_BlueNRG_MS",
+      "api_headers": [
+        {
+          "repo": "X-CUBE-BLE1",
+          "path": "Middlewares/ST/BlueNRG-MS/includes/bluenrg_gap_aci.h"
+        },
+        {
+          "repo": "X-CUBE-BLE1",
+          "path": "Middlewares/ST/BlueNRG-MS/includes/bluenrg_gatt_aci.h"
+        },
+        {
+          "repo": "X-CUBE-BLE1",
+          "path": "Middlewares/ST/BlueNRG-MS/includes/bluenrg_hal_aci.h"
+        },
+        {
+          "repo": "X-CUBE-BLE1",
+          "path": "Middlewares/ST/BlueNRG-MS/includes/bluenrg_l2cap_aci.h"
+        },
+        {
+          "repo": "X-CUBE-BLE1",
+          "path": "Middlewares/ST/BlueNRG-MS/includes/hci_le.h"
+        },
+        {
+          "repo": "X-CUBE-BLE1",
+          "path": "Middlewares/ST/BlueNRG-MS/includes/hci.h"
+        }
+      ]
+    },
+    "WB55": {
+      "side": "TARGET",
+      "name": "STM32WB55 CPU1 + CPU2 BLE full stack, STM32CubeWB, ACI over IPCC",
+      "transport_feature": "IPCC_STM32WB",
+      "api_headers": [
+        {
+          "repo": "STM32CubeWB",
+          "path": "Middlewares/ST/STM32_WPAN/ble/core/auto/ble_gap_aci.h"
+        },
+        {
+          "repo": "STM32CubeWB",
+          "path": "Middlewares/ST/STM32_WPAN/ble/core/auto/ble_gatt_aci.h"
+        },
+        {
+          "repo": "STM32CubeWB",
+          "path": "Middlewares/ST/STM32_WPAN/ble/core/auto/ble_hal_aci.h"
+        },
+        {
+          "repo": "STM32CubeWB",
+          "path": "Middlewares/ST/STM32_WPAN/ble/core/auto/ble_l2cap_aci.h"
+        },
+        {
+          "repo": "STM32CubeWB",
+          "path": "Middlewares/ST/STM32_WPAN/ble/core/auto/ble_hci_le.h"
+        },
+        {
+          "repo": "STM32CubeWB",
+          "path": "Middlewares/ST/STM32_WPAN/ble/core/auto/ble_gen_aci.h"
+        }
+      ]
+    }
+  },
+  "obligations": [
+    {
+      "id": "CPU2_BRINGUP",
+      "platform": "WB55",
+      "trigger": "IPCC_STM32WB",
+      "depends_on": [],
+      "requirement": "CPU2 runs the BLE stack and SHCI_C2_BLE_Init has completed before any GAP or GATT command",
+      "docs": [
+        {
+          "repo": "STM32CubeWB",
+          "path": "Projects/P-NUCLEO-WB55.Nucleo/Applications/BLE/BLE_Custom/STM32_WPAN/App/app_ble.c",
+          "line": 315,
+          "text": "status = SHCI_C2_BLE_Init(&ble_init_cmd_packet);"
+        },
+        {
+          "repo": "STM32CubeWB",
+          "path": "Projects/P-NUCLEO-WB55.Nucleo/Applications/BLE/BLE_Custom/STM32_WPAN/App/app_ble.c",
+          "line": 335,
+          "text": "SVCCTL_Init();"
+        },
+        {
+          "repo": "STM32CubeWB",
+          "path": "Projects/P-NUCLEO-WB55.Nucleo/Applications/BLE/BLE_Custom/STM32_WPAN/App/app_ble.c",
+          "line": 378,
+          "text": "Custom_APP_Init();"
+        }
+      ]
+    },
+    {
+      "id": "MAILBOX_IN_SHARED_RAM",
+      "platform": "WB55",
+      "trigger": "IPCC_STM32WB",
+      "depends_on": [],
+      "requirement": "MAPPING_TABLE, MB_MEM1 and MB_MEM2 lie inside RAM_SHARED (0x20030000, 10 KB) for the stm32wb5x_BLE_Stack_full_fw.bin variant",
+      "docs": [
+        {
+          "repo": "STM32CubeWB",
+          "path": "Projects/P-NUCLEO-WB55.Nucleo/Applications/BLE/BLE_Custom/STM32CubeIDE/STM32WB55RGVX_FLASH.ld",
+          "line": 49,
+          "text": "RAM_SHARED (xrw)"
+        },
+        {
+          "repo": "STM32CubeWB",
+          "path": "Projects/P-NUCLEO-WB55.Nucleo/Applications/BLE/BLE_Custom/STM32CubeIDE/STM32WB55RGVX_FLASH.ld",
+          "line": 172,
+          "text": "MAPPING_TABLE (NOLOAD)"
+        },
+        {
+          "repo": "STM32CubeWB",
+          "path": "Middlewares/ST/STM32_WPAN/interface/patterns/ble_thread/tl/tl_mbox.c",
+          "line": 47,
+          "text": "PLACE_IN_SECTION(\"MAPPING_TABLE\")"
+        }
+      ]
+    },
+    {
+      "id": "ACI_TASK_LIST",
+      "platform": "WB55",
+      "trigger": "IPCC_STM32WB",
+      "depends_on": [
+        "CPU2_BRINGUP"
+      ],
+      "requirement": "every sequencer task that may send an ACI command is listed in CFG_Task_Id_With_HCI_Cmd_t",
+      "docs": [
+        {
+          "repo": "STM32CubeWB",
+          "path": "Projects/P-NUCLEO-WB55.Nucleo/Applications/BLE/BLE_Custom/Core/Inc/app_conf.h",
+          "line": 674,
+          "text": "Add in that list all tasks that may send a ACI/HCI command"
+        },
+        {
+          "repo": "STM32CubeWB",
+          "path": "Projects/P-NUCLEO-WB55.Nucleo/Applications/BLE/BLE_Custom/Core/Inc/app_conf.h",
+          "line": 682,
+          "text": "/* USER CODE BEGIN CFG_Task_Id_With_HCI_Cmd_t */"
+        }
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "id": "SEND_COMMAND_AWAIT_COMPLETE",
+      "name": "send an ACI command and wait for its completion",
+      "features": [
+        "BLE_Peripheral"
+      ],
+      "observables": [
+        "aci_round_trip"
+      ],
+      "mapping_type": "TRANSPORT_SHIFT",
+      "depends_on": [
+        "CPU2_BRINGUP",
+        "MAILBOX_IN_SHARED_RAM"
+      ],
+      "host_checks": []
+    },
+    {
+      "id": "STACK_BRINGUP",
+      "name": "reset the stack and initialize GATT and GAP",
+      "features": [
+        "BLE_Peripheral"
+      ],
+      "observables": [
+        "stack ready before the GATT database is built"
+      ],
+      "mapping_type": "TRANSPORT_SHIFT",
+      "depends_on": [
+        "SEND_COMMAND_AWAIT_COMPLETE"
+      ],
+      "host_checks": []
+    },
+    {
+      "id": "ADD_GATT_SERVICE",
+      "name": "create the temperature primary service",
+      "features": [
+        "GATT_Server"
+      ],
+      "observables": [
+        "service visible to the peer by UUID"
+      ],
+      "mapping_type": "ONE_TO_ONE",
+      "depends_on": [
+        "STACK_BRINGUP"
+      ],
+      "host_checks": [
+        "service"
+      ]
+    },
+    {
+      "id": "ADD_GATT_CHAR",
+      "name": "create the TEMP characteristic",
+      "features": [
+        "GATT_Server"
+      ],
+      "observables": [
+        "characteristic UUID, properties and length"
+      ],
+      "mapping_type": "ONE_TO_ONE",
+      "depends_on": [
+        "ADD_GATT_SERVICE"
+      ],
+      "host_checks": [
+        "chars"
+      ]
+    },
+    {
+      "id": "UPDATE_CHAR_VALUE",
+      "name": "write a characteristic value (the stack notifies subscribers)",
+      "features": [
+        "GATT_Server"
+      ],
+      "observables": [
+        "TEMP value",
+        "readable value",
+        "notifications"
+      ],
+      "mapping_type": "ONE_TO_ONE",
+      "depends_on": [
+        "ADD_GATT_CHAR"
+      ],
+      "host_checks": [
+        "update"
+      ]
+    },
+    {
+      "id": "ROUTE_STACK_EVENTS",
+      "name": "deliver connection and attribute events to the service",
+      "features": [
+        "BLE_Peripheral"
+      ],
+      "observables": [
+        "connection state seen by the service"
+      ],
+      "mapping_type": "TRANSPORT_SHIFT",
+      "depends_on": [
+        "ADD_GATT_SERVICE"
+      ],
+      "host_checks": [
+        "link"
+      ]
+    },
+    {
+      "id": "DECODE_ATTRIBUTE_MODIFIED",
+      "name": "decode a CCCD write into a subscription change",
+      "features": [
+        "GATT_Server"
+      ],
+      "observables": [
+        "subscription tracked"
+      ],
+      "mapping_type": "ONE_TO_ONE",
+      "depends_on": [
+        "ROUTE_STACK_EVENTS",
+        "ADD_GATT_CHAR"
+      ],
+      "host_checks": [
+        "cccd"
+      ]
+    },
+    {
+      "id": "START_ADVERTISING",
+      "name": "advertise the board name and service UUID, again after every disconnection",
+      "features": [
+        "GAP_Advertising"
+      ],
+      "observables": [
+        "advertising name",
+        "advertised service UUID",
+        "advertising after disconnection"
+      ],
+      "mapping_type": "TRANSPORT_SHIFT",
+      "depends_on": [
+        "UPDATE_CHAR_VALUE"
+      ],
+      "host_checks": [
+        "adv"
+      ]
+    },
+    {
+      "id": "APP_TICK",
+      "name": "run the application periodically in a context allowed to send ACI commands",
+      "features": [
+        "Application"
+      ],
+      "observables": [
+        "TEMP spacing",
+        "start latency",
+        "continuous temperature trace"
+      ],
+      "mapping_type": "TRANSPORT_SHIFT",
+      "depends_on": [
+        "ACI_TASK_LIST",
+        "UPDATE_CHAR_VALUE",
+        "ROUTE_STACK_EVENTS",
+        "DECODE_ATTRIBUTE_MODIFIED",
+        "START_ADVERTISING"
+      ],
+      "host_checks": [
+        "scenario:stream"
+      ]
+    }
+  ],
+  "bindings": [
+    {
+      "concept": "SEND_COMMAND_AWAIT_COMPLETE",
+      "platform": "F407_BNRG",
+      "realization": [
+        "hci_send_req"
+      ],
+      "text": "ACI over SPI through the X-CUBE-BLE1 transport (hci_tl.c over hci_tl_interface.c, SPI1 and an IRQ line)",
+      "docs": [
+        {
+          "repo": "X-CUBE-BLE1",
+          "path": "Middlewares/ST/BlueNRG-MS/hci/hci_tl_patterns/Basic/hci_tl.c",
+          "line": 163,
+          "text": "int hci_send_req(struct hci_request* r, BOOL async)"
+        }
+      ],
+      "sources": [
+        {
+          "tree": "firmware",
+          "path": "f407_bluenrgms/Core/Src/hci_tl_interface.c",
+          "symbol": "HCI_TL_SPI_Send"
+        }
+      ]
+    },
+    {
+      "concept": "SEND_COMMAND_AWAIT_COMPLETE",
+      "platform": "WB55",
+      "realization": [
+        "hci_send_req"
+      ],
+      "provided_by": "middleware",
+      "text": "ACI over the IPCC mailbox through the CubeWB transport layer (hci_tl.c, hci_tl_if.c, tl_mbox.c)",
+      "docs": [
+        {
+          "repo": "STM32CubeWB",
+          "path": "Middlewares/ST/STM32_WPAN/interface/patterns/ble_thread/tl/hci_tl.c",
+          "line": 151,
+          "text": "int hci_send_req(struct hci_request *p_cmd, uint8_t async)"
+        }
+      ]
+    },
+    {
+      "concept": "STACK_BRINGUP",
+      "platform": "F407_BNRG",
+      "realization": [
+        "hci_reset",
+        "aci_hal_read_config_data",
+        "aci_gatt_init",
+        "aci_gap_init_IDB05A1",
+        "aci_gatt_update_char_value"
+      ],
+      "text": "port_bluenrgms_init resets the BlueNRG-MS, checks the static random address, initializes GATT and GAP and writes the device name",
+      "docs": [
+        {
+          "repo": "X-CUBE-BLE1",
+          "path": "Middlewares/ST/BlueNRG-MS/includes/bluenrg_gatt_aci.h",
+          "line": 236,
+          "text": "tBleStatus aci_gatt_update_char_value("
+        }
+      ],
+      "sources": [
+        {
+          "tree": "firmware",
+          "path": "f407_bluenrgms/Core/Src/port_bluenrgms.c",
+          "symbol": "port_bluenrgms_init"
+        }
+      ]
+    },
+    {
+      "concept": "STACK_BRINGUP",
+      "platform": "WB55",
+      "realization": [
+        "Ble_Hci_Gap_Gatt_Init"
+      ],
+      "provided_by": "template",
+      "text": "the template's Ble_Hci_Gap_Gatt_Init resets the stack, initializes GATT and GAP and sets the device name before SVCCTL_Init",
+      "docs": [
+        {
+          "repo": "STM32CubeWB",
+          "path": "Projects/P-NUCLEO-WB55.Nucleo/Applications/BLE/BLE_Custom/STM32_WPAN/App/app_ble.c",
+          "line": 330,
+          "text": "Ble_Hci_Gap_Gatt_Init();"
+        },
+        {
+          "repo": "STM32CubeWB",
+          "path": "Projects/P-NUCLEO-WB55.Nucleo/Applications/BLE/BLE_Custom/STM32_WPAN/App/app_ble.c",
+          "line": 751,
+          "text": "ret = hci_reset();"
+        },
+        {
+          "repo": "STM32CubeWB",
+          "path": "Projects/P-NUCLEO-WB55.Nucleo/Applications/BLE/BLE_Custom/STM32_WPAN/App/app_ble.c",
+          "line": 843,
+          "text": "ret = aci_gatt_init();"
+        }
+      ]
+    },
+    {
+      "concept": "ADD_GATT_SERVICE",
+      "platform": "F407_BNRG",
+      "realization": [
+        "aci_gatt_add_serv"
+      ],
+      "text": "aci_gatt_add_serv(UUID_TYPE_128, const uint8_t *uuid, PRIMARY_SERVICE, 4 records, &handle)",
+      "docs": [
+        {
+          "repo": "X-CUBE-BLE1",
+          "path": "Middlewares/ST/BlueNRG-MS/includes/bluenrg_gatt_aci.h",
+          "line": 70,
+          "text": "tBleStatus aci_gatt_add_serv(uint8_t service_uuid_type,"
+        }
+      ],
+      "sources": [
+        {
+          "tree": "firmware",
+          "path": "f407_bluenrgms/Core/Src/port_bluenrgms.c",
+          "symbol": "port_bluenrgms_init"
+        }
+      ]
+    },
+    {
+      "concept": "ADD_GATT_SERVICE",
+      "platform": "WB55",
+      "realization": [
+        "aci_gatt_add_service"
+      ],
+      "conditions": [
+        "the UUID is passed as a Service_UUID_t union, not a byte pointer"
+      ],
+      "text": "aci_gatt_add_service(UUID_TYPE_128, const Service_UUID_t *uuid, PRIMARY_SERVICE, 4 records, &handle)",
+      "docs": [
+        {
+          "repo": "STM32CubeWB",
+          "path": "Middlewares/ST/STM32_WPAN/ble/core/auto/ble_gatt_aci.h",
+          "line": 65,
+          "text": "tBleStatus aci_gatt_add_service( uint8_t Service_UUID_Type,"
+        }
+      ],
+      "site": {
+        "path": "wb55_cubewb/App/custom_stm.c",
+        "function": "SVCCTL_InitCustomSvc"
+      }
+    },
+    {
+      "concept": "ADD_GATT_CHAR",
+      "platform": "F407_BNRG",
+      "realization": [
+        "aci_gatt_add_char"
+      ],
+      "text": "aci_gatt_add_char with a byte-pointer UUID and an 8-bit value length",
+      "docs": [
+        {
+          "repo": "X-CUBE-BLE1",
+          "path": "Middlewares/ST/BlueNRG-MS/includes/bluenrg_gatt_aci.h",
+          "line": 124,
+          "text": "tBleStatus aci_gatt_add_char(uint16_t serviceHandle,"
+        }
+      ],
+      "sources": [
+        {
+          "tree": "firmware",
+          "path": "f407_bluenrgms/Core/Src/port_bluenrgms.c",
+          "symbol": "port_bluenrgms_init"
+        }
+      ]
+    },
+    {
+      "concept": "ADD_GATT_CHAR",
+      "platform": "WB55",
+      "realization": [
+        "aci_gatt_add_char"
+      ],
+      "conditions": [
+        "the UUID is passed as a Char_UUID_t union; the value length is 16 bits"
+      ],
+      "text": "aci_gatt_add_char with a Char_UUID_t union and a 16-bit value length",
+      "docs": [
+        {
+          "repo": "STM32CubeWB",
+          "path": "Middlewares/ST/STM32_WPAN/ble/core/auto/ble_gatt_aci.h",
+          "line": 165,
+          "text": "tBleStatus aci_gatt_add_char( uint16_t Service_Handle,"
+        }
+      ],
+      "site": {
+        "path": "wb55_cubewb/App/custom_stm.c",
+        "function": "SVCCTL_InitCustomSvc"
+      }
+    },
+    {
+      "concept": "UPDATE_CHAR_VALUE",
+      "platform": "F407_BNRG",
+      "realization": [
+        "aci_gatt_update_char_value"
+      ],
+      "text": "aci_gatt_update_char_value(service, char, 0, len, value); the stack notifies a subscribed peer",
+      "docs": [
+        {
+          "repo": "X-CUBE-BLE1",
+          "path": "Middlewares/ST/BlueNRG-MS/includes/bluenrg_gatt_aci.h",
+          "line": 236,
+          "text": "tBleStatus aci_gatt_update_char_value("
+        }
+      ],
+      "sources": [
+        {
+          "tree": "firmware",
+          "path": "f407_bluenrgms/Core/Src/port_bluenrgms.c",
+          "symbol": "port_ble_update"
+        }
+      ]
+    },
+    {
+      "concept": "UPDATE_CHAR_VALUE",
+      "platform": "WB55",
+      "realization": [
+        "aci_gatt_update_char_value"
+      ],
+      "text": "same name and arguments in CubeWB",
+      "docs": [
+        {
+          "repo": "STM32CubeWB",
+          "path": "Middlewares/ST/STM32_WPAN/ble/core/auto/ble_gatt_aci.h",
+          "line": 289,
+          "text": "tBleStatus aci_gatt_update_char_value( uint16_t Service_Handle,"
+        }
+      ],
+      "site": {
+        "path": "wb55_cubewb/App/custom_stm.c",
+        "function": "port_ble_update"
+      }
+    },
+    {
+      "concept": "ROUTE_STACK_EVENTS",
+      "platform": "F407_BNRG",
+      "realization": [
+        "hci_init",
+        "hci_user_evt_proc"
+      ],
+      "text": "user callback registered with hci_init(); events delivered when the main loop calls hci_user_evt_proc()",
+      "docs": [
+        {
+          "repo": "X-CUBE-BLE1",
+          "path": "Middlewares/ST/BlueNRG-MS/includes/hci.h",
+          "line": 53,
+          "text": "void hci_init(void(* UserEvtRx)(void* pData), void* pConf);"
+        },
+        {
+          "repo": "X-CUBE-BLE1",
+          "path": "Middlewares/ST/BlueNRG-MS/includes/hci.h",
+          "line": 63,
+          "text": "void hci_user_evt_proc(void);"
+        }
+      ],
+      "sources": [
+        {
+          "tree": "firmware",
+          "path": "f407_bluenrgms/Core/Src/port_bluenrgms.c",
+          "symbol": "OnHciEvent"
+        }
+      ]
+    },
+    {
+      "concept": "ROUTE_STACK_EVENTS",
+      "platform": "WB55",
+      "realization": [
+        "SVCCTL_RegisterSvcHandler",
+        "tsvc_on_link"
+      ],
+      "text": "service events through a handler registered with SVCCTL_RegisterSvcHandler; connection and disconnection through Custom_APP_Notification called by the template",
+      "docs": [
+        {
+          "repo": "STM32CubeWB",
+          "path": "Middlewares/ST/STM32_WPAN/ble/svc/Inc/svc_ctl.h",
+          "line": 89,
+          "text": "void SVCCTL_RegisterSvcHandler( SVC_CTL_p_EvtHandler_t pfBLE_SVC_Service_Event_Handler );"
+        },
+        {
+          "repo": "STM32CubeWB",
+          "path": "Projects/P-NUCLEO-WB55.Nucleo/Applications/BLE/BLE_Custom/STM32_WPAN/App/app_ble.c",
+          "line": 456,
+          "text": "Custom_APP_Notification(&HandleNotification);"
+        },
+        {
+          "repo": "STM32CubeWB",
+          "path": "Projects/P-NUCLEO-WB55.Nucleo/Applications/BLE/BLE_Custom/STM32_WPAN/App/app_ble.c",
+          "line": 537,
+          "text": "Custom_APP_Notification(&HandleNotification);"
+        }
+      ],
+      "site": {
+        "path": "wb55_cubewb/App/custom_app.c",
+        "function": "Custom_APP_Notification"
+      }
+    },
+    {
+      "concept": "DECODE_ATTRIBUTE_MODIFIED",
+      "platform": "F407_BNRG",
+      "realization": [
+        "evt_gatt_attr_modified_IDB05A1"
+      ],
+      "layout": [
+        "conn_handle",
+        "attr_handle",
+        "data_length",
+        "offset",
+        "att_data"
+      ],
+      "text": "evt_gatt_attr_modified_IDB05A1 {conn_handle, attr_handle, data_length (8 bit), offset, att_data[]}",
+      "docs": [
+        {
+          "repo": "X-CUBE-BLE1",
+          "path": "Middlewares/ST/BlueNRG-MS/includes/bluenrg_gatt_aci.h",
+          "line": 801,
+          "text": "} PACKED evt_gatt_attr_modified_IDB05A1;"
+        }
+      ],
+      "sources": [
+        {
+          "tree": "firmware",
+          "path": "f407_bluenrgms/Core/Src/port_bluenrgms.c",
+          "symbol": "on_attribute_modified"
+        }
+      ]
+    },
+    {
+      "concept": "DECODE_ATTRIBUTE_MODIFIED",
+      "platform": "WB55",
+      "realization": [
+        "aci_gatt_attribute_modified_event_rp0"
+      ],
+      "layout": [
+        "Connection_Handle",
+        "Attr_Handle",
+        "Offset",
+        "Attr_Data_Length",
+        "Attr_Data"
+      ],
+      "conditions": [
+        "the field order differs from the legacy event: offset precedes a 16-bit length"
+      ],
+      "text": "aci_gatt_attribute_modified_event_rp0 {Connection_Handle, Attr_Handle, Offset, Attr_Data_Length (16 bit), Attr_Data[]}",
+      "docs": [
+        {
+          "repo": "STM32CubeWB",
+          "path": "Middlewares/ST/STM32_WPAN/ble/core/auto/ble_types.h",
+          "line": 3207,
+          "text": "} aci_gatt_attribute_modified_event_rp0;"
+        }
+      ],
+      "site": {
+        "path": "wb55_cubewb/App/custom_stm.c",
+        "function": "Custom_STM_Event_Handler"
+      }
+    },
+    {
+      "concept": "START_ADVERTISING",
+      "platform": "F407_BNRG",
+      "realization": [
+        "aci_gap_set_discoverable"
+      ],
+      "text": "the main loop calls aci_gap_set_discoverable with the name and the 128-bit service UUID, again after each disconnection",
+      "docs": [
+        {
+          "repo": "X-CUBE-BLE1",
+          "path": "Middlewares/ST/BlueNRG-MS/includes/bluenrg_gap_aci.h",
+          "line": 313,
+          "text": "tBleStatus aci_gap_set_discoverable(uint8_t AdvType,"
+        }
+      ],
+      "sources": [
+        {
+          "tree": "firmware",
+          "path": "f407_bluenrgms/Core/Src/port_bluenrgms.c",
+          "symbol": "port_bluenrgms_process"
+        }
+      ]
+    },
+    {
+      "concept": "START_ADVERTISING",
+      "platform": "WB55",
+      "realization": [
+        "aci_gap_set_non_discoverable",
+        "aci_gap_set_discoverable",
+        "Custom_STM_Advertise"
+      ],
+      "text": "the template's Adv_Request runs first; USER CODE hooks then call Custom_STM_Advertise, which replaces the template advertising data",
+      "docs": [
+        {
+          "repo": "STM32CubeWB",
+          "path": "Middlewares/ST/STM32_WPAN/ble/core/auto/ble_gap_aci.h",
+          "line": 216,
+          "text": "tBleStatus aci_gap_set_discoverable( uint8_t Advertising_Type,"
+        },
+        {
+          "repo": "STM32CubeWB",
+          "path": "Middlewares/ST/STM32_WPAN/ble/core/auto/ble_gap_aci.h",
+          "line": 32,
+          "text": "tBleStatus aci_gap_set_non_discoverable( void );"
+        },
+        {
+          "repo": "STM32CubeWB",
+          "path": "Projects/P-NUCLEO-WB55.Nucleo/Applications/BLE/BLE_Custom/STM32_WPAN/App/app_ble.c",
+          "line": 393,
+          "text": "Adv_Request(APP_BLE_FAST_ADV);"
+        },
+        {
+          "repo": "STM32CubeWB",
+          "path": "Projects/P-NUCLEO-WB55.Nucleo/Applications/BLE/BLE_Custom/STM32_WPAN/App/app_ble.c",
+          "line": 395,
+          "text": "/* USER CODE BEGIN APP_BLE_Init_2 */"
+        }
+      ],
+      "site": {
+        "path": "wb55_cubewb/App/custom_stm.c",
+        "function": "Custom_STM_Advertise"
+      }
+    },
+    {
+      "concept": "APP_TICK",
+      "platform": "F407_BNRG",
+      "realization": [
+        "HAL_GetTick",
+        "port_bluenrgms_process",
+        "temperature_step"
+      ],
+      "text": "a polling main loop calls the binding and the application with HAL_GetTick()",
+      "docs": [
+        {
+          "repo": "stm32f4xx_hal_driver",
+          "path": "Inc/stm32f4xx_hal.h",
+          "line": 234,
+          "text": "uint32_t HAL_GetTick(void);"
+        }
+      ],
+      "sources": [
+        {
+          "tree": "firmware",
+          "path": "f407_bluenrgms/Core/Src/main.c",
+          "symbol": "main"
+        }
+      ]
+    },
+    {
+      "concept": "APP_TICK",
+      "platform": "WB55",
+      "realization": [
+        "HW_TS_Create",
+        "UTIL_SEQ_RegTask",
+        "UTIL_SEQ_SetTask",
+        "temperature_step"
+      ],
+      "conditions": [
+        "timer-server callbacks run in the RTC wake-up interrupt; ACI commands must run in a sequencer task"
+      ],
+      "text": "a 100 ms repeated timer-server timer schedules a sequencer task that runs the application",
+      "docs": [
+        {
+          "repo": "STM32CubeWB",
+          "path": "Projects/P-NUCLEO-WB55.Nucleo/Applications/BLE/BLE_Custom/Core/Inc/hw_if.h",
+          "line": 151,
+          "text": "HW_TS_ReturnStatus_t HW_TS_Create("
+        },
+        {
+          "repo": "STM32CubeWB",
+          "path": "Utilities/sequencer/stm32_seq.h",
+          "line": 219,
+          "text": "void UTIL_SEQ_RegTask("
+        },
+        {
+          "repo": "STM32CubeWB",
+          "path": "Projects/P-NUCLEO-WB55.Nucleo/Applications/BLE/BLE_Custom/Core/Src/hw_timerserver.c",
+          "line": 885,
+          "text": "pTimerCallBack();"
+        },
+        {
+          "repo": "STM32CubeWB",
+          "path": "Utilities/sequencer/stm32_seq.h",
+          "line": 243,
+          "text": "void UTIL_SEQ_SetTask("
+        }
+      ],
+      "site": {
+        "path": "wb55_cubewb/App/custom_app.c",
+        "function": "Custom_APP_Init"
+      }
+    }
+  ],
+  "template_facts": {
+    "repo": "STM32CubeWB",
+    "root": "Projects/P-NUCLEO-WB55.Nucleo/Applications/BLE/BLE_Custom/",
+    "sources": [
+      "STM32_WPAN/App/app_ble.c",
+      "Core/Src/app_entry.c",
+      "Core/Src/hw_timerserver.c"
+    ],
+    "isr_roots": [
+      {
+        "kind": "callback_argument",
+        "function": "HW_TS_Create",
+        "argument": 3,
+        "when_argument": {
+          "index": 0,
+          "equals": "CFG_TIM_PROC_ID_ISR"
+        },
+        "doc": {
+          "repo": "STM32CubeWB",
+          "path": "Projects/P-NUCLEO-WB55.Nucleo/Applications/BLE/BLE_Custom/Core/Src/hw_timerserver.c",
+          "line": 885,
+          "text": "pTimerCallBack();"
+        }
+      },
+      {
+        "kind": "function",
+        "name": "SW1_Button_Action",
+        "doc": {
+          "repo": "STM32CubeWB",
+          "path": "Projects/P-NUCLEO-WB55.Nucleo/Applications/BLE/BLE_Custom/STM32_WPAN/App/app_ble.c",
+          "line": 1173,
+          "text": "SW1_Button_Action();"
+        }
+      },
+      {
+        "kind": "function",
+        "name": "HAL_GPIO_EXTI_Callback",
+        "doc": {
+          "repo": "STM32CubeWB",
+          "path": "Projects/P-NUCLEO-WB55.Nucleo/Applications/BLE/BLE_Custom/Core/Src/app_entry.c",
+          "line": 639,
+          "text": "void HAL_GPIO_EXTI_Callback( uint16_t GPIO_Pin )"
+        }
+      },
+      {
+        "kind": "suffix",
+        "suffix": "_IRQHandler"
+      }
+    ],
+    "task_registration": {
+      "function": "UTIL_SEQ_RegTask",
+      "id_argument": 0,
+      "task_argument": 2
+    },
+    "aci_task_ids": [
+      "CFG_TASK_ADV_CANCEL_ID",
+      "CFG_TASK_CONN_UPDATE_REG_ID",
+      "CFG_TASK_HCI_ASYNCH_EVT_ID",
+      "CFG_TASK_SW1_BUTTON_PUSHED_ID"
+    ],
+    "aci_task_list_anchor": "/* USER CODE BEGIN CFG_Task_Id_With_HCI_Cmd_t */"
+  },
+  "legacy_transport_symbols": [
+    "HCI_TL_SPI_Init",
+    "HCI_TL_SPI_DeInit",
+    "HCI_TL_SPI_Reset",
+    "HCI_TL_SPI_Receive",
+    "HCI_TL_SPI_Send",
+    "hci_tl_lowlevel_init",
+    "hci_tl_lowlevel_isr",
+    "BSP_SPI1_Init",
+    "BSP_SPI1_SendRecv",
+    "hci_user_evt_proc"
+  ]
+}

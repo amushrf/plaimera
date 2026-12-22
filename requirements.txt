@@ -1,0 +1,6 @@
+numpy==2.3.4
+onnxruntime==1.23.0
+tokenizers==0.22.1
+bleak==3.0.2
+CairoSVG==2.8.2
+PyYAML==6.0.3

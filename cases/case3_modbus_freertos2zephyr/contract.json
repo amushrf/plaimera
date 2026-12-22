@@ -1,0 +1,92 @@
+{
+  "id": "MODBUS-1",
+  "comment": "Register map and exception behavior of the legacy node, observed as RTU frames. Prose version: contract.md.",
+  "requirements": [
+    {
+      "id": "MODBUS-1.R1",
+      "text": "RTU server, unit 10, 19200 baud, even parity. Frames for another unit or with a wrong CRC get no answer.",
+      "concepts": [
+        "START_SERVER",
+        "SERVE_REQUESTS"
+      ]
+    },
+    {
+      "id": "MODBUS-1.R2",
+      "text": "Unknown functions and function 08 answer exception 01.",
+      "concepts": [
+        "START_SERVER"
+      ]
+    },
+    {
+      "id": "MODBUS-1.R3",
+      "text": "Input registers 0 to 2: temperature as int16 in 0.01 degC, status bits, sample count. A block outside the range answers exception 02.",
+      "concepts": [
+        "INPUT_REGISTERS"
+      ]
+    },
+    {
+      "id": "MODBUS-1.R4",
+      "text": "Holding registers 0 to 2: sample period 1 to 3600 s, alarm threshold, scratch. A rejected address or value answers exception 02 and changes nothing, also when it is part of a block write.",
+      "concepts": [
+        "HOLDING_REGISTERS"
+      ]
+    },
+    {
+      "id": "MODBUS-1.R5",
+      "text": "Coils 0 and 1: alarm enable, clear sample count (reads as 0). An address outside the range answers exception 02.",
+      "concepts": [
+        "COILS"
+      ]
+    },
+    {
+      "id": "MODBUS-1.R6",
+      "text": "Reading discrete inputs answers exception 02.",
+      "concepts": [
+        "DISCRETE_INPUTS"
+      ]
+    },
+    {
+      "id": "MODBUS-1.R7",
+      "text": "A broadcast write takes effect and gets no answer.",
+      "concepts": [
+        "HOLDING_REGISTERS"
+      ]
+    }
+  ],
+  "scenarios": {
+    "input": {
+      "text": "input registers, negative value and range"
+    },
+    "holding": {
+      "text": "holding register reads, writes and rejected values"
+    },
+    "coils": {
+      "text": "coils and their effect on status"
+    },
+    "discrete": {
+      "text": "discrete input exception"
+    },
+    "link": {
+      "text": "unit, CRC, broadcast, unknown functions, high address"
+    },
+    "partial": {
+      "text": "block write that crosses the end of the range"
+    },
+    "answers": {
+      "text": "answers that need no register callback"
+    },
+    "blocks": {
+      "text": "rejected and accepted block writes in sequence, also as broadcast"
+    }
+  },
+  "nuisance_fields": [
+    "t"
+  ],
+  "nondeterminism": [],
+  "expected_deltas": [],
+  "out_of_scope": [
+    "functions 17 and 23, which FreeModbus answers and Zephyr does not",
+    "response timing on a serial line",
+    "RS-485 driver enable"
+  ]
+}

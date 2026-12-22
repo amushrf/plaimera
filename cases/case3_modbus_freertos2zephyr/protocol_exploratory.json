@@ -1,0 +1,111 @@
+{
+  "id": "modbus-rtu-exploratory-1",
+  "purpose": "The same checks with a pinned live model. Not part of the paired study.",
+  "frozen": true,
+  "max_attempts": 16,
+  "token_budget": 5000,
+  "procedure_limit": 3,
+  "accepted_evidence_origins": [
+    "host_model"
+  ],
+  "accepted_taxonomy_status": [
+    "defined",
+    "candidate"
+  ],
+  "require_complete_taxonomy": false,
+  "rig": "host_model",
+  "baseline_suite": [
+    {
+      "scenario": "answers",
+      "trials": 1
+    },
+    {
+      "scenario": "input",
+      "trials": 1
+    },
+    {
+      "scenario": "holding",
+      "trials": 1
+    },
+    {
+      "scenario": "coils",
+      "trials": 1
+    },
+    {
+      "scenario": "discrete",
+      "trials": 1
+    },
+    {
+      "scenario": "link",
+      "trials": 1
+    },
+    {
+      "scenario": "partial",
+      "trials": 1
+    },
+    {
+      "scenario": "blocks",
+      "trials": 1
+    }
+  ],
+  "suite": [
+    {
+      "scenario": "answers",
+      "trials": 1
+    },
+    {
+      "scenario": "input",
+      "trials": 1
+    },
+    {
+      "scenario": "holding",
+      "trials": 1
+    },
+    {
+      "scenario": "coils",
+      "trials": 1
+    },
+    {
+      "scenario": "discrete",
+      "trials": 1
+    },
+    {
+      "scenario": "link",
+      "trials": 1
+    },
+    {
+      "scenario": "partial",
+      "trials": 1
+    },
+    {
+      "scenario": "blocks",
+      "trials": 1
+    }
+  ],
+  "behavior_scenarios": [
+    "answers",
+    "input",
+    "holding",
+    "coils",
+    "discrete",
+    "link",
+    "partial",
+    "blocks"
+  ],
+  "robustness_scenarios": [
+    "link",
+    "partial",
+    "discrete",
+    "blocks"
+  ],
+  "timing_specs": [],
+  "not_applicable": {
+    "TIMING": "Both images run in simulated time; MODBUS-1 makes no timing claim."
+  },
+  "accepted_delta_status": [
+    "proposed",
+    "approved"
+  ],
+  "seed": 1,
+  "require_actual_model": true
+}

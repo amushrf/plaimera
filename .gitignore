@@ -1,0 +1,11 @@
+/cases/*/artifacts/
+/models/
+/tools/
+/.venv/
+**/build/
+**/__pycache__/
+*.pyc
+/build/
+/dist/
+*.egg-info/
+/.pytest_cache/

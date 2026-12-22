@@ -1,0 +1,521 @@
+{
+  "id": "modbus-rtu-knowledge-1",
+  "comment": "Facts for case modbus_rtu, written by the case author and awaiting independent review. Every anchor names a pinned file, a line and the text on that line; GraphBuilder re-reads each one.",
+  "external_prefixes": [
+    "k_",
+    "ARG_UNUSED",
+    "DT_",
+    "DEVICE_",
+    "IS_ENABLED",
+    "xTask",
+    "vTask",
+    "pd",
+    "LOG_"
+  ],
+  "platforms": {
+    "FREEMODBUS": {
+      "side": "LEGACY",
+      "name": "FreeModbus 1.6 on FreeRTOS",
+      "transport_feature": "RTU_FreeModbus",
+      "api_headers": [
+        {
+          "repo": "freemodbus",
+          "path": "modbus/include/mb.h"
+        }
+      ]
+    },
+    "ZEPHYR": {
+      "side": "TARGET",
+      "name": "Zephyr 4.5.1 with its Modbus subsystem",
+      "transport_feature": "RTU_ZephyrSerial",
+      "api_headers": [
+        {
+          "repo": "zephyr",
+          "path": "include/zephyr/modbus/modbus.h"
+        }
+      ]
+    }
+  },
+  "obligations": [
+    {
+      "id": "MODBUS_DEVICETREE",
+      "platform": "ZEPHYR",
+      "trigger": "RTU_ZephyrSerial",
+      "depends_on": [],
+      "requirement": "a devicetree node with compatible \"zephyr,modbus-serial\" and status \"okay\" is a child of the UART labelled modbus_uart",
+      "docs": [
+        {
+          "repo": "zephyr",
+          "path": "samples/subsys/modbus/rtu_server/app.overlay",
+          "line": 11,
+          "text": "compatible = \"zephyr,modbus-serial\";"
+        }
+      ]
+    },
+    {
+      "id": "MODBUS_KCONFIG",
+      "platform": "ZEPHYR",
+      "trigger": "RTU_ZephyrSerial",
+      "depends_on": [
+        "MODBUS_DEVICETREE"
+      ],
+      "requirement": "prj.conf enables CONFIG_MODBUS with CONFIG_MODBUS_ROLE_SERVER, and disables CONFIG_MODBUS_FC08_DIAGNOSTIC and CONFIG_MODBUS_FP_EXTENSIONS, which are on by default and answer requests the legacy node rejects",
+      "docs": [
+        {
+          "repo": "zephyr",
+          "path": "subsys/modbus/Kconfig",
+          "line": 42,
+          "text": "config MODBUS_ROLE_SERVER"
+        },
+        {
+          "repo": "zephyr",
+          "path": "subsys/modbus/Kconfig",
+          "line": 97,
+          "text": "config MODBUS_FC08_DIAGNOSTIC"
+        },
+        {
+          "repo": "zephyr",
+          "path": "subsys/modbus/Kconfig",
+          "line": 91,
+          "text": "config MODBUS_FP_EXTENSIONS"
+        }
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "id": "START_SERVER",
+      "name": "configure the serial link and start the server",
+      "features": [
+        "ModbusServer"
+      ],
+      "observables": [
+        "requests for this unit are answered"
+      ],
+      "mapping_type": "MANY_TO_ONE",
+      "depends_on": [
+        "MODBUS_DEVICETREE",
+        "MODBUS_KCONFIG"
+      ],
+      "host_checks": [
+        "answers"
+      ]
+    },
+    {
+      "id": "SERVE_REQUESTS",
+      "name": "process received frames",
+      "features": [
+        "ModbusServer"
+      ],
+      "observables": [
+        "requests for this unit are answered"
+      ],
+      "mapping_type": "TRANSPORT_SHIFT",
+      "depends_on": [
+        "START_SERVER"
+      ],
+      "host_checks": [
+        "answers"
+      ]
+    },
+    {
+      "id": "INPUT_REGISTERS",
+      "name": "read input registers (function 04)",
+      "features": [
+        "InputRegisters"
+      ],
+      "observables": [
+        "input register values",
+        "illegal data address"
+      ],
+      "mapping_type": "ONE_TO_ONE",
+      "depends_on": [
+        "START_SERVER"
+      ],
+      "host_checks": [
+        "input"
+      ]
+    },
+    {
+      "id": "HOLDING_REGISTERS",
+      "name": "read and write holding registers (functions 03, 06, 16)",
+      "features": [
+        "HoldingRegisters"
+      ],
+      "observables": [
+        "holding register values",
+        "rejected values"
+      ],
+      "mapping_type": "ONE_TO_MANY",
+      "depends_on": [
+        "START_SERVER"
+      ],
+      "host_checks": [
+        "holding",
+        "partial",
+        "blocks"
+      ]
+    },
+    {
+      "id": "COILS",
+      "name": "read and write coils (functions 01, 05, 15)",
+      "features": [
+        "Coils"
+      ],
+      "observables": [
+        "coil values",
+        "alarm status"
+      ],
+      "mapping_type": "ONE_TO_MANY",
+      "depends_on": [
+        "START_SERVER",
+        "INPUT_REGISTERS"
+      ],
+      "host_checks": [
+        "coils"
+      ]
+    },
+    {
+      "id": "DISCRETE_INPUTS",
+      "name": "reject discrete input reads (function 02) with illegal data address",
+      "features": [
+        "ModbusServer"
+      ],
+      "observables": [
+        "discrete input exception code"
+      ],
+      "mapping_type": "ONE_TO_ONE",
+      "depends_on": [
+        "START_SERVER"
+      ],
+      "host_checks": [
+        "discrete"
+      ]
+    }
+  ],
+  "bindings": [
+    {
+      "concept": "START_SERVER",
+      "platform": "FREEMODBUS",
+      "realization": [
+        "eMBInit",
+        "eMBEnable"
+      ],
+      "text": "eMBInit(MB_RTU, unit, port, baud, parity), then eMBEnable()",
+      "docs": [
+        {
+          "repo": "freemodbus",
+          "path": "modbus/include/mb.h",
+          "line": 150,
+          "text": "eMBErrorCode    eMBInit("
+        },
+        {
+          "repo": "freemodbus",
+          "path": "modbus/include/mb.h",
+          "line": 195,
+          "text": "eMBErrorCode    eMBEnable("
+        }
+      ],
+      "sources": [
+        {
+          "tree": "firmware",
+          "path": "legacy/modbus_binding.c",
+          "symbol": "modbus_binding_start"
+        }
+      ]
+    },
+    {
+      "concept": "START_SERVER",
+      "platform": "ZEPHYR",
+      "realization": [
+        "modbus_init_server",
+        "modbus_iface_get_by_name"
+      ],
+      "text": "look up the interface by the devicetree node name, then modbus_init_server(iface, param) with RTU mode, unit id, callbacks, baud and parity",
+      "docs": [
+        {
+          "repo": "zephyr",
+          "path": "include/zephyr/modbus/modbus.h",
+          "line": 555,
+          "text": "int modbus_init_server("
+        },
+        {
+          "repo": "zephyr",
+          "path": "include/zephyr/modbus/modbus.h",
+          "line": 404,
+          "text": "int modbus_iface_get_by_name("
+        },
+        {
+          "repo": "zephyr",
+          "path": "include/zephyr/modbus/modbus.h",
+          "line": 526,
+          "text": "struct modbus_iface_param {"
+        }
+      ],
+      "conditions": [
+        "one call configures and enables the server",
+        "param is passed by value",
+        "the callback structure must outlive the call"
+      ]
+    },
+    {
+      "concept": "SERVE_REQUESTS",
+      "platform": "FREEMODBUS",
+      "realization": [
+        "eMBPoll"
+      ],
+      "text": "a FreeRTOS task calls eMBPoll() in a loop",
+      "docs": [
+        {
+          "repo": "freemodbus",
+          "path": "modbus/include/mb.h",
+          "line": 220,
+          "text": "eMBErrorCode    eMBPoll("
+        }
+      ],
+      "sources": [
+        {
+          "tree": "firmware",
+          "path": "legacy/modbus_binding.c",
+          "symbol": "modbus_task"
+        }
+      ]
+    },
+    {
+      "concept": "SERVE_REQUESTS",
+      "platform": "ZEPHYR",
+      "realization": [
+        "k_work_submit"
+      ],
+      "text": "the subsystem processes frames on a work queue; the application adds no task and no poll loop",
+      "docs": [
+        {
+          "repo": "zephyr",
+          "path": "subsys/modbus/modbus_core.c",
+          "line": 39,
+          "text": "return k_work_submit(work);"
+        }
+      ],
+      "provided_by": "middleware",
+      "conditions": [
+        "callbacks run in work queue context"
+      ]
+    },
+    {
+      "concept": "INPUT_REGISTERS",
+      "platform": "FREEMODBUS",
+      "realization": [
+        "eMBRegInputCB"
+      ],
+      "text": "one callback per block; the address is the frame address plus one; values are written as big-endian bytes",
+      "docs": [
+        {
+          "repo": "freemodbus",
+          "path": "modbus/include/mb.h",
+          "line": 311,
+          "text": "eMBErrorCode    eMBRegInputCB("
+        }
+      ],
+      "sources": [
+        {
+          "tree": "firmware",
+          "path": "legacy/modbus_binding.c",
+          "symbol": "eMBRegInputCB"
+        }
+      ]
+    },
+    {
+      "concept": "INPUT_REGISTERS",
+      "platform": "ZEPHYR",
+      "realization": [
+        "input_reg_rd"
+      ],
+      "text": "called once per register with the frame address; the value is a host-order uint16_t",
+      "docs": [
+        {
+          "repo": "zephyr",
+          "path": "include/zephyr/modbus/modbus.h",
+          "line": 376,
+          "text": "int (*input_reg_rd)(uint16_t addr, uint16_t *reg);"
+        },
+        {
+          "repo": "zephyr",
+          "path": "subsys/modbus/modbus_server.c",
+          "line": 480,
+          "text": "if (ctx->mbs_user_cb->input_reg_rd == NULL) {"
+        }
+      ],
+      "conditions": [
+        "zero-based address",
+        "any nonzero return answers illegal data address"
+      ]
+    },
+    {
+      "concept": "HOLDING_REGISTERS",
+      "platform": "FREEMODBUS",
+      "realization": [
+        "eMBRegHoldingCB"
+      ],
+      "text": "one callback per block with a read or write mode; the block is checked before any register changes",
+      "docs": [
+        {
+          "repo": "freemodbus",
+          "path": "modbus/include/mb.h",
+          "line": 346,
+          "text": "eMBErrorCode    eMBRegHoldingCB("
+        }
+      ],
+      "sources": [
+        {
+          "tree": "firmware",
+          "path": "legacy/modbus_binding.c",
+          "symbol": "eMBRegHoldingCB"
+        }
+      ]
+    },
+    {
+      "concept": "HOLDING_REGISTERS",
+      "platform": "ZEPHYR",
+      "realization": [
+        "holding_reg_rd",
+        "holding_reg_wr"
+      ],
+      "text": "separate read and write callbacks, one register per call",
+      "docs": [
+        {
+          "repo": "zephyr",
+          "path": "include/zephyr/modbus/modbus.h",
+          "line": 382,
+          "text": "int (*holding_reg_rd)(uint16_t addr, uint16_t *reg);"
+        },
+        {
+          "repo": "zephyr",
+          "path": "include/zephyr/modbus/modbus.h",
+          "line": 385,
+          "text": "int (*holding_reg_wr)(uint16_t addr, uint16_t reg);"
+        },
+        {
+          "repo": "zephyr",
+          "path": "subsys/modbus/modbus_server.c",
+          "line": 930,
+          "text": "err = ctx->mbs_user_cb->holding_reg_wr(addr, reg_val);"
+        },
+        {
+          "repo": "zephyr",
+          "path": "subsys/modbus/modbus_server.c",
+          "line": 1055,
+          "text": "case MODBUS_FC16_HOLDING_REGS_WR:"
+        },
+        {
+          "repo": "zephyr",
+          "path": "subsys/modbus/modbus_core.c",
+          "line": 39,
+          "text": "return k_work_submit(work);"
+        }
+      ],
+      "conditions": [
+        "zero-based address",
+        "a block write calls the callback once per register and stops at the first error; a callback that writes at once leaves the earlier registers changed, which the contract forbids",
+        "all calls of one request run in one item of the system work queue, so a work item submitted by the callback runs after the server has accepted or rejected the whole request",
+        "the server handles function 16 itself; a handler registered with modbus_register_user_fc for 16 is never called"
+      ]
+    },
+    {
+      "concept": "COILS",
+      "platform": "FREEMODBUS",
+      "realization": [
+        "eMBRegCoilsCB"
+      ],
+      "text": "one callback per block with a read or write mode; coils are packed bits",
+      "docs": [
+        {
+          "repo": "freemodbus",
+          "path": "modbus/include/mb.h",
+          "line": 381,
+          "text": "eMBErrorCode    eMBRegCoilsCB("
+        }
+      ],
+      "sources": [
+        {
+          "tree": "firmware",
+          "path": "legacy/modbus_binding.c",
+          "symbol": "eMBRegCoilsCB"
+        }
+      ]
+    },
+    {
+      "concept": "COILS",
+      "platform": "ZEPHYR",
+      "realization": [
+        "coil_rd",
+        "coil_wr"
+      ],
+      "text": "separate read and write callbacks, one coil per call, as bool",
+      "docs": [
+        {
+          "repo": "zephyr",
+          "path": "include/zephyr/modbus/modbus.h",
+          "line": 367,
+          "text": "int (*coil_rd)(uint16_t addr, bool *state);"
+        },
+        {
+          "repo": "zephyr",
+          "path": "include/zephyr/modbus/modbus.h",
+          "line": 370,
+          "text": "int (*coil_wr)(uint16_t addr, bool state);"
+        }
+      ],
+      "conditions": [
+        "zero-based address"
+      ]
+    },
+    {
+      "concept": "DISCRETE_INPUTS",
+      "platform": "FREEMODBUS",
+      "realization": [
+        "eMBRegDiscreteCB"
+      ],
+      "text": "returns MB_ENOREG for every address, which answers illegal data address (02)",
+      "docs": [
+        {
+          "repo": "freemodbus",
+          "path": "modbus/include/mb.h",
+          "line": 410,
+          "text": "eMBErrorCode    eMBRegDiscreteCB("
+        }
+      ],
+      "sources": [
+        {
+          "tree": "firmware",
+          "path": "legacy/modbus_binding.c",
+          "symbol": "eMBRegDiscreteCB"
+        }
+      ]
+    },
+    {
+      "concept": "DISCRETE_INPUTS",
+      "platform": "ZEPHYR",
+      "realization": [
+        "discrete_input_rd"
+      ],
+      "text": "a missing callback answers illegal function (01); a callback that returns -ENOTSUP answers illegal data address (02)",
+      "docs": [
+        {
+          "repo": "zephyr",
+          "path": "include/zephyr/modbus/modbus.h",
+          "line": 373,
+          "text": "int (*discrete_input_rd)(uint16_t addr, bool *state);"
+        },
+        {
+          "repo": "zephyr",
+          "path": "subsys/modbus/modbus_server.c",
+          "line": 232,
+          "text": "if (ctx->mbs_user_cb->discrete_input_rd == NULL) {"
+        }
+      ],
+      "conditions": [
+        "the callback is needed although the node has no discrete inputs"
+      ]
+    }
+  ]
+}

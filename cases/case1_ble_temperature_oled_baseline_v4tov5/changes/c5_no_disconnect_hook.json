@@ -1,0 +1,12 @@
+{
+  "id": "c5_no_disconnect_hook",
+  "task": "ble_temperature-prediction",
+  "description": "drop advertising restart",
+  "edits": [
+    {
+      "file": "wb55_cubewb/App/integration_edits.json",
+      "old": "      Custom_STM_Advertise();   /* temperature: same data after every disconnect */",
+      "new": "      /* advertising restart omitted */"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+/* The board overlay labels the serial port used for Modbus "modbus_uart". */
+&modbus_uart {
+	modbus0 {
+		compatible = "zephyr,modbus-serial";
+		status = "okay";
+	};
+};

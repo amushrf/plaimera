@@ -1,0 +1,5 @@
+base: base.yaml
+cases: [ble_temperature]
+arms: [a_llm_only, e_spl_plan]
+# Experimental seeds are awaiting protocol approval.
+seeds: []

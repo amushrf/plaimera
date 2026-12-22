@@ -1,0 +1,34 @@
+{
+  "comment": "Proposed margins; independent episode medians, not correlated notification-level samples. Host-model results do not establish silicon timing.",
+  "specs": [
+    {
+      "id": "temp_period",
+      "observable": "spacing of consecutive TEMP notifications in one session",
+      "kind": "EQUIVALENCE",
+      "scale": "log_ratio",
+      "statistic": "median",
+      "lower": -0.020202707317519466,
+      "upper": 0.02020270731751947,
+      "alpha": 0.05,
+      "resamples": 2000,
+      "min_samples": 3,
+      "seed": 15,
+      "frozen": true
+    },
+    {
+      "id": "start_latency",
+      "observable": "subscription to first TEMP notification",
+      "kind": "NON_INFERIORITY",
+      "scale": "difference",
+      "statistic": "median",
+      "unit": "ms",
+      "lower": null,
+      "upper": 200.0,
+      "alpha": 0.05,
+      "resamples": 2000,
+      "min_samples": 3,
+      "seed": 16,
+      "frozen": true
+    }
+  ]
+}

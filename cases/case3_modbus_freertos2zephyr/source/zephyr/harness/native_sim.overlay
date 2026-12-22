@@ -1,0 +1,9 @@
+/ {
+	modbus_uart: modbus-uart {
+		compatible = "zephyr,uart-emul";
+		status = "okay";
+		current-speed = <19200>;
+		rx-fifo-size = <300>;
+		tx-fifo-size = <300>;
+	};
+};
