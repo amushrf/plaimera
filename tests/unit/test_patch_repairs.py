@@ -14,8 +14,8 @@ from unittest.mock import patch
 from types import SimpleNamespace
 
 from plaimera.domain.models import CheckResult, CheckStatus, Feedback, Patch, Stage
-from plaimera.domain.patch_contract import integration_document_errors
-from plaimera.stages.migrate.generate.a07_generator import Generator
+from plaimera.domain.patch_contract import integration_document_errors, marker_spans
+from plaimera.stages.migrate.generate.a07_generator import Generator, apply_edits
 from tests.unit import test_generator, test_pilot
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -112,6 +112,46 @@ class RepairContextTest(unittest.TestCase):
         gen.llm_migrate(self.code, test_generator.CTX, self.task(3), self.feedback(second))
         self.assertIn("failed 2 times", gen.last["prompt"])
 
+    def test_duplicate_is_charged_without_rebuilding_and_repair_can_recover(self):
+        failed = {"file": "app/a.c", "old": "return 0;", "new": "return undeclared;"}
+        model = test_generator.Recorded({"edits": [failed], "rationale": "try", "citations": ["doc:1"]})
+        gen = Generator(model)
+        first = gen.llm_migrate(self.code, test_generator.CTX, self.task())
+        feedback = Feedback(first.revision, ("MAP:X",), False)
+        feedback.record(CheckResult(Stage.BUILD, CheckStatus.FAIL, first.revision, ("MAP:X",),
+                                    diagnostics=("missing declaration",)))
+        model.patch = dict(model.patch, rationale="different explanation")
+        second = gen.llm_migrate(self.code, test_generator.CTX, self.task(2), feedback)
+        self.assertTrue(gen.last["generation_invoked"])
+        self.assertTrue(gen.last["duplicate_rejection"])
+        self.assertIn("missing declaration", second.patch_errors[0])
+        self.assertEqual((second.root / "app/a.c").read_text(), (self.code.root / "app/a.c").read_text())
+        model.patch = dict(model.patch, edits=[dict(failed, new="return 2;")])
+        third = gen.llm_migrate(self.code, test_generator.CTX, self.task(3), self.feedback(second))
+        self.assertNotIn("return undeclared;", gen.last["prompt"])
+        self.assertIn("return 2;", (third.root / "app/a.c").read_text())
+        self.assertFalse(third.patch_errors)
+
+    def test_marker_ids_are_scoped_and_show_the_exact_stub(self):
+        source = "int f(void) {\n  /* MIGRATE[X]: result */\n  return -1;\n}\n"
+        path = self.code.root / "app/a.c"
+        path.write_text(source)
+        span = "  /* MIGRATE[X]: result */\n  return -1;"
+        self.assertEqual(marker_spans(source, "MAP:X"), {"@M2": span})
+        self.assertEqual(marker_spans(source + source, "MAP:X"), {})
+        edit = {"file": "app/a.c", "op": "replace", "old": "@M2", "new": "  return 8;"}
+        model = test_generator.Recorded({"edits": [edit], "rationale": "test", "citations": ["doc:1"]})
+        gen = Generator(model, include_strategy=False)
+        cand = gen.llm_migrate(self.code, test_generator.CTX, self.task())
+        self.assertIn(json.dumps({"@M2": span}), gen.last["prompt"])
+        self.assertEqual((cand.root / "app/a.c").read_text(), source.replace(span, edit["new"]))
+        self.assertEqual(path.read_text(), source)
+        for step, edits in [("MAP:Y", (edit,)), ("MAP:X", (edit, edit)),
+                            ("MAP:X", (edit, dict(edit, old="@M999")))]:
+            files, errors = apply_edits(self.code, edits, step_id=step)
+            self.assertTrue(errors)
+            self.assertEqual(files, {})
+
     def test_duplicate_sdk_entry_rejected_atomically(self):
         payload = self.payload(VALID)
         payload["edits"] *= 2
@@ -155,6 +195,39 @@ class RepairContextTest(unittest.TestCase):
         self.assertNotIn('Rejected patch for this step', generator.last['prompt'])
 
 
+class RecordedSpanTest(unittest.TestCase):
+    def test_marker_shortcuts_reproduce_recorded_ble_sources(self):
+        # Only the test reads reference edits. Production sees the current files alone.
+        case = INTEGRATOR.parents[2]
+        recorded = json.loads((case / "model/recorded_patches.json").read_text())
+        latest = {p["step"]: p["edits"] for p in recorded["patches"]}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp) / "seed"
+            shutil.copytree(case / "seed", root)
+            base = SimpleNamespace(root=root)
+            for step, edits in latest.items():
+                translated = []
+                for edit in edits:
+                    item = dict(edit)
+                    if "old" in item:
+                        spans = marker_spans((root / item["file"]).read_text(), step)
+                        for tag, span in spans.items():
+                            if span == item["old"]:
+                                item["old"] = tag
+                                break
+                    translated.append(item)
+                with self.subTest(step=step):
+                    expected, errors = apply_edits(base, edits)
+                    self.assertFalse(errors)
+                    if step.startswith("MAP:") and edits:
+                        self.assertNotEqual(translated, edits)
+                    actual, errors = apply_edits(base, translated, step_id=step)
+                    self.assertFalse(errors)
+                    self.assertEqual(actual, expected)
+                    for rel, text in expected.items():
+                        (root / rel).write_text(text)
+
+
 class DecoderContractTest(unittest.TestCase):
     setUp = test_pilot.PilotAdapterTest.setUp
     model = test_pilot.PilotAdapterTest.model
@@ -170,4 +243,5 @@ class DecoderContractTest(unittest.TestCase):
         self.assertFalse(append['properties']['value']['additionalProperties'])
         replace, = [op for op in operations if op['properties']['op']['enum'] == ['replace']]
         self.assertTrue({'old', 'new'} <= set(replace['required']))
-        self.assertEqual(model.info['patch_contract_version'], 3)
+        self.assertEqual(replace['properties']['file']['enum'], ['a.c'])
+        self.assertEqual(model.info['patch_contract_version'], 4)
