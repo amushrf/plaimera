@@ -3,7 +3,7 @@ import json
 import re
 from pathlib import PurePosixPath
 
-PATCH_CONTRACT_VERSION = 4
+PATCH_CONTRACT_VERSION = 5
 INTEGRATION_FIELDS = ('file', 'anchor', 'text')
 
 
@@ -73,6 +73,15 @@ def integration_document_errors(text, catalog=None):
                 errors.append(prefix + 'anchor is not in the pinned SDK catalog for ' + entry['file']
                               + '; select an exact file/anchor pair from the supplied catalog')
     return errors
+
+
+def step_catalog(step, catalog):
+    """Project the verified SDK catalog onto an optional SPL edit destination."""
+    target = getattr(step, "integration_target", None)
+    if target is None:
+        return catalog
+    file, anchor = target
+    return {file: [anchor]}
 
 
 def patch_schema(permitted_files, citation_ids, integration_file=None, catalog=None):

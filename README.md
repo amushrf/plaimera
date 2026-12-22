@@ -96,12 +96,16 @@ See the [commit log](log.md) for updates. Licensed under the [MIT License](LICEN
 
 ## Repeating the exploratory BLE pilot
 
-Use a fresh output directory for patch contract v4. With the Linux GPU environment, dependencies and Ollama ready, run both methods with the same model and limits.
+Use a fresh output directory for patch contract v5. With the Linux GPU environment, dependencies and Ollama ready, run both methods with the same model and limits.
 
 ```bash
-OUT=runs/paired-v4 SEEDS=1 CONTEXT=16384 OUTPUT=4096 bash scripts/pilot_pc.sh
+OUT=runs/paired-v5 SEEDS=1 CONTEXT=16384 OUTPUT=4096 bash scripts/pilot_pc.sh
 ```
 
 For C replacements the model can put a displayed marker ID in `old`. The prompt shows the exact accepted source span for that file and step, including adjacent stub lines. Literal replacements remain available. The SDK insertion catalog, citation checks and acceptance criteria still apply.
 
-Identical rejected edits on the same step, accepted revision and verification scope consume an attempt. The verifier rejects the duplicate before compilation. The next prompt keeps the diagnostic and omits the repeated patch. Inspect `duplicate_rejection` in attempt metadata, `summary.txt` and `eval/method_evaluation.json`. Count verified migrations separately from fewer compiler invocations. Keep archived v3 results separate. Rerun the original model before changing model, tokenizer or retrieval settings.
+Identical rejected edits on the same step, accepted revision and verification scope consume an attempt. The verifier rejects the duplicate before compilation. The next prompt keeps the diagnostic and omits the repeated patch. Inspect `duplicate_rejection` in attempt metadata, `summary.txt` and `eval/method_evaluation.json`. Count verified migrations separately from fewer compiler invocations. Keep archived v3 and v4 results separate. Rerun the original model before changing model, tokenizer or retrieval settings.
+
+### V5 comparison conditions
+
+Both pipelines see the same public task naming convention and receive compiler errors and related GCC notes. Static checks describe the failed requirement without printing the expected API, header insertion or verification pattern. The SPL planner can narrow an obligation to an SDK destination marked in the case knowledge and checked against the SDK catalog. This restriction is part of the Plaimera treatment. Mapping steps retain their existing editing rules. See the [validity note](runs/RESULTS.md) before interpreting earlier results.

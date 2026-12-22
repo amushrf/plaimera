@@ -6,7 +6,9 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from plaimera.domain.models import Blocked, Case, CodeSnapshot
+from plaimera.domain.models import Blocked, Case, CodeSnapshot, Context
+from plaimera.prompts.migration import make_prompt
+from plaimera.spl.a06_planner import MigrationPlanner
 from plaimera.knowledge.graph import TypedGraph, Provenance
 from plaimera.stages.migrate.verify.a02_verifier import Verifier
 from plaimera.stages.prepare.a04_case import CasePreparer
@@ -53,6 +55,7 @@ class MatrixTest(unittest.TestCase):
         root = CASE / "source"
         legacy = SimpleNamespace(root=root, files=CodeSnapshot.identity(root, "fixture", "F407_BNRG")[1])
         self.case = Case(model=None, legacy_project=legacy,
+                         integration_catalog={"Core/Inc/app_conf.h": ["/* USER CODE BEGIN CFG_Task_Id_With_HCI_Cmd_t */"]},
                          spec=CasePreparer.load_spec(CASE), data=data, protocol=self.protocol)
         g = self.g = TypedGraph()
         g.feature_model, g.taxonomy = data["feature_model"], data["taxonomy"]
@@ -114,6 +117,7 @@ class MatrixTest(unittest.TestCase):
                         with self.assertRaisesRegex(Blocked, "stop before inference"):
                             system.generator.llm_migrate(base, ctx, task, fb)
                     prompt = system.generator.last["prompt"]
+                    self.assertIn(self.case.data("contract")["target_naming"], prompt)
                     self.assertEqual("Strategy:" in prompt, full)
                     self.assertEqual("mapping type " in prompt, full)
                     self.assertEqual("Authoritative verifier feedback" in prompt, fb is not None)
@@ -135,6 +139,30 @@ class MatrixTest(unittest.TestCase):
                     self.assertIn("[feature:", prompt)
         self.assertEqual(len(surfaces), 1)
         self.assertEqual(len(seeds), 9)
+
+    def test_spl_insertion_uses_only_public_metadata_and_survives_retries(self):
+        case = self.case
+        step_id = "OBL:ACI_TASK_LIST"
+        plan = MigrationPlanner().plan_migration(self.g, case)
+        step = plan.step(step_id)
+        self.assertEqual(step.permitted_files, (case.spec["target"]["integration_edits"],))
+        file, anchor = step.integration_target
+        self.assertEqual((file, anchor), ("Core/Inc/app_conf.h", "/* USER CODE BEGIN CFG_Task_Id_With_HCI_Cmd_t */"))
+        self.assertIsNone(plan.step("MAP:ADD_GATT_SERVICE").integration_target)
+        self.assertFalse(any(s.integration_target for s in MigrationPlanner(False).plan_migration(self.g, case).steps))
+        base = CodeSnapshot(CASE / "seed", "base", "WB55", ())
+        fb = SimpleNamespace(revision="failed", scope_passed=False, diagnostics_text=lambda: "BUILD FAIL")
+        for _ in range(3):
+            prompt = make_prompt(base, plan.for_step(step, base.revision), None,
+                                 Context((), (), 0, 1000), fb)
+            self.assertIn("Public obligation for this attempt: " + step.observables[0], prompt)
+            self.assertIn(case.data("contract")["target_naming"], prompt.split("Current files:")[-1])
+            self.assertIn(file, prompt)
+            self.assertIn(anchor, prompt)
+            self.assertNotIn("app_ble.c", prompt)
+            self.assertNotIn("custom_app.c", prompt)
+        with self.assertRaisesRegex(Blocked, "permitted SDK marker"):
+            MigrationPlanner().plan_migration(self.g, case.with_fields(integration_catalog={}))
 
     def test_matrix_rejects_treatment_drift(self):
         for key, val in [("planner", "legacy_bindings"), ("procedures", True), ("bm25_weight", 0.5)]:

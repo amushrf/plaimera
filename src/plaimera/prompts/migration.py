@@ -1,10 +1,10 @@
-"""Version 4: offer exact accepted-base marker spans for application edits."""
+"""Version 5: separate public instructions from verification and scope SDK edits."""
 from __future__ import annotations
 
 import json
 from typing import Any
 
-from ..domain.patch_contract import marker_spans
+from ..domain.patch_contract import marker_spans, step_catalog
 from ..domain.models import CodeSnapshot, Context, Task
 
 
@@ -22,6 +22,14 @@ def make_prompt(code: CodeSnapshot, task: Task, strategy: str | None, context: C
     k = case.data("knowledge")
     legacy = k["platforms"][case.spec["legacy"]["platform"]]["name"]
     target = k["platforms"][case.spec["target"]["platform"]]["name"]
+    target_edit = getattr(step, "integration_target", None)
+    schema = PATCH_SCHEMA
+    if target_edit:
+        file, anchor = target_edit
+        schema = json.dumps({"edits": [{"file": step.permitted_files[0], "op": "json_append",
+                                       "key": "edits", "value": {"file": file, "anchor": anchor,
+                                                                  "text": "<C text to insert>"}}],
+                             "rationale": "<why>", "citations": ["<evidence id>"]})
     lines = [
         f"You migrate {case.spec.get('component', 'the application code')} from {legacy} to {target}.",
     ]
@@ -34,17 +42,21 @@ def make_prompt(code: CodeSnapshot, task: Task, strategy: str | None, context: C
         "Rules:",
         f"- Edit only: {', '.join(step.permitted_files)}.",
         "- Do not change tests, the contract, acceptance criteria or any other file.",
-        "- For replace, use a listed marker ID or literal old text occurring exactly once in the current file.",
+        ("- Only json_append to the listed SDK destination is permitted." if target_edit else
+         "- For replace, use a listed marker ID or literal old text occurring exactly once in the current file."),
         "- Prefer the smallest unambiguous edit; do not repeat whole unchanged files.",
         "- If the supplied code/evidence already meets this step, edits may be empty; verification still decides acceptance.",
         f"- All edits apply to accepted base revision {code.revision}; rejected edits are not applied to it.",
         "- Cite the evidence ids you relied on; cite only ids listed below.",
-        f"- Reply with one JSON object: {PATCH_SCHEMA}",
+        f"- Reply with one JSON object: {schema}",
         f"Observable effect of this step: {', '.join(step.observables)}.",
         f"Host checks that must pass for this step: {', '.join(step.host_checks) or 'build and static rules'}.",
     ]
     integration = case.spec.get("target", {}).get("integration_edits")
-    if integration in step.permitted_files:
+    if target_edit:
+        lines += ["SPL edit destination from the public SDK documentation:",
+                  json.dumps(step_catalog(step, case.get("integration_catalog", {})))]
+    elif integration in step.permitted_files:
         try:
             entries = json.loads((code.root / integration).read_text()).get("edits", [])
             existing = str(len(entries)) if isinstance(entries, list) else "unknown"
@@ -106,7 +118,13 @@ def make_prompt(code: CodeSnapshot, task: Task, strategy: str | None, context: C
         if repair:
             lines.append("Review every span for this step, including declarations and state. "
                          "Submit all needed edits together against this base.")
-    if integration in step.permitted_files:
+    if step.kind == "obligation":
+        lines.append("Public obligation for this attempt: " + " ".join(step.observables))
+        if case.data("contract").get("target_naming"):
+            lines.append(case.data("contract")["target_naming"])
+    if target_edit:
+        lines.append("Change only the listed SDK insertion. Leave application functions unchanged.")
+    elif integration in step.permitted_files:
         lines.append("Before replying: application C edits use replace only; integration entries target SDK files from the catalog only. "
                      "Do not repeat the rejected edits. An empty edits list is permitted if the supplied evidence shows the step is already satisfied.")
     return "\n".join(lines)

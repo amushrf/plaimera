@@ -25,6 +25,18 @@ TOOLS = (all(shutil.which(t) for t in ("cc", "make", "cmake", "ninja"))
 
 
 class DeclarationTest(unittest.TestCase):
+    def test_configuration_feedback_only_uses_public_setting_names(self):
+        from plaimera.stages.migrate.verify.a02_verifier import Verifier
+        knowledge = json.loads((CASE / "knowledge.json").read_text())
+        ob = next(x for x in knowledge["obligations"] if x["id"] == "MODBUS_KCONFIG")
+        key = "CONFIG_MODBUS_FC08_DIAGNOSTIC"
+        describe = Verifier._configuration_failure
+        message = describe(ob, f"^{key}=n$")
+        self.assertIn(key, message)
+        self.assertEqual(message, describe(ob, f"^{key}=y$"))
+        self.assertNotIn("=", message)
+        self.assertNotIn("CONFIG_PRIVATE", describe(ob, "^CONFIG_PRIVATE=y$"))
+
     def test_reference_and_seed_stay_apart(self):
         spec = CasePreparer.load_spec(CASE)
         for rel in spec["permitted_sources"]:

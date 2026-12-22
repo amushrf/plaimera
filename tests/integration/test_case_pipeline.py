@@ -65,6 +65,23 @@ class CaseTest(unittest.TestCase):
                     self.assertEqual(len(ids), 14)
                     self.assertEqual(len(set(ids)), 14)
 
+    def test_seed_feedback_does_not_name_expected_answers(self):
+        from plaimera.stages.migrate.verify.a02_verifier import Verifier
+        from plaimera.domain.models import Feedback, CheckStatus
+        verifier = Verifier(None, None, None, None, None)
+        for full, step, hidden in [
+            (True, "OBL:ACI_TASK_LIST", ("CFG_TASK_TEMPERATURE_TICK_ID", "USER CODE BEGIN")),
+            (False, "MAP:ADD_GATT_SERVICE", ("aci_gatt_add_service",)),
+        ]:
+            plan = MigrationPlanner(spl=full).plan_migration(self.graph, self.case)
+            code = self.case.target_project
+            feedback = Feedback(code.revision, (step,), False)
+            status, diagnostics, _, _ = verifier._static(code, self.case, (step,), plan, feedback)
+            self.assertEqual(status, CheckStatus.FAIL)
+            self.assertIn(step.split(":")[1], str(diagnostics))
+            for answer in hidden:
+                self.assertNotIn(answer, str(diagnostics))
+
     def test_trial_seed_does_not_inherit_reference_integration_hooks(self):
         import json
         path = self.case.target_project.root / self.case.spec["target"]["integration_edits"]

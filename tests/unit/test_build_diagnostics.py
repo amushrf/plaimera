@@ -29,6 +29,15 @@ HOST_ERROR = ('/usr/sbin/ld: cannot find /usr/lib64/libasan.so.8.0.0: No such fi
 SPEC = {'legacy': {'platform': 'F407_BNRG', 'binding': 'bnrg'}, 'target': {'platform': 'WB55', 'binding': 'wb'}}
 
 
+class CompilerNotesTest(unittest.TestCase):
+    def test_type_note_follows_error_within_budget(self):
+        error = "main.c:8: error: passing argument 2 from incompatible pointer type"
+        note = "api.h:12: note: expected const Service_UUID_t * but argument is uint8_t *"
+        log = "\n".join(["header.h:4: note: unrelated", error, "  ^", note, "another error: x"])
+        self.assertEqual(fail_lines(log, 2), [error, note])
+        self.assertEqual(fail_lines(note), [])
+
+
 class BuildDiagnosticsTest(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()

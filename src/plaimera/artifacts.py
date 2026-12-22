@@ -132,7 +132,8 @@ class EvidenceArchive:
         d.mkdir(parents=True, exist_ok=True)
         (d / "task.json").write_text(to_json({
             "step": task.step.id, "type": task.step.mapping_type, "attempt": task.attempt,
-            "base_revision": task.base_revision, "scope": task.verification_scope}))
+            "base_revision": task.base_revision, "scope": task.verification_scope,
+            "integration_target": getattr(task.step, "integration_target", None)}))
         if context is not None:
             (d / "context.json").write_text(to_json({
                 "tokens": context.tokens, "budget": context.budget, "retrieval": retrieval,

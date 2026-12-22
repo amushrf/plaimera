@@ -218,5 +218,13 @@ def build_failure_kind(log: str, component: str) -> str:
 
 
 def fail_lines(output: str, limit: int = 6) -> list:
-    lines = [l.strip() for l in output.splitlines() if re.search(r"\bFAIL\b|error:|BLOCKED|\bld(?:\.bfd|\.lld)?:|undefined reference|undefined symbol|multiple definition|cannot find|cannot open|overflow|relocation truncated", l, re.I)]
-    return lines[:limit]
+    """Keep compiler notes following a failure within the existing line budget."""
+    failure = re.compile(
+        r"\bFAIL\b|error:|BLOCKED|\bld(?:\.bfd|\.lld)?:|undefined reference|undefined symbol|multiple definition|cannot find|cannot open|overflow|relocation truncated", re.I)
+    selected = []
+    for line in output.splitlines():
+        if len(selected) >= limit:
+            break
+        if failure.search(line) or (selected and re.search(r"\bnote:", line, re.I)):
+            selected.append(line.strip())
+    return selected
