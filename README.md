@@ -16,9 +16,9 @@ The [commit log](log.md) records the pilots in date order.
 
 [STM32 legacy examples, Keil builds and migration references](cases/legacy/README.md)
 
-## Migration workbench
+## Cases and setup
 
-| Case | Directory | Stable case ID |
+| Case | Directory | Current case ID |
 | --- | --- | --- |
 | BLE temperature and OLED | [case1_ble_temperature_oled_baseline_v4tov5](cases/legacy/case1_ble_temperature_oled_baseline_v4tov5/) | `case1_ble_temperature_oled_baseline_v4tov5` |
 | BLE central to peripheral | [case2_ble_host2device](cases/legacy/case2_ble_host2device/) | Example only |
@@ -40,6 +40,10 @@ The [experiment matrix](experiments/matrix.yaml) compares [LLM only](experiments
 
 See the [algorithm registry](assets/stage-map.md) for the prepare, retrieve, migrate and evaluate stages. Regenerate it with `python -m plaimera stage-map --write`.
 
+### Existing study archives
+
+The case IDs now match the directory names. In custom matrices replace `arms` with `pipelines` and use `[a_llm_only, b_full_plaimera]`. Set the same case ID in the matrix and base file. Choose a fresh output directory for new trials and keep earlier ledgers unchanged.
+
 ## System map
 
 ![Stage and module map: the A1 to A15 modules by stage, in run order](assets/2026-12-2022_44_28-Plaimerastageandmodulemap-Excel.png)
@@ -57,7 +61,7 @@ See the [algorithm registry](assets/stage-map.md) for the prepare, retrieve, mig
 
 The four stages are Prepare, Retrieve, Migrate and Evaluate. The first three form the migration pipeline, and Evaluate compares the migration methods in separate studies. `python -m plaimera stage-map` prints the algorithm and module assignments.
 
-The core names no protocol or board. Each case brings its own artifacts, knowledge and checks. `cases/legacy/` and `cases/modern/` currently hold the same two runnable cases, with paths set for each folder. The commands, tests and defaults use `cases/legacy/`; pass `--case cases/modern/<case>` for the other copy. `case2_ble_host2device` contains legacy examples rather than a runnable migration case.
+The core is independent of the protocol and board. Each case brings its own artifacts, knowledge and checks. `cases/legacy/` and `cases/modern/` currently hold the same two runnable cases, with paths set for each folder. The commands, tests and defaults use `cases/legacy/`; pass `--case cases/modern/<case>` for the other copy. `case2_ble_host2device` contains legacy examples rather than a runnable migration case.
 
 Install the two Python packages from the repository root with `python -m pip install -e .`.
 
@@ -74,7 +78,7 @@ Install the two Python packages from the repository root with `python -m pip ins
 
 ## Migration workbench
 
-The firmware needs `make`, a host C compiler and `arm-none-eabi-gcc`. Run from the repository root:
+The firmware needs `make`, a host C compiler and `arm-none-eabi-gcc`. Run these commands from the repository root after setup.
 
 ```bash
 make fetch                        # pinned SDKs and documents of every case

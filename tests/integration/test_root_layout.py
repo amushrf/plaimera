@@ -24,12 +24,15 @@ class RootLayoutTest(unittest.TestCase):
         self.assertTrue((case_dir / spec["verification_obligations"]).is_file())
         design = load_design(ROOT / "experiments/matrix.yaml")
         self.assertEqual(design["status"], "planned")
+        self.assertEqual(design["cases"], [spec["id"]])
         self.assertEqual(list(design["pipelines"]), ["a_llm_only", "b_full_plaimera"])
         self.assertEqual({a["max_attempts_per_trial"] for a in design["pipelines"].values()}, {26})
 
     def test_every_case_resolves_its_own_paths(self):
         specs = sorted((ROOT / "cases").glob("*/*/case.yaml"))
-        self.assertTrue(specs)
+        self.assertEqual({p.parent.parent.name for p in specs}, {"legacy", "modern"})
+        self.assertEqual({p.parent.name for p in specs if p.parent.parent.name == "legacy"},
+                         {p.parent.name for p in specs if p.parent.parent.name == "modern"})
         for path in specs:
             with self.subTest(str(path.relative_to(ROOT))):
                 spec = CasePreparer.load_spec(path.parent)
@@ -38,7 +41,9 @@ class RootLayoutTest(unittest.TestCase):
                 self.assertEqual(ROOT / spec["firmware"], path.parent / "source")
                 self.assertEqual(ROOT / spec["vendor"], path.parent / "artifacts")
                 for document in spec["documents"]:
-                    self.assertTrue((ROOT / document["path"]).is_relative_to(path.parent))
+                    resolved = (ROOT / document["path"]).resolve()
+                    self.assertTrue(resolved.is_relative_to(path.parent), resolved)
+                    self.assertTrue(resolved.is_file(), resolved)
 
     def test_recorded_live_exchange_can_be_replayed_by_exact_request(self):
         with tempfile.TemporaryDirectory() as directory:

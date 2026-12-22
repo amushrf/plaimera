@@ -121,7 +121,7 @@ class MethodEvaluation:
             require(config.get("backend") == "ollama", "matrix requires the pinned Ollama model")
             model = config.get("model", "")
             self.settings = matrix_settings(self.design, case_id, proto, seeds, model)
-            require(methods == list(self.settings), "run both matrix arms together")
+            require(methods == list(self.settings), "run both matrix pipelines together")
         for method in methods:
             require(method in self.settings, f"unknown method {method}")
         trials = self.randomized_trials([str(case_dir)], methods, seeds)
