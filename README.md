@@ -53,6 +53,16 @@ The case IDs now match the directory names. In custom matrices replace `arms` wi
 ![Methodology overview from the thesis proposal](assets/2026-04-1215_11_50-Settings.png)
 ![Comparison of existing research and the proposed framework](assets/2026-04-1215_08_25-Settings.png)
 
+![](assets/Plaimera_Layered_Stack.png)
+![](assets/plaimera-process-map.png)
+![](assets/temp1-simple-circuit.png)
+![](assets/plaimera-system-overview.png)
+![](assets/plaimera-system-map.png)
+![](assets/image13.png)
+![](assets/image01.png)
+![](assets/image03.png)
+![](assets/image05.png)
+
 **TEMP-1 case study.** Preserve the TMP125 temperature service, including GATT reads, notifications, and reconnect behavior, while moving from STM32F407 + BlueNRG-MS (ACI over SPI) to STM32WB55 CPU1 (ACI over shared memory/IPCC to a pinned vendor CPU2 stack). The [contract](cases/legacy/case1_ble_temperature_oled_baseline_v4tov5/contract.md) states what must stay the same.
 
 **M1 regression checkpoint:** M1 covers the first Read/Notify and reconnect path. The implementation now covers the full continuous acquisition application, including failures, subscription changes, advertising retries and long uptime. Physical acceptance still requires matching observations on the actual boards.
