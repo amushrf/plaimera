@@ -1,0 +1,12 @@
+{
+  "id": "c3_sample_period",
+  "task": "ble_temperature-prediction",
+  "description": "half-period acquisition",
+  "edits": [
+    {
+      "file": "common/temperature_contract.h",
+      "old": "#define TEMP_SAMPLE_PERIOD_MS 1000u",
+      "new": "#define TEMP_SAMPLE_PERIOD_MS 500u"
+    }
+  ]
+}

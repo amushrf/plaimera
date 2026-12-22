@@ -10,18 +10,21 @@ The name combines **PL** (Product Lines), **AI**, **M** (Migration), **E** (Embe
 
 The BLE case includes STM32F407 and STM32WB55 firmware, a recorded rehearsal and host comparisons against the original publisher. The [pilot notes](output.md) describe earlier model runs. Physical BLE acceptance and confirmatory study results remain pending.
 
+[STM32 legacy examples, Keil builds and migration references](cases/legacy/README.md)
+
 ## Migration workbench
 
 | Case | Directory | Stable case ID |
 | --- | --- | --- |
-| BLE temperature and OLED | [case1_ble_temperature_oled_baseline_v4tov5](cases/case1_ble_temperature_oled_baseline_v4tov5/) | `ble_temperature` |
-| Modbus RTU | [case3_modbus_freertos2zephyr](cases/case3_modbus_freertos2zephyr/) | `modbus_rtu` |
+| BLE temperature and OLED | [case1_ble_temperature_oled_baseline_v4tov5](cases/legacy/case1_ble_temperature_oled_baseline_v4tov5/) | `ble_temperature` |
+| BLE central to peripheral | [case2_ble_host2device](cases/legacy/case2_ble_host2device/) | Example only |
+| Modbus RTU | [case3_modbus_freertos2zephyr](cases/legacy/case3_modbus_freertos2zephyr/) | `modbus_rtu` |
 
 Use Python 3.12 and run from the repository root.
 
 ```sh
 python -m pip install -r requirements.lock
-python -m pip install -r cases/case3_modbus_freertos2zephyr/requirements.txt
+python -m pip install -r cases/legacy/case3_modbus_freertos2zephyr/requirements.txt
 python -m pip install --no-deps -e .
 python -m plaimera stage-map
 python -m unittest discover -s tests -t .

@@ -17,7 +17,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 
 class RootLayoutTest(unittest.TestCase):
     def test_root_case_and_planned_arms(self):
-        case_dir = ROOT / "cases" / "case1_ble_temperature_oled_baseline_v4tov5"
+        case_dir = ROOT / "cases" / "legacy" / "case1_ble_temperature_oled_baseline_v4tov5"
         spec = CasePreparer.load_spec(case_dir)
         self.assertEqual((case_dir / spec["root"]).resolve(), ROOT)
         self.assertTrue((ROOT / spec["firmware"] / "host" / "Makefile").is_file())

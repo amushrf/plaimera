@@ -15,7 +15,7 @@ from plaimera.studies.method_evaluation import MethodEvaluation
 from plaimera_instruments.contrast import contrasts, paired
 
 ROOT = Path(__file__).resolve().parents[2]
-CASE = ROOT / "cases/case1_ble_temperature_oled_baseline_v4tov5"
+CASE = ROOT / "cases/legacy/case1_ble_temperature_oled_baseline_v4tov5"
 
 
 class MatrixTest(unittest.TestCase):

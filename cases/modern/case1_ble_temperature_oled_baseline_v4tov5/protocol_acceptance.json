@@ -1,0 +1,64 @@
+{
+  "id": "temperature-acceptance-1",
+  "frozen": true,
+  "purpose": "Complete continuous temperature migration; physical acceptance, independently observed boards and fixed CPU2.",
+  "max_attempts": 18,
+  "token_budget": 5000,
+  "procedure_limit": 3,
+  "accepted_evidence_origins": [
+    "hil"
+  ],
+  "accepted_taxonomy_status": [
+    "defined",
+    "approved"
+  ],
+  "require_complete_taxonomy": true,
+  "rig": "physical",
+  "baseline_suite": [
+    {
+      "scenario": "stream",
+      "trials": 10
+    },
+    {
+      "scenario": "rapid",
+      "trials": 3
+    },
+    {
+      "scenario": "soak",
+      "trials": 1
+    }
+  ],
+  "suite": [
+    {
+      "scenario": "stream",
+      "trials": 10
+    },
+    {
+      "scenario": "rapid",
+      "trials": 3
+    },
+    {
+      "scenario": "soak",
+      "trials": 1
+    }
+  ],
+  "behavior_scenarios": [
+    "stream",
+    "rapid",
+    "soak"
+  ],
+  "robustness_scenarios": [
+    "rapid",
+    "soak"
+  ],
+  "timing_specs": [
+    "temp_period",
+    "start_latency"
+  ],
+  "require_cpu2_sfsa": true,
+  "accepted_delta_status": [
+    "approved"
+  ],
+  "seed": 1,
+  "require_actual_model": true
+}

@@ -94,7 +94,8 @@ class CasePreparer:
         for rel in ("requirements.lock", "requirements.txt", "Makefile", "pyproject.toml"):
             add_file("environment:"+rel,"environment",root/rel)
         for document in spec.get("documents",[]):
-            add_file("document:"+document["path"],"document",root/document["path"])
+            kind = "board_reference" if document.get("kind") == "board_reference" else "document"
+            add_file("document:" + document["path"], kind, root / document["path"])
         for p in sorted(firmware.rglob("*")):
             rel = p.relative_to(firmware)
             if p.is_file() and "build" not in rel.parts and "__pycache__" not in rel.parts:

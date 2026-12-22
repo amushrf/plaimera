@@ -1,0 +1,21 @@
+{
+  "MODBUS_DEVICETREE": {
+    "kind": "file_contains",
+    "file": "zephyr/app.overlay",
+    "patterns": [
+      "^&modbus_uart\\s*\\{",
+      "compatible\\s*=\\s*\"zephyr,modbus-serial\"",
+      "status\\s*=\\s*\"okay\""
+    ]
+  },
+  "MODBUS_KCONFIG": {
+    "kind": "file_contains",
+    "file": "zephyr/prj.conf",
+    "patterns": [
+      "^CONFIG_MODBUS=y$",
+      "^CONFIG_MODBUS_ROLE_SERVER=y$",
+      "^CONFIG_MODBUS_FC08_DIAGNOSTIC=n$",
+      "^CONFIG_MODBUS_FP_EXTENSIONS=n$"
+    ]
+  }
+}

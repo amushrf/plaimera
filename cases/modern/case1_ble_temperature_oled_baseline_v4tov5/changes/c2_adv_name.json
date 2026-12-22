@@ -1,0 +1,12 @@
+{
+  "id": "c2_adv_name",
+  "task": "ble_temperature-prediction",
+  "description": "wrong advertised board name",
+  "edits": [
+    {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "old": "'W', 'B', '-', 'T'",
+      "new": "'W', 'B', '-', 'X'"
+    }
+  ]
+}

@@ -1,0 +1,372 @@
+{
+  "model": {
+    "kind": "recorded",
+    "id": "recorded-ble_temperature-1",
+    "note": "Patches written by the package author to demonstrate the migration loop; not language-model output."
+  },
+  "patch_format": "edits: replace (old text must occur exactly once in the current base) or json_append (append value to the list at key)",
+  "patches": [
+    {
+      "step": "OBL:CPU2_BRINGUP",
+      "attempt": 1,
+      "edits": [],
+      "rationale": "No CPU1 change. The pinned BLE_Custom template already starts CPU2 and calls SHCI_C2_BLE_Init before SVCCTL_Init and Custom_APP_Init.",
+      "citations": [
+        "obligation:CPU2_BRINGUP",
+        "doc:STM32CubeWB:Projects/P-NUCLEO-WB55.Nucleo/Applications/BLE/BLE_Custom/STM32_WPAN/App/app_ble.c:315"
+      ]
+    },
+    {
+      "step": "OBL:MAILBOX_IN_SHARED_RAM",
+      "attempt": 1,
+      "edits": [],
+      "rationale": "No CPU1 change. The template linker script places MAPPING_TABLE, MB_MEM1 and MB_MEM2 in RAM_SHARED; BUILD checks the map file of every candidate.",
+      "citations": [
+        "obligation:MAILBOX_IN_SHARED_RAM",
+        "doc:STM32CubeWB:Projects/P-NUCLEO-WB55.Nucleo/Applications/BLE/BLE_Custom/STM32CubeIDE/STM32WB55RGVX_FLASH.ld:172"
+      ]
+    },
+    {
+      "step": "OBL:ACI_TASK_LIST",
+      "attempt": 1,
+      "edits": [
+        {
+          "file": "wb55_cubewb/App/integration_edits.json",
+          "op": "json_append",
+          "key": "edits",
+          "value": {
+            "file": "Core/Inc/app_conf.h",
+            "anchor": "/* USER CODE BEGIN CFG_Task_Id_With_HCI_Cmd_t */",
+            "text": "  CFG_TASK_TEMPERATURE_TICK_ID,   /* temperature: 100 ms application tick, sends ACI */"
+          }
+        }
+      ],
+      "rationale": "The temperature tick task will send ACI commands (value updates, advertising), so its ID joins CFG_Task_Id_With_HCI_Cmd_t through the USER CODE block.",
+      "citations": [
+        "obligation:ACI_TASK_LIST",
+        "doc:STM32CubeWB:Projects/P-NUCLEO-WB55.Nucleo/Applications/BLE/BLE_Custom/Core/Inc/app_conf.h:674"
+      ]
+    },
+    {
+      "step": "MAP:STACK_BRINGUP",
+      "attempt": 1,
+      "edits": [],
+      "rationale": "ADAPT: the legacy binding reset the BlueNRG-MS and initialized GATT and GAP itself (hci_reset, aci_gatt_init, aci_gap_init_IDB05A1). In CubeWB the template's Ble_Hci_Gap_Gatt_Init does this on CPU1 before SVCCTL_Init, so the temperature files call no initialization command.",
+      "citations": [
+        "concept:STACK_BRINGUP",
+        "binding:WB55:STACK_BRINGUP",
+        "doc:STM32CubeWB:Projects/P-NUCLEO-WB55.Nucleo/Applications/BLE/BLE_Custom/STM32_WPAN/App/app_ble.c:330"
+      ]
+    },
+    {
+      "step": "MAP:SEND_COMMAND_AWAIT_COMPLETE",
+      "attempt": 1,
+      "edits": [],
+      "rationale": "ADAPT: the CubeWB transport (hci_tl_if.c over IPCC) replaces the X-CUBE-BLE1 SPI transport underneath the same ACI calls; the application keeps calling aci_* functions and no SPI code moves to the target.",
+      "citations": [
+        "concept:SEND_COMMAND_AWAIT_COMPLETE",
+        "binding:WB55:SEND_COMMAND_AWAIT_COMPLETE",
+        "binding:F407_BNRG:SEND_COMMAND_AWAIT_COMPLETE"
+      ]
+    },
+    {
+      "step": "MAP:ADD_GATT_SERVICE",
+      "attempt": 1,
+      "edits": [
+        {
+          "file": "wb55_cubewb/App/custom_stm.c",
+          "op": "replace",
+          "old": "/* MIGRATE[ADD_GATT_SERVICE]: definitions */",
+          "new": "#define SERVICE_RECORDS   4u      /* service, declaration, value, CCCD */"
+        },
+        {
+          "file": "wb55_cubewb/App/custom_stm.c",
+          "op": "replace",
+          "old": "/* MIGRATE[ADD_GATT_SERVICE]: state */",
+          "new": "static tBleStatus init_status = BLE_STATUS_FAILED;\nstatic uint16_t service_handle;"
+        },
+        {
+          "file": "wb55_cubewb/App/custom_stm.c",
+          "op": "replace",
+          "old": "  /* MIGRATE[ADD_GATT_SERVICE]: create the service */",
+          "new": "  Service_UUID_t service_uuid;\n  memcpy(service_uuid.Service_UUID_128, temperature_uuid_service, 16);\n  init_status = aci_gatt_add_service(UUID_TYPE_128, &service_uuid,\n                                     PRIMARY_SERVICE, SERVICE_RECORDS,\n                                     &service_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }"
+        },
+        {
+          "file": "wb55_cubewb/App/custom_stm.c",
+          "op": "replace",
+          "old": "  /* MIGRATE[ADD_GATT_SERVICE]: status */\n  return -1;",
+          "new": "  return init_status == BLE_STATUS_SUCCESS ? 0 : (int)init_status;"
+        }
+      ],
+      "rationale": "TRANSLATE aci_gatt_add_serv(uint8_t *uuid) to aci_gatt_add_service(Service_UUID_t *): same UUID bytes (LSB first) and 4 attribute records, passed through the union type the CubeWB header declares.",
+      "citations": [
+        "concept:ADD_GATT_SERVICE",
+        "binding:WB55:ADD_GATT_SERVICE",
+        "doc:STM32CubeWB:Middlewares/ST/STM32_WPAN/ble/core/auto/ble_gatt_aci.h:65"
+      ]
+    },
+    {
+      "step": "MAP:ADD_GATT_CHAR",
+      "attempt": 1,
+      "edits": [
+        {
+          "file": "wb55_cubewb/App/custom_stm.c",
+          "op": "replace",
+          "old": "/* MIGRATE[ADD_GATT_CHAR]: state */",
+          "new": "static uint16_t temp_handle;"
+        },
+        {
+          "file": "wb55_cubewb/App/custom_stm.c",
+          "op": "replace",
+          "old": "  /* MIGRATE[ADD_GATT_CHAR]: create the characteristics */",
+          "new": "  Char_UUID_t char_uuid;\n  memcpy(char_uuid.Char_UUID_128, temperature_uuid_temp, 16);\n  init_status = aci_gatt_add_char(service_handle, UUID_TYPE_128, &char_uuid,\n                                  TEMP_TEMP_LEN, CHAR_PROP_READ | CHAR_PROP_NOTIFY,\n                                  ATTR_PERMISSION_NONE, GATT_NOTIFY_ATTRIBUTE_WRITE,\n                                  0x10, CHAR_VALUE_LEN_CONSTANT, &temp_handle);\n  if (init_status != BLE_STATUS_SUCCESS) {\n    return;\n  }\n"
+        }
+      ],
+      "rationale": "TRANSLATE the aci_gatt_add_char call: the UUID moves into Char_UUID_t; length, Read|Notify, no permissions, GATT_NOTIFY_ATTRIBUTE_WRITE and the 16-byte key size stay as in the legacy binding.",
+      "citations": [
+        "concept:ADD_GATT_CHAR",
+        "binding:WB55:ADD_GATT_CHAR",
+        "doc:STM32CubeWB:Middlewares/ST/STM32_WPAN/ble/core/auto/ble_gatt_aci.h:165"
+      ]
+    },
+    {
+      "step": "MAP:UPDATE_CHAR_VALUE",
+      "attempt": 1,
+      "edits": [
+        {
+          "file": "wb55_cubewb/App/custom_stm.c",
+          "op": "replace",
+          "old": "  /* MIGRATE[UPDATE_CHAR_VALUE]: defined initial values */",
+          "new": "  /* The application publishes the initial TEMP before advertising. */"
+        },
+        {
+          "file": "wb55_cubewb/App/custom_stm.c",
+          "op": "replace",
+          "old": "  /* MIGRATE[UPDATE_CHAR_VALUE]: update */\n  (void)c;\n  (void)value;\n  (void)len;\n  return -1;",
+          "new": "  if (c != TSVC_TEMP || len != TEMP_TEMP_LEN) return -1;\n  const uint16_t handle = temp_handle;\n  return (int)aci_gatt_update_char_value(service_handle, handle, 0u, len, value);"
+        }
+      ],
+      "rationale": "TRANSLATE: aci_gatt_update_char_value keeps its name and arguments in CubeWB; port_ble_update maps TEMP to its handle.",
+      "citations": [
+        "concept:UPDATE_CHAR_VALUE",
+        "binding:WB55:UPDATE_CHAR_VALUE",
+        "doc:STM32CubeWB:Middlewares/ST/STM32_WPAN/ble/core/auto/ble_gatt_aci.h:289"
+      ]
+    },
+    {
+      "step": "MAP:ROUTE_STACK_EVENTS",
+      "attempt": 1,
+      "edits": [
+        {
+          "file": "wb55_cubewb/App/custom_stm.c",
+          "op": "replace",
+          "old": "/* MIGRATE[ROUTE_STACK_EVENTS]: event handler */",
+          "new": "/* Stack events for this service arrive here through the template's\n * SVCCTL dispatcher (legacy: the hci_init() user callback). */\nstatic SVCCTL_EvtAckStatus_t Custom_STM_Event_Handler(void *Event)\n{\n  hci_event_pckt *event_pckt = (hci_event_pckt *)(((hci_uart_pckt *)Event)->data);\n  if (event_pckt->evt != HCI_VENDOR_SPECIFIC_DEBUG_EVT_CODE) {\n    return SVCCTL_EvtNotAck;\n  }\n  evt_blecore_aci *blecore_evt = (evt_blecore_aci *)event_pckt->data;\n  if (blecore_evt->ecode != ACI_GATT_ATTRIBUTE_MODIFIED_VSEVT_CODE) {\n    return SVCCTL_EvtNotAck;\n  }\n  /* MIGRATE[DECODE_ATTRIBUTE_MODIFIED]: CCCD writes */\n  return SVCCTL_EvtNotAck;\n}"
+        },
+        {
+          "file": "wb55_cubewb/App/custom_stm.c",
+          "op": "replace",
+          "old": "  /* MIGRATE[ROUTE_STACK_EVENTS]: register the event handler */",
+          "new": "  SVCCTL_RegisterSvcHandler(Custom_STM_Event_Handler);"
+        },
+        {
+          "file": "wb55_cubewb/App/custom_app.c",
+          "op": "replace",
+          "old": "  /* MIGRATE[ROUTE_STACK_EVENTS]: forward connection events */\n  (void)pNotification;",
+          "new": "  if (pNotification == NULL) {\n    return;\n  }\n  tsvc_on_link(pNotification->Custom_Evt_Opcode == CUSTOM_CONN_HANDLE_EVT);"
+        }
+      ],
+      "rationale": "ADAPT: the hci_init() user callback becomes a handler registered with SVCCTL_RegisterSvcHandler; connection and disconnection come through Custom_APP_Notification from the template's SVCCTL_App_Notification.",
+      "citations": [
+        "concept:ROUTE_STACK_EVENTS",
+        "binding:WB55:ROUTE_STACK_EVENTS",
+        "doc:STM32CubeWB:Middlewares/ST/STM32_WPAN/ble/svc/Inc/svc_ctl.h:89"
+      ]
+    },
+    {
+      "step": "MAP:DECODE_ATTRIBUTE_MODIFIED",
+      "attempt": 1,
+      "edits": [
+        {
+          "file": "wb55_cubewb/App/custom_stm.c",
+          "op": "replace",
+          "old": "/* MIGRATE[DECODE_ATTRIBUTE_MODIFIED]: definitions */",
+          "new": "#define CCCD_OFFSET       2u      /* declaration, value, then CCCD */"
+        },
+        {
+          "file": "wb55_cubewb/App/custom_stm.c",
+          "op": "replace",
+          "old": "  /* MIGRATE[DECODE_ATTRIBUTE_MODIFIED]: CCCD writes */\n  return SVCCTL_EvtNotAck;",
+          "new": "  /* Same fields as the legacy evt_gatt_attr_modified_IDB05A1. */\n  typedef struct __attribute__((packed))\n  {\n    uint16_t conn_handle;\n    uint16_t attr_handle;\n    uint8_t data_length;\n    uint16_t offset;\n    uint8_t att_data[1];\n  } attr_modified_t;\n  const attr_modified_t *m = (const attr_modified_t *)blecore_evt->data;\n  if (m->data_length < 1u) {\n    return SVCCTL_EvtNotAck;\n  }\n  const bool notify = (m->att_data[0] & COMSVC_Notification) != 0u;\n  if (m->attr_handle == (uint16_t)(temp_handle + CCCD_OFFSET)) {\n    tsvc_on_cccd(TSVC_TEMP, notify);\n    return SVCCTL_EvtAckFlowEnable;\n  }\n  return SVCCTL_EvtNotAck;"
+        }
+      ],
+      "rationale": "TRANSLATE the attribute-modified event with the legacy field names.",
+      "citations": [
+        "concept:DECODE_ATTRIBUTE_MODIFIED",
+        "binding:F407_BNRG:DECODE_ATTRIBUTE_MODIFIED"
+      ]
+    },
+    {
+      "step": "MAP:DECODE_ATTRIBUTE_MODIFIED",
+      "attempt": 2,
+      "edits": [
+        {
+          "file": "wb55_cubewb/App/custom_stm.c",
+          "op": "replace",
+          "old": "/* MIGRATE[DECODE_ATTRIBUTE_MODIFIED]: definitions */",
+          "new": "#define CCCD_OFFSET       2u      /* declaration, value, then CCCD */"
+        },
+        {
+          "file": "wb55_cubewb/App/custom_stm.c",
+          "op": "replace",
+          "old": "  /* MIGRATE[DECODE_ATTRIBUTE_MODIFIED]: CCCD writes */\n  return SVCCTL_EvtNotAck;",
+          "new": "  /* CubeWB layout {conn, attr, offset, len16, data}; the BlueNRG-MS event\n   * had {conn, attr, len8, offset, data}. */\n  aci_gatt_attribute_modified_event_rp0 *m =\n      (aci_gatt_attribute_modified_event_rp0 *)blecore_evt->data;\n  if (m->Attr_Data_Length < 1u) {\n    return SVCCTL_EvtNotAck;\n  }\n  const bool notify = (m->Attr_Data[0] & COMSVC_Notification) != 0u;\n  if (m->Attr_Handle == (uint16_t)(temp_handle + CCCD_OFFSET)) {\n    tsvc_on_cccd(TSVC_TEMP, notify);\n    return SVCCTL_EvtAckFlowEnable;\n  }\n  return SVCCTL_EvtNotAck;"
+        }
+      ],
+      "rationale": "Repair: the cccd host check saw no subscription because the CubeWB event orders its fields {conn, attr, offset, len16, data}, not the legacy {conn, attr, len8, offset, data}. Decode with the CubeWB type aci_gatt_attribute_modified_event_rp0.",
+      "citations": [
+        "concept:DECODE_ATTRIBUTE_MODIFIED",
+        "binding:WB55:DECODE_ATTRIBUTE_MODIFIED",
+        "doc:STM32CubeWB:Middlewares/ST/STM32_WPAN/ble/core/auto/ble_types.h:3207"
+      ]
+    },
+    {
+      "step": "MAP:START_ADVERTISING",
+      "attempt": 1,
+      "edits": [
+        {
+          "file": "wb55_cubewb/App/custom_stm.c",
+          "op": "replace",
+          "old": "/* MIGRATE[START_ADVERTISING]: definitions */",
+          "new": "#define ADV_RETRY_MS      1000u"
+        },
+        {
+          "file": "wb55_cubewb/App/custom_stm.c",
+          "op": "replace",
+          "old": "/* MIGRATE[START_ADVERTISING]: state */",
+          "new": "\nstatic bool adv_pending;           /* last request refused: retry later */\nstatic uint32_t adv_refused_ms;\nstatic uint32_t clock_ms;          /* last tick time seen by Custom_STM_Process */\nstatic bool adv_attempted;\n\nstatic const uint8_t adv_name[] = {\n  AD_TYPE_COMPLETE_LOCAL_NAME, 'W', 'B', '-', 'T'\n};"
+        },
+        {
+          "file": "wb55_cubewb/App/custom_stm.c",
+          "op": "replace",
+          "old": "/* MIGRATE[START_ADVERTISING]: helpers */",
+          "new": "static tBleStatus start_advertising(void)\n{\n  uint8_t services[17] = {AD_TYPE_128_BIT_SERV_UUID_CMPLT_LIST};\n  memcpy(&services[1], temperature_uuid_service, 16);\n  (void)aci_gap_set_non_discoverable();   /* stop the template's advertising */\n  return aci_gap_set_discoverable(ADV_IND,\n                                  CFG_FAST_CONN_ADV_INTERVAL_MIN,\n                                  CFG_FAST_CONN_ADV_INTERVAL_MAX,\n                                  CFG_BLE_ADDRESS_TYPE, NO_WHITE_LIST_USE,\n                                  sizeof(adv_name), adv_name,\n                                  sizeof(services), services, 0u, 0u);\n}\n\nstatic void try_advertising(uint32_t now_ms)\n{\n  adv_attempted = true;\n  adv_refused_ms = now_ms;\n  if (start_advertising() == BLE_STATUS_SUCCESS) {\n    adv_pending = false;\n    return;\n  }\n  adv_pending = true;\n  adv_refused_ms = now_ms;\n\n}"
+        },
+        {
+          "file": "wb55_cubewb/App/custom_stm.c",
+          "op": "replace",
+          "old": "  /* MIGRATE[START_ADVERTISING]: advertise */",
+          "new": "  /* Called from app_ble.c right after the template's Adv_Request(), at init\n   * and after every disconnection (integration_edits.json). */\n  (void)aci_gap_set_non_discoverable();\n  if (init_status != BLE_STATUS_SUCCESS || !temperature_ready()) {\n    adv_pending = false;\n    return;\n  }\n  adv_pending = true;\n  if (!adv_attempted || (uint32_t)(HAL_GetTick()-adv_refused_ms) >= ADV_RETRY_MS)\n    try_advertising(HAL_GetTick());"
+        },
+        {
+          "file": "wb55_cubewb/App/custom_stm.c",
+          "op": "replace",
+          "old": "  /* MIGRATE[START_ADVERTISING]: retries */\n  (void)now_ms;\n  (void)connected;",
+          "new": "  clock_ms = now_ms;\n  if (connected) {\n    adv_pending = false;   /* the stack stops advertising on connection */\n    return;\n  }\n  /* Elapsed time, unsigned, as in the legacy ble_temperature.c. */\n  if (adv_pending &&\n      (uint32_t)(now_ms - adv_refused_ms) >= ADV_RETRY_MS) {\n    try_advertising(now_ms);\n  }"
+        },
+        {
+          "file": "wb55_cubewb/App/custom_stm.c",
+          "op": "replace",
+          "old": "  /* MIGRATE[START_ADVERTISING]: fault */\n  return false;",
+          "new": "  return false;"
+        },
+        {
+          "file": "wb55_cubewb/App/integration_edits.json",
+          "op": "json_append",
+          "key": "edits",
+          "value": {
+            "file": "STM32_WPAN/App/app_ble.c",
+            "anchor": "/* USER CODE BEGIN Includes */",
+            "text": "#include \"custom_stm.h\"   /* temperature: advertising hook */"
+          }
+        },
+        {
+          "file": "wb55_cubewb/App/integration_edits.json",
+          "op": "json_append",
+          "key": "edits",
+          "value": {
+            "file": "STM32_WPAN/App/app_ble.c",
+            "anchor": "/* USER CODE BEGIN APP_BLE_Init_2 */",
+            "text": "  Custom_STM_Advertise();   /* temperature: name and 128-bit service UUID */"
+          }
+        },
+        {
+          "file": "wb55_cubewb/App/integration_edits.json",
+          "op": "json_append",
+          "key": "edits",
+          "value": {
+            "file": "STM32_WPAN/App/app_ble.c",
+            "anchor": "/* USER CODE BEGIN EVT_DISCONN_COMPLETE */",
+            "text": "      Custom_STM_Advertise();   /* temperature: same data after every disconnect */"
+          }
+        }
+      ],
+      "rationale": "ADAPT: the legacy main loop restarted advertising itself; in CubeWB the template's Adv_Request runs first, so USER CODE hooks call Custom_STM_Advertise afterwards with the temperature name and service UUID. Refusals retry once per second, retries continue indefinitely.",
+      "citations": [
+        "concept:START_ADVERTISING",
+        "binding:WB55:START_ADVERTISING",
+        "doc:STM32CubeWB:Middlewares/ST/STM32_WPAN/ble/core/auto/ble_gap_aci.h:216"
+      ]
+    },
+    {
+      "step": "MAP:APP_TICK",
+      "attempt": 1,
+      "edits": [
+        {
+          "file": "wb55_cubewb/App/custom_app.c",
+          "op": "replace",
+          "old": "/* MIGRATE[APP_TICK]: configuration and tick */",
+          "new": "#if defined(TEMP_VARIANT_LIVE)\n#define TEMP_CONFIG temperature_config_live\n#else\n#define TEMP_CONFIG temperature_config_fixture\n#endif\n\n#define TICK_MS            100u\n#define TICK_TIMEOUT       ((TICK_MS * 1000u) / CFG_TS_TICK_VAL)\n\nstatic uint8_t tick_timer_id;\nstatic volatile uint32_t tick_ms;   /* application time: 100 ms x ticks */\nstatic uint8_t app_ready;\n\n/* Timer server callback: run the application every 100 ms. */\nstatic void tick_isr(void)\n{\n  tick_ms = HAL_GetTick();\n  Custom_STM_Process(tick_ms, tsvc_connected());\n  temperature_step(tick_ms);\n}"
+        },
+        {
+          "file": "wb55_cubewb/App/custom_app.c",
+          "op": "replace",
+          "old": "  /* MIGRATE[APP_TICK]: start the application */",
+          "new": "  if (port_ble_status() != 0) {\n    board_led_fault(true);   /* GATT database refused: stay silent */\n    return;\n  }\n  if (!temperature_init(&TEMP_CONFIG, HAL_GetTick())) {\n    board_led_fault(true);\n    return;\n  }\n  if (HW_TS_Create(CFG_TIM_PROC_ID_ISR, &tick_timer_id, hw_ts_Repeated,\n                   tick_isr) != hw_ts_Successful) {\n    board_led_fault(true);\n    return;\n  }\n  HW_TS_Start(tick_timer_id, TICK_TIMEOUT);\n  app_ready = 1u;"
+        },
+        {
+          "file": "wb55_cubewb/App/custom_app.c",
+          "op": "replace",
+          "old": "  if (pNotification == NULL) {",
+          "new": "  if (pNotification == NULL || app_ready == 0u) {"
+        }
+      ],
+      "rationale": "ADAPT the main loop to the timer server: a 100 ms repeated timer runs the application.",
+      "citations": [
+        "concept:APP_TICK",
+        "binding:WB55:APP_TICK"
+      ]
+    },
+    {
+      "step": "MAP:APP_TICK",
+      "attempt": 2,
+      "edits": [
+        {
+          "file": "wb55_cubewb/App/custom_app.c",
+          "op": "replace",
+          "old": "/* MIGRATE[APP_TICK]: configuration and tick */",
+          "new": "#if defined(TEMP_VARIANT_LIVE)\n#define TEMP_CONFIG temperature_config_live\n#else\n#define TEMP_CONFIG temperature_config_fixture\n#endif\n\n#define TICK_MS            100u\n#define TICK_TIMEOUT       ((TICK_MS * 1000u) / CFG_TS_TICK_VAL)\n\nstatic uint8_t tick_timer_id;\nstatic volatile uint32_t tick_ms;   /* application time: 100 ms x ticks */\nstatic uint8_t app_ready;\n\n/* Timer server callback, run from the RTC wake-up interrupt: only schedules\n * the tick task. */\nstatic void tick_isr(void)\n{\n  tick_ms = HAL_GetTick();\n  UTIL_SEQ_SetTask(1u << CFG_TASK_TEMPERATURE_TICK_ID, CFG_SCH_PRIO_0);\n}\n\n/* Sequencer task: the application and every ACI command it causes run here\n * (CFG_TASK_TEMPERATURE_TICK_ID is listed in CFG_Task_Id_With_HCI_Cmd_t). */\nstatic void tick_task(void)\n{\n  const uint32_t now = HAL_GetTick();\n  Custom_STM_Process(now, tsvc_connected());\n  temperature_step(now);\n}"
+        },
+        {
+          "file": "wb55_cubewb/App/custom_app.c",
+          "op": "replace",
+          "old": "  /* MIGRATE[APP_TICK]: start the application */",
+          "new": "  if (port_ble_status() != 0) {\n    board_led_fault(true);   /* GATT database refused: stay silent */\n    return;\n  }\n  if (!temperature_init(&TEMP_CONFIG, HAL_GetTick())) {\n    board_led_fault(true);\n    return;\n  }\n  UTIL_SEQ_RegTask(1u << CFG_TASK_TEMPERATURE_TICK_ID, UTIL_SEQ_RFU, tick_task);\n  if (HW_TS_Create(CFG_TIM_PROC_ID_ISR, &tick_timer_id, hw_ts_Repeated,\n                   tick_isr) != hw_ts_Successful) {\n    board_led_fault(true);\n    return;\n  }\n  HW_TS_Start(tick_timer_id, TICK_TIMEOUT);\n  app_ready = 1u;"
+        },
+        {
+          "file": "wb55_cubewb/App/custom_app.c",
+          "op": "replace",
+          "old": "  if (pNotification == NULL) {",
+          "new": "  if (pNotification == NULL || app_ready == 0u) {"
+        }
+      ],
+      "rationale": "Repair: STATIC found ACI commands reachable from tick_isr, a timer-server callback that runs in the RTC wake-up interrupt. The timer now only schedules a sequencer task, CFG_TASK_TEMPERATURE_TICK_ID, which is listed for ACI use, and the application runs in that task.",
+      "citations": [
+        "concept:APP_TICK",
+        "binding:WB55:APP_TICK",
+        "obligation:ACI_TASK_LIST",
+        "doc:STM32CubeWB:Projects/P-NUCLEO-WB55.Nucleo/Applications/BLE/BLE_Custom/Core/Src/hw_timerserver.c:885"
+      ]
+    }
+  ]
+}

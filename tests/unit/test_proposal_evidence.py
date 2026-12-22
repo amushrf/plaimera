@@ -13,7 +13,7 @@ from plaimera_instruments import effort, incremental, questions, report, review
 from plaimera_instruments.archive_reader import Run, load_run
 from tests.unit.test_instruments import write_run
 
-CASE = Path(__file__).resolve().parents[2] / "cases/case1_ble_temperature_oled_baseline_v4tov5"
+CASE = Path(__file__).resolve().parents[2] / "cases/legacy/case1_ble_temperature_oled_baseline_v4tov5"
 
 
 def save(path, data):

@@ -1,0 +1,12 @@
+{
+  "id": "c4_temp_read_only",
+  "task": "ble_temperature-prediction",
+  "description": "drop TEMP Notify",
+  "edits": [
+    {
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "old": "TEMP_TEMP_LEN, CHAR_PROP_READ | CHAR_PROP_NOTIFY,",
+      "new": "TEMP_TEMP_LEN, CHAR_PROP_READ,"
+    }
+  ]
+}

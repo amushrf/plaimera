@@ -1,0 +1,33 @@
+{
+  "entries": [
+    {
+      "id": "M1",
+      "topic": "expected_deltas",
+      "decision": "No. The target applies a block write completely or not at all, as the legacy node does.",
+      "status": "recorded",
+      "question": "May the target keep the first registers of a rejected block write, as Zephyr does by default (former difference D1)?",
+      "basis": "Review of pull request 34, 2026-12-22"
+    },
+    {
+      "id": "M2",
+      "topic": "scope",
+      "decision": null,
+      "status": "open",
+      "question": "Functions 17 and 23 exist only on the legacy side. Confirm that dropping them is acceptable."
+    },
+    {
+      "id": "M3",
+      "topic": "labels",
+      "decision": null,
+      "status": "open",
+      "question": "The six mappings were written by the case author. Name an independent reviewer."
+    },
+    {
+      "id": "M4",
+      "topic": "hardware",
+      "decision": null,
+      "status": "open",
+      "question": "Choose the boards and RS-485 transceivers for physical acceptance, and add cross builds for them."
+    }
+  ]
+}

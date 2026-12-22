@@ -112,7 +112,7 @@ class BuildDiagnosticsTest(unittest.TestCase):
         scripts = self.root / 'scripts'
         scripts.mkdir()
         shutil.copyfile(ROOT / 'scripts/pilot_pc.sh', scripts / 'pilot_pc.sh')
-        (self.root / 'cases/case1_ble_temperature_oled_baseline_v4tov5').mkdir(parents=True, exist_ok=True)
+        (self.root / 'cases/legacy/case1_ble_temperature_oled_baseline_v4tov5').mkdir(parents=True, exist_ok=True)
         model = self.root / 'models/minilm/model.onnx'
         model.parent.mkdir(parents=True)
         model.touch()

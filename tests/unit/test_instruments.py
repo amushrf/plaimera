@@ -12,7 +12,7 @@ from plaimera.knowledge.graph import Provenance, TypedGraph
 from plaimera_instruments import alignment, contrast, questions, refinement, report, retrieval, stats
 from plaimera_instruments.archive_reader import load_run
 
-CASE = pathlib.Path(__file__).resolve().parents[2] / "cases" / "case1_ble_temperature_oled_baseline_v4tov5"
+CASE = pathlib.Path(__file__).resolve().parents[2] / "cases" / "legacy" / "case1_ble_temperature_oled_baseline_v4tov5"
 PROV = Provenance("test", "fixture", "manual")
 
 

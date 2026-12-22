@@ -1,0 +1,74 @@
+{
+  "id": "modbus_rtu",
+  "title": "Modbus RTU sensor node: FreeModbus on FreeRTOS to Zephyr",
+  "root": "../../..",
+  "firmware": "cases/modern/case3_modbus_freertos2zephyr/source",
+  "vendor": "cases/modern/case3_modbus_freertos2zephyr/artifacts",
+  "artifacts": "artifacts.yaml",
+  "component": "the Modbus binding",
+  "checks": "checks.py",
+  "legacy": {
+    "platform": "FREEMODBUS",
+    "binding": "legacy",
+    "sources": [
+      "legacy/modbus_binding.c",
+      "common/node_app.c"
+    ],
+    "build": {
+      "dir": "legacy",
+      "elf": "build/node_legacy"
+    }
+  },
+  "target": {
+    "platform": "ZEPHYR",
+    "binding": "zephyr",
+    "overlay": "seed",
+    "sources": [
+      "zephyr/src/modbus_binding.c",
+      "common/node_app.c"
+    ],
+    "build": {
+      "dir": "zephyr",
+      "elf": "build/zephyr/zephyr.exe"
+    }
+  },
+  "permitted_sources": [
+    "zephyr/src/modbus_binding.c",
+    "zephyr/prj.conf",
+    "zephyr/app.overlay"
+  ],
+  "features": [
+    "SensorNode",
+    "ModbusRole",
+    "ModbusServer",
+    "Transport",
+    "RTU_ZephyrSerial",
+    "DataModel",
+    "InputRegisters",
+    "HoldingRegisters",
+    "Coils"
+  ],
+  "target_capabilities": [],
+  "knowledge": "knowledge.json",
+  "feature_model": "feature_model.json",
+  "taxonomy": "taxonomy.json",
+  "contract": "contract.json",
+  "timing": "timing.json",
+  "decisions": "decisions.json",
+  "verification_obligations": "obligations.json",
+  "model": {
+    "kind": "recorded",
+    "path": "model/recorded_patches.json"
+  },
+  "documents": [
+    {
+      "path": "cases/modern/case3_modbus_freertos2zephyr/contract.md",
+      "kind": "contract"
+    },
+    {
+      "path": "cases/modern/case3_modbus_freertos2zephyr/board.md",
+      "kind": "board_reference"
+    }
+  ],
+  "heldout_tasks": []
+}

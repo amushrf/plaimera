@@ -1,0 +1,20 @@
+{
+ "FreeRTOS-Kernel": {
+  "origin": "manufacturer",
+  "url": "https://github.com/FreeRTOS/FreeRTOS-Kernel",
+  "commit": "89592801dd8b73329a7583719b7e3567b50910e5",
+  "retrieved_at": "2026-12-21T20:48:35Z"
+ },
+ "freemodbus": {
+  "origin": "manufacturer",
+  "url": "https://github.com/EE-freemodbus/freemodbus",
+  "commit": "28abdcac666727e635d1a7d53343e198b6983c3b",
+  "retrieved_at": "2026-12-21T20:48:33Z"
+ },
+ "zephyr": {
+  "origin": "manufacturer",
+  "url": "https://github.com/zephyrproject-rtos/zephyr",
+  "commit": "4e66dbffab0d56bca34990519c5d1cdcc98dcf36",
+  "retrieved_at": "2026-12-21T20:48:35Z"
+ }
+}

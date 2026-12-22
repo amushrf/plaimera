@@ -1,0 +1,189 @@
+{
+  "model": {
+    "kind": "recorded",
+    "id": "recorded-modbus_rtu-1",
+    "note": "Patches written by the case author to demonstrate the loop; not language-model output."
+  },
+  "patch_format": "edits: replace (old text must occur exactly once in the current base)",
+  "patches": [
+    {
+      "step": "OBL:MODBUS_DEVICETREE",
+      "attempt": 1,
+      "edits": [
+        {
+          "file": "zephyr/app.overlay",
+          "op": "replace",
+          "old": "/* MIGRATE[devicetree] */",
+          "new": "&modbus_uart {\n\tmodbus0 {\n\t\tcompatible = \"zephyr,modbus-serial\";\n\t\tstatus = \"okay\";\n\t};\n};"
+        }
+      ],
+      "rationale": "The serial backend needs a zephyr,modbus-serial child node on the UART.",
+      "citations": [
+        "obligation:MODBUS_DEVICETREE"
+      ]
+    },
+    {
+      "step": "OBL:MODBUS_KCONFIG",
+      "attempt": 1,
+      "edits": [
+        {
+          "file": "zephyr/prj.conf",
+          "op": "replace",
+          "old": "# MIGRATE[kconfig]",
+          "new": "CONFIG_MODBUS=y\nCONFIG_MODBUS_ROLE_SERVER=y\n# The legacy node answers function 08 with \"illegal function\".\nCONFIG_MODBUS_FC08_DIAGNOSTIC=n\n# Addresses from 5000 up are ordinary registers here, not floating point.\nCONFIG_MODBUS_FP_EXTENSIONS=n"
+        }
+      ],
+      "rationale": "Enable the server role and switch off two defaults that answer requests the legacy node rejects.",
+      "citations": [
+        "obligation:MODBUS_KCONFIG"
+      ]
+    },
+    {
+      "step": "MAP:START_SERVER",
+      "attempt": 1,
+      "edits": [
+        {
+          "file": "zephyr/src/modbus_binding.c",
+          "op": "replace",
+          "old": "/* MIGRATE[includes] */",
+          "new": "#include <zephyr/device.h>\n#include <zephyr/drivers/uart.h>\n#include <zephyr/modbus/modbus.h>\n\n#define MODBUS_NODE DT_COMPAT_GET_ANY_STATUS_OKAY(zephyr_modbus_serial)"
+        },
+        {
+          "file": "zephyr/src/modbus_binding.c",
+          "op": "replace",
+          "old": "/* MIGRATE[callbacks] */",
+          "new": "/* MIGRATE[callbacks] */\n\nstatic struct modbus_user_callbacks callbacks = {\n\t/* MIGRATE[table] */\n};"
+        },
+        {
+          "file": "zephyr/src/modbus_binding.c",
+          "op": "replace",
+          "old": "\t/* MIGRATE[start] */\n\treturn 0;",
+          "new": "\tconst struct modbus_iface_param param = {\n\t\t.mode = MODBUS_MODE_RTU,\n\t\t.server = {.user_cb = &callbacks, .unit_id = NODE_UNIT_ID},\n\t\t.serial = {.baud = NODE_BAUD, .parity = UART_CFG_PARITY_EVEN},\n\t};\n\tint iface = modbus_iface_get_by_name(DEVICE_DT_NAME(MODBUS_NODE));\n\n\treturn iface < 0 ? iface : modbus_init_server(iface, param);"
+        }
+      ],
+      "rationale": "One call replaces eMBInit and eMBEnable.",
+      "citations": [
+        "binding:ZEPHYR:START_SERVER"
+      ]
+    },
+    {
+      "step": "MAP:SERVE_REQUESTS",
+      "attempt": 1,
+      "edits": [],
+      "rationale": "The subsystem processes frames on its work queue, so no task replaces eMBPoll.",
+      "citations": [
+        "binding:ZEPHYR:SERVE_REQUESTS"
+      ]
+    },
+    {
+      "step": "MAP:INPUT_REGISTERS",
+      "attempt": 1,
+      "edits": [
+        {
+          "file": "zephyr/src/modbus_binding.c",
+          "op": "replace",
+          "old": "/* MIGRATE[callbacks] */",
+          "new": "static int input_reg_rd(uint16_t addr, uint16_t *reg)\n{\n\treturn node_input_read(addr - 1, reg) == 0 ? 0 : -ENOTSUP;\n}\n\n/* MIGRATE[callbacks] */"
+        },
+        {
+          "file": "zephyr/src/modbus_binding.c",
+          "op": "replace",
+          "old": "\t/* MIGRATE[table] */",
+          "new": "\t.input_reg_rd = input_reg_rd,\n\t/* MIGRATE[table] */"
+        }
+      ],
+      "rationale": "Port the callback with the legacy address offset. (Deliberate mistake in this rehearsal: Zephyr passes zero-based addresses.)",
+      "citations": [
+        "binding:ZEPHYR:INPUT_REGISTERS"
+      ]
+    },
+    {
+      "step": "MAP:INPUT_REGISTERS",
+      "attempt": 2,
+      "edits": [
+        {
+          "file": "zephyr/src/modbus_binding.c",
+          "op": "replace",
+          "old": "/* MIGRATE[callbacks] */",
+          "new": "static int input_reg_rd(uint16_t addr, uint16_t *reg)\n{\n\treturn node_input_read(addr, reg) == 0 ? 0 : -ENOTSUP;\n}\n\n/* MIGRATE[callbacks] */"
+        },
+        {
+          "file": "zephyr/src/modbus_binding.c",
+          "op": "replace",
+          "old": "\t/* MIGRATE[table] */",
+          "new": "\t.input_reg_rd = input_reg_rd,\n\t/* MIGRATE[table] */"
+        }
+      ],
+      "rationale": "Zephyr passes the frame address, so the legacy minus-one offset goes away.",
+      "citations": [
+        "binding:ZEPHYR:INPUT_REGISTERS"
+      ]
+    },
+    {
+      "step": "MAP:HOLDING_REGISTERS",
+      "attempt": 1,
+      "edits": [
+        {
+          "file": "zephyr/src/modbus_binding.c",
+          "op": "replace",
+          "old": "/* MIGRATE[callbacks] */",
+          "new": "static int holding_reg_rd(uint16_t addr, uint16_t *reg)\n{\n\treturn node_holding_read(addr, reg) == 0 ? 0 : -ENOTSUP;\n}\n\n/*\n * Zephyr passes a block write one register at a time and stops at the first\n * rejected one, but the node must then change nothing. All calls for a request\n * come from one work item, so accepted values wait for the item queued behind it.\n */\nBUILD_ASSERT(!IS_ENABLED(CONFIG_MODBUS_WORKQUEUE), \"the server and apply_work must share the system work queue\");\n\nstatic struct {\n\tuint16_t addr, value;\n} waiting[NODE_HOLDING_COUNT];\nstatic size_t waiting_count;\n\nstatic void apply_writes(struct k_work *work)\n{\n\tARG_UNUSED(work);\n\tfor (size_t i = 0; i < waiting_count; i++) {\n\t\t(void)node_holding_write(waiting[i].addr, waiting[i].value);\n\t}\n\twaiting_count = 0;\n}\nstatic K_WORK_DEFINE(apply_work, apply_writes);\n\nstatic int holding_reg_wr(uint16_t addr, uint16_t reg)\n{\n\tif (node_holding_check(addr, reg) != 0 || waiting_count == ARRAY_SIZE(waiting)) {\n\t\twaiting_count = 0;\n\t\treturn -ENOTSUP;\n\t}\n\twaiting[waiting_count].addr = addr;\n\twaiting[waiting_count++].value = reg;\n\t(void)k_work_submit(&apply_work);\n\treturn 0;\n}\n\n/* MIGRATE[callbacks] */"
+        },
+        {
+          "file": "zephyr/src/modbus_binding.c",
+          "op": "replace",
+          "old": "\t/* MIGRATE[table] */",
+          "new": "\t.holding_reg_rd = holding_reg_rd,\n\t.holding_reg_wr = holding_reg_wr,\n\t/* MIGRATE[table] */"
+        }
+      ],
+      "rationale": "The read and write modes become two callbacks. Writes wait until the server has accepted the whole request, because it offers a block one register at a time.",
+      "citations": [
+        "binding:ZEPHYR:HOLDING_REGISTERS"
+      ]
+    },
+    {
+      "step": "MAP:COILS",
+      "attempt": 1,
+      "edits": [
+        {
+          "file": "zephyr/src/modbus_binding.c",
+          "op": "replace",
+          "old": "/* MIGRATE[callbacks] */",
+          "new": "static int coil_rd(uint16_t addr, bool *state)\n{\n\treturn node_coil_read(addr, state) == 0 ? 0 : -ENOTSUP;\n}\n\nstatic int coil_wr(uint16_t addr, bool state)\n{\n\treturn node_coil_write(addr, state) == 0 ? 0 : -ENOTSUP;\n}\n\n/* MIGRATE[callbacks] */"
+        },
+        {
+          "file": "zephyr/src/modbus_binding.c",
+          "op": "replace",
+          "old": "\t/* MIGRATE[table] */",
+          "new": "\t.coil_rd = coil_rd,\n\t.coil_wr = coil_wr,\n\t/* MIGRATE[table] */"
+        }
+      ],
+      "rationale": "The read and write modes become two callbacks that take one coil each.",
+      "citations": [
+        "binding:ZEPHYR:COILS"
+      ]
+    },
+    {
+      "step": "MAP:DISCRETE_INPUTS",
+      "attempt": 1,
+      "edits": [
+        {
+          "file": "zephyr/src/modbus_binding.c",
+          "op": "replace",
+          "old": "/* MIGRATE[callbacks] */",
+          "new": "/* Without this callback Zephyr answers \"illegal function\", not \"illegal address\". */\nstatic int discrete_input_rd(uint16_t addr, bool *state)\n{\n\tARG_UNUSED(addr);\n\tARG_UNUSED(state);\n\treturn -ENOTSUP;\n}\n\n/* MIGRATE[callbacks] */"
+        },
+        {
+          "file": "zephyr/src/modbus_binding.c",
+          "op": "replace",
+          "old": "\t/* MIGRATE[table] */",
+          "new": "\t.discrete_input_rd = discrete_input_rd,\n\t/* MIGRATE[table] */"
+        }
+      ],
+      "rationale": "Keep exception 02 for discrete inputs.",
+      "citations": [
+        "binding:ZEPHYR:DISCRETE_INPUTS"
+      ]
+    }
+  ]
+}

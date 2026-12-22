@@ -1,6 +1,6 @@
 """Command line: python3 -m plaimera <command> ...
 
-  fetch      bring the inputs declared by a case into cases/<case>/artifacts and pin them
+  fetch      bring the inputs declared by a case into cases/legacy/<case>/artifacts and pin them
   attach     copy a file you already have into the case and pin it
   prepare    A4 (pin, legacy build, baseline, replay model)
   draft      propose API mappings of a case for review; the pipeline never reads them
@@ -403,7 +403,7 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     def common(p, protocol=True):
-        p.add_argument("--case", default="cases/case1_ble_temperature_oled_baseline_v4tov5")
+        p.add_argument("--case", default="cases/legacy/case1_ble_temperature_oled_baseline_v4tov5")
         p.add_argument("--workdir", default="runs/work")
         if protocol:
             p.add_argument("--protocol", default="rehearsal")
@@ -454,7 +454,7 @@ def main(argv=None) -> int:
     p.add_argument("--matrix", default="experiments/matrix.yaml")
     p.set_defaults(fn=cmd_experiment)
     p = sub.add_parser("instrument")
-    p.add_argument("--case", default="cases/case1_ble_temperature_oled_baseline_v4tov5")
+    p.add_argument("--case", default="cases/legacy/case1_ble_temperature_oled_baseline_v4tov5")
     p.add_argument("--run", help="a run archive directory written by migrate, demo or evaluate")
     p.add_argument("--eval", help="method_evaluation.json written by evaluate")
     p.add_argument("--out", help="write <out>.json and <out>.md instead of printing")

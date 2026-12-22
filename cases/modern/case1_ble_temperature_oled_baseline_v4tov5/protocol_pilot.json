@@ -1,0 +1,117 @@
+{
+  "id": "temperature-pilot-exploratory-2",
+  "frozen": true,
+  "purpose": "Exploratory pilot on the author's PC: the complete 12-step migration with the live Qwen3-8B, to measure runtime, token use and failure points before the study settings are frozen. Existing code is checked before the model is called, and a trial ends after five rejected patches for one step on the same code. Both rules apply to every method; do not pool results with version 1. Same host-model verification as the rehearsal and the 26-attempt trial limit planned in experiments/base.yaml. Not a study trial: seeds, budgets and pass criteria are not yet agreed, so its results cannot be counted for RQ1 to RQ4.",
+  "max_attempts": 26,
+  "max_attempts_per_step": 5,
+  "token_budget": 5000,
+  "procedure_limit": 3,
+  "accepted_evidence_origins": [
+    "host_model"
+  ],
+  "accepted_taxonomy_status": [
+    "defined",
+    "candidate"
+  ],
+  "require_complete_taxonomy": false,
+  "rig": "host_model",
+  "baseline_suite": [
+    {
+      "scenario": "stream",
+      "trials": 3
+    },
+    {
+      "scenario": "refusal",
+      "trials": 1
+    },
+    {
+      "scenario": "advretry",
+      "trials": 1
+    },
+    {
+      "scenario": "fault",
+      "trials": 1
+    },
+    {
+      "scenario": "rapid",
+      "trials": 1
+    },
+    {
+      "scenario": "wrap",
+      "trials": 1
+    },
+    {
+      "scenario": "uptime",
+      "trials": 1
+    },
+    {
+      "scenario": "startup",
+      "trials": 1
+    }
+  ],
+  "suite": [
+    {
+      "scenario": "stream",
+      "trials": 3
+    },
+    {
+      "scenario": "refusal",
+      "trials": 1
+    },
+    {
+      "scenario": "advretry",
+      "trials": 1
+    },
+    {
+      "scenario": "fault",
+      "trials": 1
+    },
+    {
+      "scenario": "rapid",
+      "trials": 1
+    },
+    {
+      "scenario": "wrap",
+      "trials": 1
+    },
+    {
+      "scenario": "uptime",
+      "trials": 1
+    },
+    {
+      "scenario": "startup",
+      "trials": 1
+    }
+  ],
+  "behavior_scenarios": [
+    "stream",
+    "refusal",
+    "advretry",
+    "fault",
+    "rapid",
+    "wrap",
+    "uptime",
+    "startup"
+  ],
+  "robustness_scenarios": [
+    "refusal",
+    "advretry",
+    "fault",
+    "rapid",
+    "wrap",
+    "uptime",
+    "startup"
+  ],
+  "timing_specs": [
+    "temp_period",
+    "start_latency"
+  ],
+  "require_cpu2_sfsa": false,
+  "accepted_delta_status": [
+    "proposed",
+    "approved"
+  ],
+  "seed": 1,
+  "require_actual_model": true,
+  "verify_before_generate": true
+}

@@ -1,0 +1,26 @@
+{
+  "comment": "Human decision record (rev 4: feature selection, thresholds and expected deltas, approved drops, ambiguous mappings, unresolved failures, release). Empty entries are open.",
+  "entries": [
+    {
+      "id": "H1",
+      "topic": "taxonomy",
+      "decision": null,
+      "status": "open",
+      "question": "Review the seven-type taxonomy proposal and freeze its status for physical acceptance; three types are exercised by this case."
+    },
+    {
+      "id": "H2",
+      "topic": "expected_deltas",
+      "decision": null,
+      "status": "open",
+      "question": "Review platform deltas D1 to D4 in TEMP-1 before physical acceptance."
+    },
+    {
+      "id": "H3",
+      "topic": "approved_drops",
+      "decision": "none",
+      "status": "recorded",
+      "question": "Legacy behaviour deliberately not carried over."
+    }
+  ]
+}

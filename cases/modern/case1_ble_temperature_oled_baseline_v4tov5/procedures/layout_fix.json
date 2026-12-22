@@ -1,0 +1,83 @@
+{
+  "id": "layout_fix",
+  "task": "ble_temperature",
+  "recording_consent": true,
+  "engineer": "package author",
+  "note": "Scripted reconstruction of a repair made while building this package (mutant M-3 in source/host/mutants.py): a rename-only port of the attribute-modified decoder reads the CubeWB event with the BlueNRG-MS field order, the cccd host check fails, and decoding with the CubeWB type fixes it. Not a recording of a person at work.",
+  "actions": [
+    {
+      "tag": "[A7:MAP:DECODE_ATTRIBUTE_MODIFIED]",
+      "kind": "edit",
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "old": "  /* CubeWB layout {conn, attr, offset, len16, data}; the BlueNRG-MS event\n   * had {conn, attr, len8, offset, data}. */\n  aci_gatt_attribute_modified_event_rp0 *m =\n      (aci_gatt_attribute_modified_event_rp0 *)blecore_evt->data;\n  if (m->Attr_Data_Length < 1u) {\n    return SVCCTL_EvtNotAck;\n  }\n  const bool notify = (m->Attr_Data[0] & COMSVC_Notification) != 0u;\n  if (m->Attr_Handle == (uint16_t)(temp_handle + CCCD_OFFSET)) {\n    tsvc_on_cccd(TSVC_TEMP, notify);\n    return SVCCTL_EvtAckFlowEnable;\n  }\n  return SVCCTL_EvtNotAck;",
+      "new": "  /* Same fields as the legacy evt_gatt_attr_modified_IDB05A1. */\n  typedef struct __attribute__((packed))\n  {\n    uint16_t conn_handle;\n    uint16_t attr_handle;\n    uint8_t data_length;\n    uint16_t offset;\n    uint8_t att_data[1];\n  } attr_modified_t;\n  const attr_modified_t *m = (const attr_modified_t *)blecore_evt->data;\n  if (m->data_length < 1u) {\n    return SVCCTL_EvtNotAck;\n  }\n  const bool notify = (m->att_data[0] & COMSVC_Notification) != 0u;\n  if (m->attr_handle == (uint16_t)(temp_handle + CCCD_OFFSET)) {\n    tsvc_on_cccd(TSVC_TEMP, notify);\n    return SVCCTL_EvtAckFlowEnable;\n  }\n  return SVCCTL_EvtNotAck;",
+      "why": "port the legacy decoder by renaming its fields"
+    },
+    {
+      "tag": "[A7:MAP:DECODE_ATTRIBUTE_MODIFIED]",
+      "kind": "run",
+      "cwd": "host",
+      "cmd": [
+        "make",
+        "-s",
+        "SAN=",
+        "build/harness_wb_fixture"
+      ],
+      "check": "build"
+    },
+    {
+      "tag": "[A7:MAP:DECODE_ATTRIBUTE_MODIFIED]",
+      "kind": "run",
+      "cwd": "host",
+      "cmd": [
+        "build/harness_wb_fixture",
+        "--checks",
+        "cccd",
+        "--hooks",
+        "init,disconn",
+        "--trace",
+        "session.trace.jsonl",
+        "--cmdlog",
+        "session.cmd.jsonl"
+      ],
+      "check": "cccd"
+    },
+    {
+      "tag": "[A7:MAP:DECODE_ATTRIBUTE_MODIFIED]",
+      "kind": "edit",
+      "file": "wb55_cubewb/App/custom_stm.c",
+      "old": "  /* Same fields as the legacy evt_gatt_attr_modified_IDB05A1. */\n  typedef struct __attribute__((packed))\n  {\n    uint16_t conn_handle;\n    uint16_t attr_handle;\n    uint8_t data_length;\n    uint16_t offset;\n    uint8_t att_data[1];\n  } attr_modified_t;\n  const attr_modified_t *m = (const attr_modified_t *)blecore_evt->data;\n  if (m->data_length < 1u) {\n    return SVCCTL_EvtNotAck;\n  }\n  const bool notify = (m->att_data[0] & COMSVC_Notification) != 0u;\n  if (m->attr_handle == (uint16_t)(temp_handle + CCCD_OFFSET)) {\n    tsvc_on_cccd(TSVC_TEMP, notify);\n    return SVCCTL_EvtAckFlowEnable;\n  }\n  return SVCCTL_EvtNotAck;",
+      "new": "  /* CubeWB layout {conn, attr, offset, len16, data}; the BlueNRG-MS event\n   * had {conn, attr, len8, offset, data}. */\n  aci_gatt_attribute_modified_event_rp0 *m =\n      (aci_gatt_attribute_modified_event_rp0 *)blecore_evt->data;\n  if (m->Attr_Data_Length < 1u) {\n    return SVCCTL_EvtNotAck;\n  }\n  const bool notify = (m->Attr_Data[0] & COMSVC_Notification) != 0u;\n  if (m->Attr_Handle == (uint16_t)(temp_handle + CCCD_OFFSET)) {\n    tsvc_on_cccd(TSVC_TEMP, notify);\n    return SVCCTL_EvtAckFlowEnable;\n  }\n  return SVCCTL_EvtNotAck;",
+      "why": "decode with aci_gatt_attribute_modified_event_rp0, whose fields are {conn, attr, offset, len16, data}, not the legacy {conn, attr, len8, offset, data}"
+    },
+    {
+      "tag": "[A7:MAP:DECODE_ATTRIBUTE_MODIFIED]",
+      "kind": "run",
+      "cwd": "host",
+      "cmd": [
+        "make",
+        "-s",
+        "SAN=",
+        "build/harness_wb_fixture"
+      ],
+      "check": "build"
+    },
+    {
+      "tag": "[A7:MAP:DECODE_ATTRIBUTE_MODIFIED]",
+      "kind": "run",
+      "cwd": "host",
+      "cmd": [
+        "build/harness_wb_fixture",
+        "--checks",
+        "cccd",
+        "--hooks",
+        "init,disconn",
+        "--trace",
+        "session.trace.jsonl",
+        "--cmdlog",
+        "session.cmd.jsonl"
+      ],
+      "check": "cccd"
+    }
+  ]
+}

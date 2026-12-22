@@ -1,0 +1,84 @@
+{
+  "id": "temperature-feature-model-1",
+  "comment": "Continuous telemetry; fixture is an explicit testing sensor alternative.",
+  "root": "TemperatureDevice",
+  "features": {
+    "BLE_Peripheral": {
+      "parent": "TemperatureDevice",
+      "kind": "mandatory"
+    },
+    "Transport": {
+      "parent": "BLE_Peripheral",
+      "kind": "mandatory",
+      "group": "alternative"
+    },
+    "SPI_BlueNRG_MS": {
+      "parent": "Transport"
+    },
+    "IPCC_STM32WB": {
+      "parent": "Transport"
+    },
+    "GAP_Advertising": {
+      "parent": "BLE_Peripheral",
+      "kind": "mandatory"
+    },
+    "GATT_Server": {
+      "parent": "BLE_Peripheral",
+      "kind": "mandatory"
+    },
+    "Bonding": {
+      "parent": "BLE_Peripheral",
+      "kind": "optional"
+    },
+    "PHY_2M": {
+      "parent": "BLE_Peripheral",
+      "kind": "optional"
+    },
+    "ExtAdv": {
+      "parent": "BLE_Peripheral",
+      "kind": "optional"
+    },
+    "Application": {
+      "parent": "TemperatureDevice",
+      "kind": "mandatory"
+    },
+    "Sensor": {
+      "parent": "Application",
+      "kind": "mandatory",
+      "group": "alternative"
+    },
+    "Fixture": {
+      "parent": "Sensor"
+    },
+    "TMP125": {
+      "parent": "Sensor"
+    },
+    "TemperatureDevice": {
+      "parent": null
+    }
+  },
+  "constraints": [
+    {
+      "feature": "PHY_2M",
+      "requires_capability": "PHY_2M"
+    },
+    {
+      "feature": "ExtAdv",
+      "requires_capability": "ExtAdv"
+    },
+    {
+      "feature": "Bonding",
+      "requires_capability": "Bonding"
+    }
+  ],
+  "obligation_rules": [
+    {
+      "feature": "IPCC_STM32WB",
+      "triggers": [
+        "CPU2_BRINGUP",
+        "MAILBOX_IN_SHARED_RAM",
+        "ACI_TASK_LIST"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "modbus-rtu-taxonomy-1",
+  "comment": "The same seven types and strategies as the BLE case. This case exercises ONE_TO_ONE, ONE_TO_MANY, MANY_TO_ONE, TRANSPORT_SHIFT and OBLIGATION. No supervisor approval is implied.",
+  "types": {
+    "TRANSPORT_SHIFT": {
+      "status": "defined",
+      "strategy": "ADAPT",
+      "definition": "Same intent, new mechanism; the observables go to timing.",
+      "source": "BLE_Migration_Pseudocode.md rev 4, A6; implementation pseudocode section 3"
+    },
+    "OBLIGATION": {
+      "status": "defined",
+      "strategy": "SYNTHESIZE",
+      "definition": "A target requirement with no legacy source.",
+      "source": "BLE_Migration_Pseudocode.md rev 4, A6; implementation pseudocode section 3"
+    },
+    "ONE_TO_ONE": {
+      "status": "candidate",
+      "strategy": "TRANSLATE",
+      "definition": "One legacy call or event corresponds to one target call or event with the same intent; names, argument types or field order may differ.",
+      "source": "implementation pseudocode section 3; aiMIGRATE architecture v2, open input O1"
+    },
+    "ONE_TO_MANY": {
+      "status": "candidate",
+      "strategy": "ADAPT",
+      "definition": "One source operation requires an ordered target sequence.",
+      "source": "Recovery engineering proposal, 20 October 2026"
+    },
+    "MANY_TO_ONE": {
+      "status": "candidate",
+      "strategy": "ADAPT",
+      "definition": "Several source operations collapse into one target operation; preserve intermediate observable effects where required.",
+      "source": "Recovery engineering proposal, 20 October 2026"
+    },
+    "EMULATION": {
+      "status": "candidate",
+      "strategy": "SYNTHESIZE",
+      "definition": "Implement missing intent in the application when contract-equivalent emulation is supported.",
+      "source": "Recovery engineering proposal, 20 October 2026"
+    },
+    "UNSUPPORTED": {
+      "status": "candidate",
+      "strategy": "BLOCK",
+      "definition": "No compatible target mechanism: report unsupported without generating code.",
+      "source": "Recovery engineering proposal, 20 October 2026"
+    }
+  },
+  "strategies": {
+    "ADAPT": "Keep the intent and the observable behaviour; rebuild the mechanism with the target's facilities (template hooks, tasks, registration calls). Do not wrap the target in a legacy-shaped layer.",
+    "SYNTHESIZE": "Write the target work that has no legacy source, from the cited target documentation. If the template already provides it, change nothing and cite where.",
+    "TRANSLATE": "Map each legacy call or field to its target counterpart. Check argument types, widths and field order in the target header; a rename alone is not a translation.",
+    "BLOCK": "Return BLOCKED with the unsupported feature and evidence."
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "id": "modbus-rtu-timing-1",
+  "comment": "No timing claim. Both images run in simulated time, so response times would measure the harness.",
+  "specs": []
+}

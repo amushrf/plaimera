@@ -1,0 +1,131 @@
+{
+  "id": "ble_temperature",
+  "title": "Complete continuous TMP125 telemetry migration: STM32F407 + BlueNRG-MS to STM32WB55 CPU1",
+  "root": "../../..",
+  "firmware": "cases/legacy/case1_ble_temperature_oled_baseline_v4tov5/source",
+  "vendor": "cases/legacy/case1_ble_temperature_oled_baseline_v4tov5/artifacts",
+  "legacy": {
+    "platform": "F407_BNRG",
+    "binding": "bnrg",
+    "sources": [
+      "f407_bluenrgms/Core/Src/port_bluenrgms.c",
+      "f407_bluenrgms/Core/Src/main.c",
+      "f407_bluenrgms/Core/Src/board_f407.c",
+      "common/temperature_app.c",
+      "common/tsvc.c",
+      "common/temperature_contract.c",
+      "common/tmp125.c"
+    ],
+    "build": {
+      "dir": "f407_bluenrgms",
+      "elf": "build/{variant}/temperature_f407_bluenrgms.elf",
+      "map": "build/{variant}/temperature_f407_bluenrgms.map"
+    }
+  },
+  "target": {
+    "platform": "WB55",
+    "binding": "wb",
+    "overlay": "seed",
+    "sources": [
+      "wb55_cubewb/App/custom_stm.c",
+      "wb55_cubewb/App/custom_app.c",
+      "wb55_cubewb/App/board_wb55.c",
+      "common/temperature_app.c",
+      "common/tsvc.c",
+      "common/temperature_contract.c",
+      "common/tmp125.c"
+    ],
+    "integration_edits": "wb55_cubewb/App/integration_edits.json",
+    "build": {
+      "dir": "wb55_cubewb",
+      "elf": "build/{variant}/temperature_wb55_cpu1.elf",
+      "map": "build/{variant}/temperature_wb55_cpu1.map"
+    },
+    "integration_targets": "wb55_cubewb/integration_targets.json"
+  },
+  "permitted_sources": [
+    "wb55_cubewb/App/custom_stm.c",
+    "wb55_cubewb/App/custom_app.c",
+    "wb55_cubewb/App/integration_edits.json"
+  ],
+  "features": [
+    "TemperatureDevice",
+    "BLE_Peripheral",
+    "Transport",
+    "IPCC_STM32WB",
+    "GAP_Advertising",
+    "GATT_Server",
+    "Application",
+    "Sensor",
+    "Fixture"
+  ],
+  "target_capabilities": [
+    "PHY_2M",
+    "Bonding",
+    "DataLengthExtension",
+    "Privacy"
+  ],
+  "cpu2": {
+    "binary": "stm32wb5x_BLE_Stack_full_fw.bin",
+    "path": "Projects/STM32WB_Copro_Wireless_Binaries/STM32WB5x/stm32wb5x_BLE_Stack_full_fw.bin",
+    "bytes": 129460,
+    "sha256": "b7855d9ce0b012fabff5782a574a3038e6e5b1889c5c9bcdb06c2cab2201c05d",
+    "git_blob": "bd1b337a470da9e519ecfb0d682a174574920332",
+    "version": "V1.24.0",
+    "device": "STM32WB5xxG (1 MB)",
+    "install_address": "0x080D0000",
+    "fus": "FUS_v2 only",
+    "doc": {
+      "repo": "STM32CubeWB",
+      "path": "Projects/STM32WB_Copro_Wireless_Binaries/STM32WB5x/Release_Notes.html",
+      "line": 772,
+      "text": "stm32wb5x_BLE_Stack_full_fw.bin"
+    },
+    "sfsa": null,
+    "note": "The binary file is part of the pinned STM32CubeWB commit; A4 checks its SHA-256. Which stack a board actually runs, and its SFSA option byte, must be read from the board with STM32CubeProgrammer (FUS information for the stack, option bytes for SFSA) before acceptance."
+  },
+  "component": "CPU1 application code",
+  "checks": "checks",
+  "knowledge": "knowledge.json",
+  "feature_model": "feature_model.json",
+  "taxonomy": "taxonomy.json",
+  "contract": "contract.json",
+  "timing": "timing.json",
+  "reference_traces": {
+    "program": "probe_wb",
+    "source": "host/probe_wb.c",
+    "origin": "host_model",
+    "independent_of_reference_solution": true
+  },
+  "model": {
+    "kind": "recorded",
+    "path": "model/recorded_patches.json"
+  },
+  "documents": [
+    {
+      "path": "cases/legacy/case1_ble_temperature_oled_baseline_v4tov5/contract.md",
+      "kind": "contract"
+    },
+    {
+      "path": "cases/legacy/case1_ble_temperature_oled_baseline_v4tov5/board.md",
+      "kind": "board_reference"
+    }
+  ],
+  "heldout_tasks": [],
+  "decisions": "decisions.json",
+  "original_reference": {
+    "path": "cases/legacy/case1_ble_temperature_oled_baseline_v4tov5/reference/legacy",
+    "commit": "fb85ebc09b9132c9a18a8483651713a9b69d81ea",
+    "identity_sha256": "967132eb80e23696fd11d5b940b943d15cd429385fb97e4b65370cf62ceebe8f"
+  },
+  "embedding": {
+    "model": "Xenova/all-MiniLM-L6-v2",
+    "revision": "751bff37182d3f1213fa05d7196b954e230abad9",
+    "assets": {
+      "models/minilm/model.onnx": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+      "models/minilm/tokenizer.json": "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0"
+    }
+  },
+  "verification_obligations": "ground_truth/obligations.yaml",
+  "artifacts": "artifacts.yaml"
+}

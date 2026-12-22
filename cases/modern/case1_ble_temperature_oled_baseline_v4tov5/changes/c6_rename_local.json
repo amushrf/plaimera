@@ -1,0 +1,12 @@
+{
+  "id": "c6_rename_local",
+  "task": "ble_temperature-prediction",
+  "description": "rename local variable without changing behavior",
+  "edits": [
+    {
+      "file": "wb55_cubewb/App/custom_app.c",
+      "old": "  const uint32_t now = HAL_GetTick();\n  Custom_STM_Process(now, tsvc_connected());\n  temperature_step(now);",
+      "new": "  const uint32_t current = HAL_GetTick();\n  Custom_STM_Process(current, tsvc_connected());\n  temperature_step(current);"
+    }
+  ]
+}
