@@ -2,9 +2,11 @@
 # First run downloads Qwen3-8B and its tokenizer; an identical command resumes completed trials.
 # Usage: bash scripts/pilot_pc.sh
 # Optional: OUT=runs/pilot-new CONTEXT=16384 OUTPUT=4096 SEEDS=1,2 bash scripts/pilot_pc.sh
+# Another case: CASE=cases/legacy/case4_uart_f407towb55 PROTOCOL=exploratory OUT=runs/uart bash scripts/pilot_pc.sh
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
+CASE="${CASE:-cases/legacy/case1_ble_temperature_oled_baseline_v4tov5}"
 PROTOCOL="${PROTOCOL:-pilot}"
 # The standard pilot always uses both study pipelines. Explicit methods are legacy diagnostics.
 if [[ "$PROTOCOL" == pilot && -z "${METHODS:-}" && -z "${MATRIX:-}" ]]; then
@@ -62,12 +64,12 @@ if [ "$used" -gt 1500 ]; then
   exit 1
 fi
 STAGE=inputs
-"$PY" -m plaimera fetch --case cases/legacy/case1_ble_temperature_oled_baseline_v4tov5
+"$PY" -m plaimera fetch --case "$CASE"
 [ -f models/minilm/model.onnx ] || "$PY" scripts/fetch_models.py
 STAGE=legacy-preflight
 # Fail on missing cross/host build inputs before downloading or warming Qwen3.
 # Rehearsal preparation calls no generative model and checks both firmware variants.
-"$PY" -m plaimera prepare --protocol rehearsal --workdir "$OUT/legacy-preflight" \
+"$PY" -m plaimera prepare --case "$CASE" --protocol rehearsal --workdir "$OUT/legacy-preflight" \
   2>&1 | tee -a "$OUT/legacy-preflight.log"
 # A separate local port leaves an existing desktop Ollama service alone.
 export OLLAMA_HOST="127.0.0.1:$PORT"
@@ -104,7 +106,7 @@ nvidia-smi --query-gpu=timestamp,memory.used,memory.total,utilization.gpu,temper
 MONITOR=$!
 STAGE=evaluation
 start=$(date +%s)
-"$PY" -m plaimera evaluate --workdir "$OUT/eval" --protocol "$PROTOCOL" "${selection[@]}" --seeds "$SEEDS" \
+"$PY" -m plaimera evaluate --case "$CASE" --workdir "$OUT/eval" --protocol "$PROTOCOL" "${selection[@]}" --seeds "$SEEDS" \
   --model-config "$OUT/model-config.json" 2>&1 | tee -a "$OUT/evaluate.log"
 printf 'wall time: %s s\n' "$(( $(date +%s) - start ))" | tee -a "$OUT/evaluate.log"
 "$PY" scripts/pilot_summary.py "$OUT/eval" | tee "$OUT/summary.txt"

@@ -1,0 +1,119 @@
+{
+  "id": "uart-text-knowledge-1",
+  "comment": "Awaiting independent review. GraphBuilder checks every anchor against the pinned file.",
+  "platforms": {
+    "F407": {
+      "side": "LEGACY",
+      "name": "the STM32F4 HAL on an STM32F407",
+      "transport_feature": "UartF407",
+      "api_headers": [
+        {"repo": "stm32f4xx_hal_driver", "path": "Inc/stm32f4xx_hal_gpio.h"},
+        {"repo": "stm32f4xx_hal_driver", "path": "Inc/stm32f4xx_hal_uart.h"}
+      ]
+    },
+    "WB55": {
+      "side": "TARGET",
+      "name": "the STM32WB HAL on an STM32WB55",
+      "transport_feature": "UartWb55",
+      "api_headers": [
+        {"repo": "stm32wbxx_hal_driver", "path": "Inc/stm32wbxx_hal_gpio.h"},
+        {"repo": "stm32wbxx_hal_driver", "path": "Inc/stm32wbxx_hal_uart.h"}
+      ]
+    }
+  },
+  "obligations": [],
+  "concepts": [
+    {
+      "id": "UART_PINS",
+      "name": "switch on the clocks and connect the TX pin to the UART",
+      "features": ["Uart"],
+      "observables": ["the TX pin carries the UART output"],
+      "mapping_type": "ONE_TO_ONE",
+      "depends_on": [],
+      "host_checks": ["pins"]
+    },
+    {
+      "id": "UART_SETUP",
+      "name": "configure the UART and start it",
+      "features": ["Uart"],
+      "observables": ["the line settings"],
+      "mapping_type": "ONE_TO_ONE",
+      "depends_on": ["UART_PINS"],
+      "host_checks": ["settings"]
+    },
+    {
+      "id": "UART_SEND",
+      "name": "send bytes",
+      "features": ["Uart"],
+      "observables": ["the bytes on the line", "the result when the UART accepts no data"],
+      "mapping_type": "ONE_TO_ONE",
+      "depends_on": ["UART_SETUP"],
+      "host_checks": ["lines", "busy"]
+    }
+  ],
+  "bindings": [
+    {
+      "concept": "UART_PINS",
+      "platform": "F407",
+      "realization": ["HAL_GPIO_Init"],
+      "text": "clock macros for the port and the UART, then HAL_GPIO_Init with the pin in alternate function mode",
+      "docs": [{"repo": "stm32f4xx_hal_driver", "path": "Inc/stm32f4xx_hal_gpio.h", "line": 224, "text": "HAL_GPIO_Init("}],
+      "sources": [{"tree": "firmware", "path": "f407/uart_port.c", "symbol": "pins_init"}]
+    },
+    {
+      "concept": "UART_PINS",
+      "platform": "WB55",
+      "realization": ["HAL_GPIO_Init"],
+      "text": "the same calls and the same GPIO_InitTypeDef fields; the port, the pin, the UART and the constants with their names differ",
+      "docs": [
+        {"repo": "stm32wbxx_hal_driver", "path": "Inc/stm32wbxx_hal_gpio.h", "line": 288, "text": "HAL_GPIO_Init("},
+        {"repo": "stm32wbxx_hal_driver", "path": "Inc/stm32wbxx_hal_gpio_ex.h", "line": 138, "text": "#define GPIO_AF7_USART1"},
+        {"repo": "stm32wbxx_hal_driver", "path": "Inc/stm32wbxx_hal_rcc.h", "line": 909, "text": "#define __HAL_RCC_GPIOB_CLK_ENABLE()"},
+        {"repo": "stm32wbxx_hal_driver", "path": "Inc/stm32wbxx_hal_rcc.h", "line": 1048, "text": "#define __HAL_RCC_USART1_CLK_ENABLE()"}
+      ]
+    },
+    {
+      "concept": "UART_SETUP",
+      "platform": "F407",
+      "realization": ["HAL_UART_Init"],
+      "text": "fill Instance and Init, then HAL_UART_Init(&handle)",
+      "docs": [
+        {"repo": "stm32f4xx_hal_driver", "path": "Inc/stm32f4xx_hal_uart.h", "line": 46, "text": "typedef struct"},
+        {"repo": "stm32f4xx_hal_driver", "path": "Inc/stm32f4xx_hal_uart.h", "line": 718, "text": "HAL_StatusTypeDef HAL_UART_Init("}
+      ],
+      "layout": ["BaudRate", "WordLength", "StopBits", "Parity", "Mode", "HwFlowCtl", "OverSampling"],
+      "sources": [{"tree": "firmware", "path": "f407/uart_port.c", "symbol": "uart_port_init"}]
+    },
+    {
+      "concept": "UART_SETUP",
+      "platform": "WB55",
+      "realization": ["HAL_UART_Init"],
+      "text": "fill Instance and Init, then HAL_UART_Init(&handle)",
+      "docs": [
+        {"repo": "stm32wbxx_hal_driver", "path": "Inc/stm32wbxx_hal_uart.h", "line": 46, "text": "typedef struct"},
+        {"repo": "stm32wbxx_hal_driver", "path": "Inc/stm32wbxx_hal_uart.h", "line": 1612, "text": "HAL_StatusTypeDef HAL_UART_Init("}
+      ],
+      "layout": ["BaudRate", "WordLength", "StopBits", "Parity", "Mode", "HwFlowCtl", "OverSampling", "OneBitSampling", "ClockPrescaler"],
+      "conditions": ["Init has two fields more than on the F4; zero selects their default"]
+    },
+    {
+      "concept": "UART_SEND",
+      "platform": "F407",
+      "realization": ["HAL_UART_Transmit"],
+      "text": "HAL_UART_Transmit(&handle, data, size, timeout in ms) returns HAL_OK or HAL_TIMEOUT",
+      "docs": [
+        {"repo": "stm32f4xx_hal_driver", "path": "Inc/stm32f4xx_hal_uart.h", "line": 745, "text": "HAL_StatusTypeDef HAL_UART_Transmit("}
+      ],
+      "sources": [{"tree": "firmware", "path": "f407/uart_port.c", "symbol": "uart_port_send"}]
+    },
+    {
+      "concept": "UART_SEND",
+      "platform": "WB55",
+      "realization": ["HAL_UART_Transmit"],
+      "text": "the same call with the same arguments",
+      "docs": [
+        {"repo": "stm32wbxx_hal_driver", "path": "Inc/stm32wbxx_hal_uart.h", "line": 1639, "text": "HAL_StatusTypeDef HAL_UART_Transmit("}
+      ]
+    }
+  ]
+}

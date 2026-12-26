@@ -1,0 +1,36 @@
+{
+  "id": "UART-1",
+  "comment": "What a PC on the serial line receives must be the same from both boards.",
+  "boards": {
+    "legacy": "STM32F407G-DISC1: USART2, TX on PA2, alternate function 7",
+    "target": "NUCLEO-WB55RG: USART1, TX on PB6, alternate function 7. The board can connect this pin to its ST-LINK serial port."
+  },
+  "requirements": [
+    {
+      "id": "UART-1.R1",
+      "text": "The TX pin carries the output of the UART: the clocks of its port and of the UART are on, and the pin is in alternate function mode.",
+      "concepts": ["UART_PINS"]
+    },
+    {
+      "id": "UART-1.R2",
+      "text": "The line runs at 115200 baud within 2 percent, with 8 data bits, no parity, 1 stop bit and no flow control. uart_port_init returns true when the UART is ready.",
+      "concepts": ["UART_SETUP"]
+    },
+    {"id": "UART-1.R3", "text": "uart_port_send sends every byte once and in order, then returns true.", "concepts": ["UART_SEND"]},
+    {
+      "id": "UART-1.R4",
+      "text": "When the UART accepts no data, uart_port_send gives up after 100 ms and returns false. The next call works again.",
+      "concepts": ["UART_SEND"]
+    }
+  ],
+  "scenarios": {
+    "pins": {"text": "clocks and TX pin after uart_port_init"},
+    "settings": {"text": "result of uart_port_init and the line settings"},
+    "lines": {"text": "six lines of text, with a negative and a three-digit value"},
+    "busy": {"text": "a line that the UART does not accept, between two that it does"}
+  },
+  "nuisance_fields": [],
+  "nondeterminism": [],
+  "expected_deltas": [],
+  "out_of_scope": ["receiving, interrupts and DMA", "clock settings: both boards run on their reset clock", "measurements on the boards"]
+}

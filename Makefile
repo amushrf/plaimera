@@ -20,6 +20,7 @@ all: firmware check test
 fetch:
 	$(PYTHON) -m plaimera fetch --case cases/legacy/case1_ble_temperature_oled_baseline_v4tov5
 	$(PYTHON) -m plaimera fetch --case cases/legacy/case3_modbus_freertos2zephyr
+	$(PYTHON) -m plaimera fetch --case cases/legacy/case4_uart_f407towb55
 
 firmware:
 	$(MAKE) -C $(CASE_SOURCE)/f407_bluenrgms VENDOR=$(VENDOR)

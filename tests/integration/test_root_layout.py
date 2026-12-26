@@ -31,8 +31,9 @@ class RootLayoutTest(unittest.TestCase):
     def test_every_case_resolves_its_own_paths(self):
         specs = sorted((ROOT / "cases").glob("*/*/case.yaml"))
         self.assertEqual({p.parent.parent.name for p in specs}, {"legacy", "modern"})
-        self.assertEqual({p.parent.name for p in specs if p.parent.parent.name == "legacy"},
-                         {p.parent.name for p in specs if p.parent.parent.name == "modern"})
+        # Case 4 exists once, under legacy; only the older cases have a copy.
+        self.assertLessEqual({p.parent.name for p in specs if p.parent.parent.name == "modern"},
+                             {p.parent.name for p in specs if p.parent.parent.name == "legacy"})
         for path in specs:
             with self.subTest(str(path.relative_to(ROOT))):
                 spec = CasePreparer.load_spec(path.parent)

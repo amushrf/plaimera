@@ -28,8 +28,9 @@ Plaimera (*play-MEER-ah*) combines **PL** (Product Lines), **AI**, **M** (Migrat
 | [BLE temperature and OLED](cases/legacy/case1_ble_temperature_oled_baseline_v4tov5/) | STM32F407 with BlueNRG-MS to STM32WB55 | Runnable TEMP-1 case. The [contract](cases/legacy/case1_ble_temperature_oled_baseline_v4tov5/contract.md) covers temperature publishing. OLED support is outside its scope. |
 | [BLE central to peripheral](cases/legacy/case2_ble_host2device/) | GATT client to GATT server | Standalone example |
 | [Modbus RTU](cases/legacy/case3_modbus_freertos2zephyr/README.md) | FreeModbus on FreeRTOS to Zephyr | Runnable on the host |
+| [Text over a serial port](cases/legacy/case4_uart_f407towb55/README.md) | STM32F407 to STM32WB55, UART only | The smallest case: one file, three steps, runnable on the host |
 
-The commands and tests default to `cases/legacy/`. The two runnable cases also have copies under `cases/modern/`. Use `--case cases/modern/<case>` to select one. Each runnable case uses its directory name as its case ID.
+The commands and tests default to `cases/legacy/`. The BLE and Modbus cases also have copies under `cases/modern/`. Use `--case cases/modern/<case>` to select one. Each runnable case uses its directory name as its case ID.
 
 See [STM32 examples and Keil build instructions](cases/legacy/README.md) for the board references and standalone projects.
 
@@ -50,7 +51,7 @@ python -m unittest discover -s tests -t .
 Firmware builds require `make`, a host C compiler and `arm-none-eabi-gcc`. The [validation workflow](.github/workflows/plaimera-validation.yml) lists the compiler dependencies and full rehearsal commands.
 
 ```bash
-make fetch                        # pinned SDKs and documents for both runnable cases
+make fetch                        # pinned SDKs and documents for every runnable case
 python scripts/fetch_models.py    # embedding model used by retrieval
 make firmware                     # both boards, fixture and live variants
 make check                        # host model checks and mutants

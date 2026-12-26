@@ -1,0 +1,32 @@
+{
+ "STM32CubeF4": {
+  "origin": "manufacturer",
+  "url": "https://github.com/STMicroelectronics/STM32CubeF4",
+  "commit": "83778d5c95cb01695c7facbf095db3ab445532ea",
+  "retrieved_at": "2026-12-26T14:13:44Z"
+ },
+ "cmsis_device_f4": {
+  "origin": "manufacturer",
+  "url": "https://github.com/STMicroelectronics/cmsis_device_f4",
+  "commit": "5f41fb29d22773896c780052bf61e47fc924d524",
+  "retrieved_at": "2026-12-26T14:13:41Z"
+ },
+ "cmsis_device_wb": {
+  "origin": "manufacturer",
+  "url": "https://github.com/STMicroelectronics/cmsis_device_wb",
+  "commit": "cda2cb9fc4a5232ab18efece0bb06b0b60910083",
+  "retrieved_at": "2026-12-26T14:13:43Z"
+ },
+ "stm32f4xx_hal_driver": {
+  "origin": "manufacturer",
+  "url": "https://github.com/STMicroelectronics/stm32f4xx_hal_driver",
+  "commit": "c2e1406d7ea4b73aa42b98ddeb75a8670b1a5a16",
+  "retrieved_at": "2026-12-26T14:13:40Z"
+ },
+ "stm32wbxx_hal_driver": {
+  "origin": "manufacturer",
+  "url": "https://github.com/STMicroelectronics/stm32wbxx_hal_driver",
+  "commit": "059cd2533c7554f9844779a80e160459ac0a9a02",
+  "retrieved_at": "2026-12-26T14:13:42Z"
+ }
+}

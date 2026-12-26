@@ -1,0 +1,52 @@
+{
+  "model": {
+    "kind": "recorded",
+    "id": "recorded-case4_uart_f407towb55-1",
+    "note": "Prepared with the case to demonstrate the loop. Not the output of a model under test."
+  },
+  "patch_format": "edits: replace (old text must occur exactly once in the current base)",
+  "patches": [
+    {
+      "step": "MAP:UART_PINS",
+      "attempt": 1,
+      "edits": [
+        {
+          "file": "wb55/uart_port.c",
+          "op": "replace",
+          "old": "  /* MIGRATE[UART_PINS]: switch on the clocks and connect the TX pin to the UART */",
+          "new": "  GPIO_InitTypeDef pin = {0};\n\n  __HAL_RCC_GPIOB_CLK_ENABLE();\n  __HAL_RCC_USART1_CLK_ENABLE();\n  pin.Pin = GPIO_PIN_6;\n  pin.Mode = GPIO_MODE_AF_PP;\n  pin.Pull = GPIO_NOPULL;\n  pin.Speed = GPIO_SPEED_FREQ_HIGH;\n  pin.Alternate = GPIO_AF7_USART1;\n  HAL_GPIO_Init(GPIOB, &pin);"
+        }
+      ],
+      "rationale": "The board notes in the contract move the UART from PA2 to PB6. The calls and the structure stay the same.",
+      "citations": ["task:contract"]
+    },
+    {
+      "step": "MAP:UART_SETUP",
+      "attempt": 1,
+      "edits": [
+        {
+          "file": "wb55/uart_port.c",
+          "op": "replace",
+          "old": "  /* MIGRATE[UART_SETUP]: configure huart1 and start it */\n  return false;",
+          "new": "  huart1.Instance = USART1;\n  huart1.Init.BaudRate = 115200U;\n  huart1.Init.WordLength = UART_WORDLENGTH_8B;\n  huart1.Init.StopBits = UART_STOPBITS_1;\n  huart1.Init.Parity = UART_PARITY_NONE;\n  huart1.Init.Mode = UART_MODE_TX;\n  huart1.Init.HwFlowCtl = UART_HWCONTROL_NONE;\n  huart1.Init.OverSampling = UART_OVERSAMPLING_16;\n  huart1.Init.OneBitSampling = UART_ONE_BIT_SAMPLE_DISABLE;\n  huart1.Init.ClockPrescaler = UART_PRESCALER_DIV1;\n  huart1.AdvancedInit.AdvFeatureInit = UART_ADVFEATURE_NO_INIT;\n  return HAL_UART_Init(&huart1) == HAL_OK;"
+        }
+      ],
+      "rationale": "The settings of the legacy board carry over. The WB driver has two more fields, set here to their defaults.",
+      "citations": ["task:contract"]
+    },
+    {
+      "step": "MAP:UART_SEND",
+      "attempt": 1,
+      "edits": [
+        {
+          "file": "wb55/uart_port.c",
+          "op": "replace",
+          "old": "  /* MIGRATE[UART_SEND]: send the bytes */\n  (void)data;\n  (void)size;\n  return false;",
+          "new": "  return HAL_UART_Transmit(&huart1, data, size, 100U) == HAL_OK;"
+        }
+      ],
+      "rationale": "The call is the same on both boards, including the 100 ms limit.",
+      "citations": ["task:contract"]
+    }
+  ]
+}
