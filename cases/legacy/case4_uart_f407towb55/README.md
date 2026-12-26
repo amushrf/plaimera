@@ -25,7 +25,14 @@ For the live model, on a PC with an NVIDIA GPU and Ollama:
 CASE=cases/legacy/case4_uart_f407towb55 PROTOCOL=exploratory OUT=runs/uart bash scripts/pilot_pc.sh
 ```
 
-The script runs one trial with the LLM alone and one with Plaimera, then writes both verdicts to `runs/uart/summary.txt`.
+The script runs one trial of `llm_only` and one of `graphrag_spl`, then writes both verdicts to `runs/uart/summary.txt`. These are the diagnostic settings, not the two pipelines of the study:
+
+| Setting | What the model is shown |
+| --- | --- |
+| `llm_only` | The contract and the file to edit. No legacy code. |
+| `graphrag_spl` | The same, plus the legacy code, the mappings in `knowledge.json` and passages from the HAL headers. |
+
+If only `graphrag_spl` passes, the missing legacy code may be the whole reason. The gap does not measure Plaimera.
 
 ## How a candidate is checked
 

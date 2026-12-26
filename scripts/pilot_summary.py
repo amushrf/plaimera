@@ -18,7 +18,10 @@ def main(evaldir):
     scheduled = len(header.get('trial_order', rows))
     print(f'{len(rows)}/{scheduled} trial(s) finished; {sum(bool(r["blocked"]) for r in rows)} blocked; '
           f'{scheduled - len(rows)} missing')
-    print('Exploratory software evidence; host validation does not establish physical BLE acceptance or method superiority.')
+    print('Exploratory software evidence; host validation does not establish acceptance on the boards or method superiority.')
+    if any(row['method'] == 'llm_only' for row in rows):
+        print('llm_only was shown the contract and the files to edit, but no legacy source. '
+              'Its gap to graphrag_spl does not measure Plaimera.')
     calls, missing_archives = [], []
     for row in rows:
         if 'patch_rejections' in row and 'compiler_failures' in row:
