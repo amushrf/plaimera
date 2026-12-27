@@ -94,6 +94,7 @@ Start with [Figure 1](#plaimera) for the overall architecture. Choose a section 
 | [10–12 · Retrieval and generation](#retrieval-and-generation) | How code and documentation can guide a patch |
 | [13–15 · Research background](#research-background) | How the original proposal differs from the current study |
 
+![1](assets/Diagram_20261227_152758_0000.png)
 ### System architecture
 
 ![Host workbench above the STM32F4 and STM32WB55 boards, with a common BLE peer below both boards.](assets/plaimera-system-map.png)
