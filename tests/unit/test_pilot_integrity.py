@@ -144,6 +144,21 @@ class SummaryIsolationTest(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(pilot_summary.main(evaldir), 2)
 
+    def test_summary_fits_every_case_and_states_what_llm_only_was_shown(self):
+        row = {'seed': 1, 'verified': True, 'blocked': False, 'attempts': 3, 'final_check': 'PASS',
+               'build_failures': 0, 'behavior_failures': 0, 'runtime_s': 1, 'archive': None}
+        # The study pipeline a_llm_only does receive the legacy source.
+        for method, warned in (('llm_only', True), ('a_llm_only', False), ('graphrag_spl', False)):
+            with self.subTest(method=method), tempfile.TemporaryDirectory() as directory:
+                ledger = pathlib.Path(directory) / 'trials.jsonl'
+                append_row(ledger, {'header': {'trial_order': [['case', method, 1]]}})
+                append_row(ledger, {**row, 'method': method})
+                output = io.StringIO()
+                with contextlib.redirect_stdout(output):
+                    self.assertEqual(pilot_summary.main(directory), 0)
+                self.assertNotIn('BLE', output.getvalue())
+                self.assertEqual('no legacy source' in output.getvalue(), warned)
+
 
 class GpuReadinessTest(unittest.TestCase):
     def config(self):

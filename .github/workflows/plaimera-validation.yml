@@ -39,6 +39,7 @@ jobs:
         run: |
           python -m plaimera fetch --case cases/legacy/case1_ble_temperature_oled_baseline_v4tov5
           python -m plaimera fetch --case cases/legacy/case3_modbus_freertos2zephyr
+          python -m plaimera fetch --case cases/legacy/case4_uart_f407towb55
           python scripts/fetch_models.py
       - name: Build and verify complete firmware
         run: |

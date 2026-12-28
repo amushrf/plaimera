@@ -1,0 +1,32 @@
+id: case4_uart_f407towb55
+title: "Text over a serial port: STM32F407 to STM32WB55"
+root: ../../..
+firmware: cases/legacy/case4_uart_f407towb55/source
+vendor: cases/legacy/case4_uart_f407towb55/artifacts
+artifacts: artifacts.yaml
+component: the UART driver of a small firmware
+checks: checks.py
+
+legacy:
+  platform: F407
+  binding: f407
+  sources: [f407/uart_port.c, common/app.c]
+  build: {dir: f407, elf: build/uart.elf}
+target:
+  platform: WB55
+  binding: wb55
+  overlay: seed
+  sources: [wb55/uart_port.c, common/app.c]
+  build: {dir: wb55, elf: build/uart.elf}
+permitted_sources: [wb55/uart_port.c]
+
+features: [SerialText, Uart, UartWb55]
+target_capabilities: []
+knowledge: knowledge.json
+feature_model: feature_model.json
+taxonomy: taxonomy.json
+contract: contract.json
+timing: timing.json
+decisions: decisions.json
+model: {kind: recorded, path: model/recorded_patches.json}
+documents: []

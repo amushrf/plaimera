@@ -1,0 +1,12 @@
+{
+  "id": "uart-text-features-1",
+  "root": "SerialText",
+  "features": {
+    "SerialText": {"parent": null},
+    "Uart": {"parent": "SerialText", "kind": "mandatory", "group": "alternative"},
+    "UartF407": {"parent": "Uart"},
+    "UartWb55": {"parent": "Uart"}
+  },
+  "constraints": [],
+  "obligation_rules": []
+}

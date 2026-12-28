@@ -1,0 +1,14 @@
+{
+  "id": "uart-text-taxonomy-1",
+  "comment": "This case needs one mapping type.",
+  "types": {
+    "ONE_TO_ONE": {
+      "status": "candidate",
+      "strategy": "TRANSLATE",
+      "definition": "One legacy call corresponds to one target call with the same intent. Names, arguments or fields may differ."
+    }
+  },
+  "strategies": {
+    "TRANSLATE": "Map each legacy call or field to its target counterpart. Check names, argument types and fields in the target header."
+  }
+}
